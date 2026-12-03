@@ -347,10 +347,10 @@ function drawMachine(cv, grid, n, opts) {
   if (o.speed > 0) { g.save(); g.strokeStyle = 'rgba(255,255,255,.35)'; const cxm = W / 2, cym = H / 2, R0 = cell * n * .5, R1 = Math.hypot(W, H) * .6; for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2 + Math.floor(now / 70) * .37, jit = ((i * 73) % 17) / 17; g.globalAlpha = o.speed * (.25 + .5 * jit); g.lineWidth = 1 + 3 * jit; g.beginPath(); g.moveTo(cxm + Math.cos(a) * R0, cym + Math.sin(a) * R0); g.lineTo(cxm + Math.cos(a) * R1, cym + Math.sin(a) * R1); g.stroke(); } g.restore(); }
   // Wackeln
   if (o.shake > 0) g.translate((Math.random() * 2 - 1) * o.shake, (Math.random() * 2 - 1) * o.shake);
-  g.fillStyle = 'rgba(10,12,24,.85)'; rrect(g, x0 - 6, y0 - 6, cell * n + 12, cell * n + 12, 10); g.fill();
+  g.fillStyle = 'rgba(20,24,48,.72)'; rrect(g, x0 - 6, y0 - 6, cell * n + 12, cell * n + 12, 10); g.fill();
   const rt = o.resolveAt ? now - o.resolveAt : 1e9;
   for (let c = 0; c < n; c++) {
-    g.fillStyle = 'rgba(27,31,58,.92)'; rrect(g, x0 + c * cell + 3, y0, cell - 6, cell * n, 8); g.fill(); g.strokeStyle = 'rgba(79,195,247,.55)'; g.lineWidth = 1.5; g.stroke();
+    g.fillStyle = 'rgba(40,48,96,.85)'; rrect(g, x0 + c * cell + 3, y0, cell - 6, cell * n, 8); g.fill(); g.strokeStyle = 'rgba(79,195,247,.55)'; g.lineWidth = 1.5; g.stroke();
     // Rasterton-Kopf/Fuß
     // Übersicht: kein Rasterton mehr in den Walzen
     if (false) for (let yy = 0; yy < cell * .35; yy += 9) for (let xx = 6; xx < cell - 6; xx += 9) { const s = 1.5 + 2.5 * (1 - yy / (cell * .35)); g.beginPath(); g.arc(x0 + c * cell + xx, y0 + yy, s / 2, 0, 7); g.arc(x0 + c * cell + xx, y0 + cell * n - yy, s / 2, 0, 7); g.fill(); }

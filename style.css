@@ -5,7 +5,7 @@
 @font-face { font-family: Rounded; src: url(fonts/MPLUSRounded1c-ExtraBold.ttf); font-weight: 800; font-display: swap; }
 :root {
   /* Neudesign 03.12.2026: dunkler Anime-Stil wie die PC-Version (gemalte Hintergründe, Glasflächen mit Leuchtkante) */
-  --night:#0A0C18; --panel:rgba(17,20,40,.92); --surface:#1B1F3A; --surfacehi:#2C3263; --line:#05060C; --edge:#4A5390; --ink:#F3F5FF; --mute:#B3B9D9; --faint:#6D7399;
+  --night:#141830; --panel:rgba(30,36,72,.85); --surface:#283060; --surfacehi:#3C4585; --line:#05060C; --edge:#6670B8; --ink:#F3F5FF; --mute:#B3B9D9; --faint:#6D7399;
   --red:#FF4757; --reddeep:#C0283A; --yellow:#FFC21A; --mint:#3DDC84; --coral:#FF5A5A; --cyan:#4FC3F7; --purple:#B06BFF;
   --r0:#9AA3B5; --r1:#3DDC84; --r2:#4FA9FF; --r3:#FFC21A;
   --bg: url(art/Backgrounds/menu.jpg);
@@ -15,8 +15,8 @@
 html, body { margin: 0; height: 100%; background: var(--night); color: var(--ink); font-family: Rounded, system-ui, sans-serif; font-weight: 500; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 body { background: transparent; }
 /* gemalter Hintergrund (Welt bzw. Bildschirm), abgedunkelt mit Vignette */
-body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgba(4,5,14,.3) 40%, rgba(4,5,14,.8) 100%), linear-gradient(rgba(4,5,14,var(--dim,.5)), rgba(4,5,14,var(--dim,.5))), var(--bg) center / cover no-repeat; }
-body[data-screen="menu"], body[data-screen="login"], body[data-screen="load"] { --dim: .2; }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgba(4,5,14,.1) 45%, rgba(4,5,14,.5) 100%), linear-gradient(rgba(4,5,14,var(--dim,.28)), rgba(4,5,14,var(--dim,.28))), var(--bg) center / cover no-repeat; }
+body[data-screen="menu"], body[data-screen="login"], body[data-screen="load"] { --dim: .08; }
 body[data-screen="progress"] { --bg: url(art/Backgrounds/sammlung.jpg); }
 #app { position: fixed; inset: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .screen { position: absolute; inset: 0; display: none; padding: inherit; }
