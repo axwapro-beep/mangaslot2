@@ -79,6 +79,7 @@ function openShop() {
       };
       e.appendChild(button(buyLabel, can ? 'primary' : '', doBuy, !can));
       if (d) e.onclick = ev => { if (ev.target.closest('button')) return; jokerPop(it.id, { note: comboTxt ? '★ KOMBO: ' + comboTxt : '', buttons: [[buyLabel, can ? 'primary' : '', doBuy, !can]] }); };
+      else if (it.t === 'sym' || it.t === 'lvl') { e.classList.remove('tiptap'); e.classList.add('jtap'); e.onclick = ev => { if (ev.target.closest('button')) return; symPop(it.id, { note: it.t === 'lvl' ? itemFx(it) : '', buttons: [[buyLabel, can ? 'primary' : '', doBuy, !can]] }); }; }
       grid.appendChild(e);
     }
     p.appendChild(grid);
@@ -197,6 +198,32 @@ function jokerPop(id, o = {}) {
   document.body.appendChild(w); if (typeof Snd !== 'undefined') Snd.sfx(0);
 }
 function jokerPopClose() { const o = $('jpop'); if (o) o.remove(); }
+// Großes Symbol-Fenster (Shop, Walzen antippen) – gleiche Optik wie die Joker-Karte. x: Symbol oder Instanz "id~Qualität~Chips~Mult"
+function symPop(x, o = {}) {
+  const id = symId(x), s = SYM(id); if (!s) return; jokerPopClose(); tipHide();
+  const r = st.hasRun ? R() : null, dk = s.deck ? DECK(s.deck) : null, col = RAR[s.rar] || RAR[0];
+  const parts = String(x).split('~'), q = +parts[1] || 0, bc = +parts[2] || 0, bm = +parts[3] || 0;
+  const lv = r && r.lvl ? (r.lvl[id] || 0) : 0, onReels = r ? r.reels.reduce((a, rl) => a + rl.filter(v => symId(v) === id).length, 0) : 0;
+  const w = h('div', 'jpop'); w.id = 'jpop';
+  w.innerHTML = `<div class="jpop-card spop" role="dialog" style="--rc:${col};--wc:${dk ? dk.colors.main : 'var(--red)'};--tile:${symCol(id)}">
+    <button type="button" class="jpop-x" aria-label="Schließen">✕</button>
+    <div class="jpop-art spop-art"><img src="${sArt(id)}" alt=""></div>
+    <div class="jpop-body">
+      <div class="jpop-tags"><span class="caption" style="background:${col}">SYMBOL · ${esc(upper(rarName(s.rar)))}</span>${dk ? `<span class="caption" style="background:var(--wc)">WELT ${s.deck} · ${esc(upper(dk.short || dk.name))}</span>` : ''}</div>
+      <div class="jpop-nm">${esc(instName(x))}</div>
+      ${s.fx ? `<div class="jpop-who">${esc(s.fx)}</div>` : ''}
+      <div class="jpop-fx">${s.chips + bc} Chips pro Treffer${bm ? ` · +${bm} Mult` : ''}${lv ? `<br>Level ${lv}: +${lv * (s.lc || 0)} Chips pro Symbol im Treffer` : ''}</div>
+      ${q ? `<div class="jpop-lv">Verbessert (Stufe ${q})${bc ? ' · +' + bc + ' Chips' : ''}${bm ? ' · +' + bm + ' Mult' : ''}</div>` : ''}
+      ${r ? `<div class="jpop-val">Auf deinen Walzen: ${onReels}×</div>` : ''}
+      ${o.note ? `<div class="jpop-note">${esc(o.note)}</div>` : ''}
+    </div>
+    <div class="rowbtns jpop-btns"></div></div>`;
+  const rb = w.querySelector('.jpop-btns');
+  for (const b of (o.buttons || [])) rb.appendChild(button(b[0], b[1], () => { jokerPopClose(); b[2](); }, b[3]));
+  rb.appendChild(button('Schließen', 'grow', jokerPopClose));
+  w.onclick = e => { if (e.target === w || e.target.closest('.jpop-x')) jokerPopClose(); };
+  document.body.appendChild(w); if (typeof Snd !== 'undefined') Snd.sfx(0);
+}
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('jpop')) { e.stopPropagation(); jokerPopClose(); } }, true);
 let cardTarget = null;
 function openCards(consIdx, sel) {

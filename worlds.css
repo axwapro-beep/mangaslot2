@@ -285,6 +285,10 @@ table.odds tr.frag td { font-size: 11px; background: #f3f8ff; } table.odds tr.fr
 .pbanner:not(.world):not(.big):not(.gcrate) .pb-in { min-width: 0; padding: 6px 18px; box-shadow: 5px 5px 0 var(--red); }
 .pbanner:not(.world):not(.big):not(.gcrate) .pb-t { font-size: 26px; }
 .pbanner:not(.world):not(.big):not(.gcrate) .pb-k { font-size: 10px; }
+/* Symbol-Fenster: Symbol auf seiner Farbkachel (gleiche Farbe wie auf den Walzen) */
+.spop-art { background: var(--tile); border: 3px solid var(--line); border-radius: 16px; padding: 12px; box-shadow: 5px 5px 0 var(--line); filter: none; box-sizing: border-box; }
+.spop .jpop-fx { font-size: 16px; }
+.citem.jtap { cursor: pointer; }
 /* Desktop: MENÜ und Musik-Knopf liegen oben rechts – Joker-Spalte etwas tiefer, damit nichts übereinander steht */
 @media (min-width: 1101px) and (min-height: 641px) { #scr-game.active .hud-right { padding-top: 40px; } }
 /* Handy quer: Fortschritt/Sammlung kompakter, damit mehr Karten auf eine Seite passen */

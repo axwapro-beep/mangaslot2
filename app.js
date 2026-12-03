@@ -402,10 +402,12 @@ function loop() { if (screen === 'game' && (spinning || awaitResolve)) drawReels
 requestAnimationFrame(loop);
 window.addEventListener('resize', () => { if (screen === 'game') drawReels(); if (screen === 'menu') menuReels(); });
 $('reels').addEventListener('click', e => {
-  if (spinning || awaitResolve || !st.hasRun || R().phase !== 'blind' || !R().holds) return;   // Halten nur mit Halte-Upgrade
-  const rect = e.target.getBoundingClientRect(), n = R().field, cell = Math.min(rect.width / n, rect.height / n), x0 = (rect.width - cell * n) / 2;
-  const c = Math.floor((e.clientX - rect.left - x0) / cell); if (c < 0 || c >= n) return;
-  cmd({ op: 'hold', c: c % 3 }); Snd.sfx(0); renderGame();
+  if (spinning || !st.hasRun) return;
+  const rect = e.target.getBoundingClientRect(), n = R().field, cell = Math.min(rect.width / n, rect.height / n), x0 = (rect.width - cell * n) / 2, y0 = (rect.height - cell * n) / 2;
+  const c = Math.floor((e.clientX - rect.left - x0) / cell), rr = Math.floor((e.clientY - rect.top - y0) / cell); if (c < 0 || c >= n) return;
+  if (!awaitResolve && R().phase === 'blind' && R().holds) { cmd({ op: 'hold', c: c % 3 }); Snd.sfx(0); renderGame(); return; }   // Halten nur mit Halte-Upgrade
+  // sonst: Symbol antippen → Fenster mit allen Infos
+  const x = rr >= 0 && rr < n && st.grid[c] ? st.grid[c][rr] : null; if (x && symId(x)) symPop(x);
 });
 
 // ---------------- Drehen ----------------

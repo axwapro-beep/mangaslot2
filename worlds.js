@@ -199,6 +199,8 @@ function colItem(type, it) {
     <div class="ci-main"><div class="ci-n">${esc(nm)}</div><div class="ci-r"><span style="color:${RAR[it.rar]}">${esc(rarName(it.rar))}</span>${own ? pips(lv) : '<span class="ci-no">nicht im Besitz</span>'}</div>
     <div class="ci-fx">${dsc ? esc(fxTxt) : (it.deck > 1 ? 'Nur aus Kisten.' : 'Im Shop oder aus Kisten.')}</div>
     ${own ? `<div class="ci-frag"><div class="bar"><i style="width:${pct}%"></i></div><span>${lv >= mx ? 'MAX' : `${fr}/${cost > 0 ? cost : '–'} Fragm.`}</span></div>` : ''}</div>`;
+  // entdeckt: antippen öffnet das große Fenster (wie im Shop) statt der Sprechblase
+  if (dsc) { e.classList.remove('tiptap'); e.classList.add('jtap'); e.onclick = ev => { if (ev.target.closest('button')) return; const note = own ? `Sammlung: Stufe ${lv}/${mx}${fr ? ' · ' + fr + ' Fragmente' : ''}` : 'Noch nicht im Besitz.'; if (type === 'joker') jokerPop(it.id, { note }); else symPop(it.id, { note }); }; }
   if (own && lv < mx) {
     const can = cost > 0 && fr >= cost;
     e.querySelector('.ci-main').appendChild(button(`AUFWERTEN · ${cost} ✦`, can ? 'success up' : 'up', () => {
