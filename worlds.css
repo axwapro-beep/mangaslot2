@@ -265,3 +265,15 @@ table.odds tr.frag td { font-size: 11px; background: #f3f8ff; } table.odds tr.fr
 @media (min-width: 700px) and (min-height: 520px) { .jpop-card { width: min(640px, 100%); grid-template-columns: 240px 1fr; align-items: start; } .jpop-art { width: 240px; } .jpop-btns { grid-column: 1 / -1; } }
 @media (max-height: 500px) { .jpop-card { width: min(720px, 100%); grid-template-columns: 170px 1fr; } .jpop-art { width: 170px; } .jpop-nm { font-size: 28px; } .jpop-btns { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .jpop, .jpop-card, .jpop-art { animation: none; } }
+
+/* Übersicht: Gewinnlinien als Farbstriche */
+.line-dashes{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.line-dashes i{width:22px;height:8px;border-radius:3px;border:1.5px solid #1A1A1A;display:inline-block}
+.line-dashes .faint{font-size:13px;font-weight:700;margin-left:4px}
+
+/* Übersicht (2026-12-03): Handy hochkant – Joker/Karten-Reihe nicht mehr unter dem DREHEN-Balken */
+@media (orientation: portrait) and (max-width: 900px) {
+  .actionbar .btn.ghost { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; font-size: 11px !important; padding: 4px 1px !important; }
+  #scr-game.active { padding-bottom: calc(118px + env(safe-area-inset-bottom)) !important; }
+  #tally-wrap.show { bottom: calc(120px + env(safe-area-inset-bottom)) !important; }
+}

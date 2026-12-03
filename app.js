@@ -242,19 +242,12 @@ function renderGame() {
     <div class="bar"><i id="score-bar" style="width:${Math.min(100, shownScore() / Math.max(1, tgt) * 100)}%"></i></div>
     <div class="statrow"><div><span class="stat-label">DREHS</span><div class="v mint">${r.spins}</div></div><div><span class="stat-label">GELD</span><div class="v red">$${r.money}</div></div>${r.freeSpins > 0 ? `<div><span class="stat-label" style="background:var(--coral)">FREISPIELE</span><div class="v" style="color:var(--coral)">${r.freeSpins}</div></div>` : ''}</div>`;
   // Linien + letzter Dreh
-  let info = '<span class="stat-label">GEWINNLINIEN</span>';
-  for (const l of D.lines) if (r.lines.includes(l.id)) info += `<div class="line-row"><i style="background:${l.col}"></i>${esc(l.name)}${st.bossOn && bossIs(r.boss, 'sperre') && r.boss.line === l.id ? ' <span class="pill red">gesperrt</span>' : ''}</div>`;
-  info += `<div class="faint" style="font-size:12px">${r.lines.length} von ${D.lines.length} Linien · weitere im Shop</div>`;
+  // Übersicht: Linien nur als Farbstriche, letzter Dreh in einer Zeile (Details zeigt die Auswertung, Regeln das Tutorial)
+  let info = '<span class="stat-label">GEWINNLINIEN</span><div class="line-dashes">';
+  for (const l of D.lines) if (r.lines.includes(l.id)) info += `<i style="background:${st.bossOn && bossIs(r.boss, 'sperre') && r.boss.line === l.id ? '#bbb' : l.col}" title="${esc(l.name)}"></i>`;
+  info += `<span class="faint">${r.lines.length}/${D.lines.length}</span></div>`;
   if (r.field > 3) info += `<div style="margin-top:6px"><span class="caption red">Feld ${r.field}×${r.field} · ${(r.field - 2) ** 2} Fenster</span></div>`;
-  if (!st.last || spinning) info += `<div class="eyebrow" style="margin-top:12px">So geht's</div><div class="muted">Drei gleiche Symbole auf einer aktiven Linie zählen dreifach, zwei nebeneinander einfach. Erreiche das Punktziel, bevor die Drehs ausgehen.</div>`;
-  else {
-    const L = st.last; info += `<div class="eyebrow" style="margin-top:12px">Letzter Dreh</div>`;
-    if (!L.wins.length) info += `<div class="red"><b>Kein Treffer.</b></div>`;
-    for (const w of L.wins.slice(0, r.field > 3 ? 2 : 4)) info += `<div style="margin-top:6px"><b>${esc((LINE(w.lid) || {}).name)} · ${w.kind === 'triple' ? '3×' : '2×'} ${esc((SYM(w.target) || {}).name || '')}</b><br>${num(w.chips)} Chips × ${dec(w.mult)} Mult = ${num(w.score)}${w.log.length ? `<br><span class="mint" style="font-size:12px">${esc(w.log[0])}${w.log.length > 1 ? ' (+' + (w.log.length - 1) + ' weitere)' : ''}</span>` : ''}</div>`;
-    if (L.sm > 1.0001) info += `<div class="red"><b>Dreh-Faktor ×${dec(L.sm)}</b></div>`;
-    if (L.wins.length) info += `<div class="red"><b>Gesamt +${num(L.total)}</b></div>`;
-  }
-  if (r.bi < 2 && r.nextBoss) info += `<div class="eyebrow red" style="margin-top:10px">${isMainBoss(r.nextBoss) ? 'Hauptboss der Welt' : 'Nächster Boss'}</div><div class="red"><b>${esc((BOSS(r.nextBoss) || {}).name)}</b></div>`;
+  if (st.last && !spinning) info += st.last.wins.length ? `<div style="margin-top:8px"><b>Letzter Dreh: +${num(st.last.total)}</b> <span class="faint">(${st.last.wins.length} Treffer)</span></div>` : '<div class="red" style="margin-top:8px"><b>Letzter Dreh: kein Treffer</b></div>';
   if (st.bossOn && isMainBoss(r.boss.id)) { const t = tauntOf(r.boss.id, r.spins); if (t) info += `<div class="taunt">„${esc(t)}“</div>`; }
   $('hud-info').innerHTML = info;
   renderJokers(); renderCards(); renderSpinBtn(); renderStatus(); drawReels();
@@ -332,6 +325,10 @@ function img(src) {
   }
   return IMG[src];
 }
+// Farbkachel je Symbol (gleiche Regel wie SymTileColor() auf dem PC): Endziffern der ID, sonst Zeichensumme, modulo 8
+const SYMCOL = ['#E8574A', '#F39A2B', '#A6CF3A', '#3DB86A', '#2FB9C4', '#4A7FE0', '#9A62E0', '#E060AE'];
+function symCol(id) { const m = /(\d+)$/.exec(id); const n = m ? +m[1] : [...id].reduce((a, ch) => a + ch.charCodeAt(0), 0); return SYMCOL[n % 8]; }
+function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function symId(x) { return x ? String(x).split(/[~|:]/)[0] : ''; }   // Spielkern schreibt verbesserte Symbole als id~Qualität~Chips~Mult
 let reelAnim = null; // {start, cols:[{stopAt, strip}], grid}
 function drawMachine(cv, grid, n, opts) {
@@ -349,7 +346,8 @@ function drawMachine(cv, grid, n, opts) {
   for (let c = 0; c < n; c++) {
     g.fillStyle = '#F2ECDF'; g.fillRect(x0 + c * cell + 3, y0, cell - 6, cell * n);
     // Rasterton-Kopf/Fuß
-    g.fillStyle = 'rgba(20,20,20,.18)'; for (let yy = 0; yy < cell * .35; yy += 9) for (let xx = 6; xx < cell - 6; xx += 9) { const s = 1.5 + 2.5 * (1 - yy / (cell * .35)); g.beginPath(); g.arc(x0 + c * cell + xx, y0 + yy, s / 2, 0, 7); g.arc(x0 + c * cell + xx, y0 + cell * n - yy, s / 2, 0, 7); g.fill(); }
+    // Übersicht: kein Rasterton mehr in den Walzen
+    if (false) for (let yy = 0; yy < cell * .35; yy += 9) for (let xx = 6; xx < cell - 6; xx += 9) { const s = 1.5 + 2.5 * (1 - yy / (cell * .35)); g.beginPath(); g.arc(x0 + c * cell + xx, y0 + yy, s / 2, 0, 7); g.arc(x0 + c * cell + xx, y0 + cell * n - yy, s / 2, 0, 7); g.fill(); }
     const anim = o.anim && o.anim.cols[c];
     for (let r = 0; r < n; r++) {
       let id = symId(grid[c] && grid[c][r]), off = 0;
@@ -358,6 +356,7 @@ function drawMachine(cv, grid, n, opts) {
       const isWin = win && win.has(c + ',' + r), dim = win && !isWin;
       if (isWin) { g.fillStyle = '#FFC21A'; g.fillRect(x0 + c * cell + 6, y0 + r * cell + 6, cell - 12, cell - 12); g.strokeStyle = '#1A1A1A'; g.lineWidth = 3; g.strokeRect(x0 + c * cell + 6, y0 + r * cell + 6, cell - 12, cell - 12); }
       if (o.held && o.held[c % 3]) { g.fillStyle = 'rgba(255,194,26,.25)'; g.fillRect(x0 + c * cell + 3, y0 + r * cell, cell - 6, cell); }
+      if (id && !isWin && !(anim && now < anim.stopAt)) { g.globalAlpha = dim ? .35 : .9; g.fillStyle = symCol(id); const t = cell * .94; rrect(g, cx - t / 2, cy - t / 2, t, t, 7); g.fill(); g.strokeStyle = '#1A1A1A'; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1; }
       if (id) { const im = img('art/Symbols/' + id + '.png'); if (im.complete && im.naturalWidth) { g.globalAlpha = dim ? .35 : 1; const s = cell * (isWin ? .9 + .03 * Math.sin(now / 160) + .22 * Math.max(0, 1 - rt / 260) : .88); g.drawImage(im, cx - s / 2, cy - s / 2, s, s); g.globalAlpha = 1; } }
     }
     if (o.rusted && o.rusted[c % 3]) { g.fillStyle = 'rgba(150,80,30,.35)'; g.fillRect(x0 + c * cell + 3, y0, cell - 6, cell * n); g.fillStyle = '#7a3b10'; g.font = `bold ${cell * .2}px Bangers`; g.textAlign = 'center'; g.fillText('ROST', x0 + c * cell + cell / 2, y0 + cell * n / 2); }
@@ -366,7 +365,7 @@ function drawMachine(cv, grid, n, opts) {
   if (o.wins) for (let i = 0; i < o.wins.length; i++) {
     const w = o.wins[i]; if (w.cells.length < 2) continue; const cur = i === o.focus;
     const pts = w.cells.map(([c, r]) => [x0 + c * cell + cell / 2, y0 + r * cell + cell / 2]);
-    for (const [col, lw] of [['#1A1A1A', cur ? 11 : 7], [(LINE(w.lid) || {}).col || '#FFC21A', cur ? 5 : 3]]) { g.strokeStyle = col; g.globalAlpha = cur ? 1 : .5; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); pts.forEach((p, k) => k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }
+    for (const [col, lw] of [['#1A1A1A', cur ? 11 : 7], [(LINE(w.lid) || {}).col || '#FFC21A', cur ? 5 : 3]]) { g.strokeStyle = col; g.globalAlpha = cur ? 1 : .15; g.lineWidth = cur ? lw : lw * .6; g.lineCap = 'round'; g.beginPath(); pts.forEach((p, k) => k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }
     g.globalAlpha = 1;
     // Treffer-Schlag: weißer Slash fegt über die aktuelle Linie, Aufprall-Ringe an den Symbolen
     const ft = o.focusAt ? now - o.focusAt : 1e9;
@@ -380,7 +379,7 @@ function drawMachine(cv, grid, n, opts) {
   }
   // FREE-SPINS-Stempel
   if (o.scatter) { const fs = img('art/Symbols/freespins.png'); for (const k of o.scatter) { const c = Math.floor(k / 3), r = k % 3; if (fs.complete) g.drawImage(fs, x0 + c * cell + cell * .55, y0 + r * cell + cell * .05, cell * .42, cell * .42); } }
-  if (o.word) { const pop = 1 + .6 * Math.max(0, 1 - rt / 220); g.save(); g.translate(x0 + cell * n * .75, y0 + cell * .35); g.rotate(-.12); g.scale(pop, pop); g.font = `800 ${cell * (o.huge ? .46 : .38)}px Rounded`; g.textAlign = 'center'; g.lineWidth = 6; g.strokeStyle = '#1A1A1A'; g.strokeText(o.word, 0, 0); g.fillStyle = o.wordCol || '#FFC21A'; g.fillText(o.word, 0, 0); g.restore(); }
+  if (o.word && rt < 1600) { const pop = 1 + .6 * Math.max(0, 1 - rt / 220); g.save(); g.globalAlpha = Math.min(1, (1600 - rt) / 400); g.translate(x0 + cell * n * .82, y0 + cell * .12); g.rotate(-.12); g.scale(pop, pop); g.font = `800 ${Math.min(cell * (o.huge ? .3 : .24), 40)}px Rounded`; g.textAlign = 'center'; g.lineWidth = 6; g.strokeStyle = '#1A1A1A'; g.strokeText(o.word, 0, 0); g.fillStyle = o.wordCol || '#FFC21A'; g.fillText(o.word, 0, 0); g.restore(); }
   if (o.freeWon) { g.save(); g.font = `${cell * .5}px Bangers`; g.textAlign = 'center'; g.lineWidth = 7; g.strokeStyle = '#1A1A1A'; g.strokeText('FREE SPINS! +' + o.freeWon, W / 2, H / 2); g.fillStyle = '#FFC21A'; g.fillText('FREE SPINS! +' + o.freeWon, W / 2, H / 2); g.restore(); }
   return { x0, y0, cell };
 }

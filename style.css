@@ -11,7 +11,7 @@
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; background: var(--night); color: var(--ink); font-family: Rounded, system-ui, sans-serif; font-weight: 500; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-body { background-image: radial-gradient(rgba(20,20,20,.13) 1.2px, transparent 1.3px); background-size: 14px 14px; }
+body { background-image: radial-gradient(rgba(20,20,20,.06) 1.2px, transparent 1.3px); background-size: 14px 14px; }
 #app { position: fixed; inset: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .screen { position: absolute; inset: 0; display: none; padding: inherit; }
 .screen.active { display: flex; }
