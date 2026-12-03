@@ -39,8 +39,8 @@
     "text": "Jedes dritte Level ist ein Boss mit einer eigenen gemeinen Regel, zum Beispiel halbierter Mult, eine gesperrte Linie oder ein gefesselter Joker. Die Regel steht oben am Automaten. Stell dich darauf ein! Ein Sieg bringt Manga Coins und eine Symbol-Kiste." },
   { "id": "wild", "who": "kiko", "where": "game", "title": "Joker-Symbole", "hint": "wenn ein Joker-Symbol auf deinen Walzen liegt",
     "text": "Joker-Symbole auf den Walzen ersetzen jedes andere Symbol und machen so Treffer komplett. Manche bringen Extras: Chips, Geld, ×2 Mult oder einen Bonusdreh. Nicht verwechseln mit den Joker-Karten in deiner Leiste!" },
-  { "id": "abilities", "who": "kiko", "where": "game", "title": "Kämpfer mit Fähigkeiten", "hint": "wenn ein Fähigkeiten-Symbol auf deinen Walzen liegt",
-    "text": "Seltene Kämpfer haben Fähigkeiten: Der Aura-Meister verdoppelt die Chips seiner Nachbarn, Oni gibt ×2 Mult, Raiko wertet Treffer doppelt, Hiro setzt seine Walze in Flammen, Mira verwandelt ihre Nachbarn und Ryujin bringt einen Bonusdreh. Ihre Fähigkeit steht im Shop und in der Sammlung." },
+  { "id": "abilities", "who": "kiko", "where": "game", "title": "Symbole mit Fähigkeiten", "hint": "wenn ein Fähigkeiten-Symbol auf deinen Walzen liegt",
+    "text": "Seltene Symbole haben Fähigkeiten: Die Blaue Aura verdoppelt die Chips ihrer Nachbarn, die Leere-Kugel gibt ×2 Mult, das Allsehende Auge wertet Treffer doppelt, der Feuerfuchs setzt seine Walze in Flammen, die Schattenkatze verwandelt ihre Nachbarn und das Piratenschiff bringt einen Bonusdreh. Ihre Fähigkeit steht im Shop und in der Sammlung." },
   { "id": "freespins", "who": "kiko", "where": "game", "title": "Freispiele", "hint": "bei deinen ersten Freispielen",
     "text": "FREE-SPINS-Stempel landen unabhängig von den Walzen auf dem Feld. 3, 4 oder 5 und mehr Stempel geben 5, 8 oder 12 Freispiele. Freispiele verbrauchen keine normalen Drehs, und die Symbole unter den Stempeln zählen ganz normal." },
   { "id": "field", "who": "kiko", "where": "game", "title": "Großes Spielfeld", "hint": "wenn dein Feld größer als 3×3 ist",
@@ -52,7 +52,7 @@
   { "id": "jokerCrates", "who": "kiko", "where": "menu", "title": "Joker-Kisten", "hint": "wenn Joker-Kisten freigeschaltet sind",
     "text": "Joker-Kisten enthalten nur legendäre Joker, die es nirgendwo sonst gibt. Du bekommst eine für jeden gewonnenen Run und nach geraden Kapiteln, oder du kaufst sie mit Manga Coins. Joker, die du schon hast, werden zu Coins." },
   { "id": "legendSyms", "who": "kiko", "where": "menu", "title": "Legendäre Symbole", "hint": "wenn legendäre Symbole freigeschaltet sind",
-    "text": "Symbol-Kisten können jetzt auch legendäre Symbole enthalten, zum Beispiel Ryujin oder die Joker-Symbole. Einmal gezogen, gehören sie dir dauerhaft und tauchen ab dann im Shop auf." },
+    "text": "Symbol-Kisten können jetzt auch legendäre Symbole enthalten, zum Beispiel das Piratenschiff oder die Joker-Symbole. Einmal gezogen, gehören sie dir dauerhaft und tauchen ab dann im Shop auf." },
   { "id": "endless", "who": "kiko", "where": "menu", "title": "Endlos-Modus", "hint": "wenn der Endlos-Modus freigeschaltet ist",
     "text": "Der Endlos-Modus ist frei! Dort geht es nach Abschnitt 8 immer weiter: Die Ziele wachsen schneller und Bosse bekommen eine zweite Regel. Jeder besiegte Endlos-Boss bringt mehr Coins, je weiter du kommst. Du startest ihn im Hauptmenü." },
   { "id": "defeat", "who": "kiko", "where": "menu", "title": "Verloren? Weiter geht's!", "hint": "nach deiner ersten Niederlage",
@@ -105,7 +105,7 @@
      ] },
      { "layout": "2h", "panels": [
        { "bg": "city", "caption": "Die Lichter der Neon-Gasse flackern wieder bunt." },
-       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Ich spüre neue Kraft! Neue Joker und Halte-Knöpfe sind jetzt möglich!" } ] }
+       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Ich spüre neue Kraft! Kaito Drachenfaust und Halte-Knöpfe sind jetzt möglich!" } ] }
      ] }
     ],
     "defeat": [ { "layout": "2h", "panels": [
@@ -134,7 +134,7 @@
      ] },
      { "layout": "2h", "panels": [
        { "bg": "city", "caption": "Der Nebel über dem Hafen lichtet sich." },
-       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Neue Symbole! Sterne funkeln auf meinen Walzen – und der Shop kennt jetzt das 4×4-Feld!" } ] }
+       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Neue Symbole! Kage Sturmklinge ist frei – und der Shop kennt jetzt das 4×4-Feld!" } ] }
      ] }
     ],
     "defeat": [ { "layout": "1", "panels": [
@@ -162,7 +162,7 @@
      ] },
      { "layout": "2h", "panels": [
        { "bg": "city", "caption": "Die Tempelglocken läuten zum ersten Mal seit Jahren." },
-       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Diamanten! Und Kombo-Joker wie Echo und Echohalle!" } ] }
+       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Die Leere-Kugel ist frei! Mugen wird sich freuen." } ] }
      ] }
     ],
     "defeat": [ { "layout": "1", "panels": [
@@ -190,7 +190,7 @@
      ] },
      { "layout": "2h", "panels": [
        { "bg": "city", "caption": "Die Formeln des Labors gehören wieder der Stadt." },
-       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Zwilling und Spiegelbild! Und das 5×5-Feld ist jetzt im Shop zu finden!" } ] }
+       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Jin Flammenklinge ist frei! Und das 5×5-Feld ist jetzt im Shop zu finden!" } ] }
      ] }
     ],
     "defeat": [ { "layout": "1", "panels": [
@@ -218,7 +218,7 @@
      ] },
      { "layout": "2h", "panels": [
        { "bg": "city", "caption": "Die Tresore öffnen sich. Münzen regnen über die Stadt." },
-       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Das Pulverfass ist frei! Mit dem Zündfunken wächst es ohne Grenze!" } ] }
+       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Mugen Schattenhand ist frei! Und jede Legende wächst ohne Grenze!" } ] }
      ] }
     ],
     "defeat": [ { "layout": "1", "panels": [
@@ -246,7 +246,7 @@
      ] },
      { "layout": "2h", "panels": [
        { "bg": "city", "caption": "Vom Turm aus sieht Ren das Haus Jackpot. Golden. Gierig." },
-       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Midas ist erwacht – und das einmalige 6×6-Feld liegt im Shop bereit!" } ] }
+       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Die Schattenhand ist erwacht – und das einmalige 6×6-Feld liegt im Shop bereit!" } ] }
      ] }
     ],
     "defeat": [ { "layout": "1", "panels": [
