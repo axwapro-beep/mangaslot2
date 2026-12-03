@@ -511,61 +511,98 @@ const ProgFx = (() => {
 })();
 function coinPop(n) { const el = h('div', 'coinpop', `<span class="coin">C</span>+${num(n)}`); document.body.appendChild(el); setTimeout(() => el.remove(), 1800); }
 
-// ---------------- Tutorial (15 Schritte, jeder zählt erst nach der echten Aktion) ----------------
+// ---------------- Tutorial-Weg (22 Schritte über die ganze Story, jeder Schritt im eigenen Bereich) ----------------
+// on: Bereich (game, shop, crates, col, story, chg, menu) · gate: Freischaltung, ab der der Schritt kommt · way: Weg dorthin
 const Tut = (() => {
   const S = [
-    { t: 'Die Slotmaschine', x: 'Das ist dein Automat: drei Walzen voller Symbole. Treffer auf den Gewinnlinien bringen Punkte.', on: 'game', hl: '#reels', next: true },
-    { t: 'Erster Dreh', x: 'Tippe auf DREHEN und lass die Walzen laufen.', on: 'game', hl: '#spin-btn', done: o => o.op === 'spin' },
-    { t: 'Symbole und Punkte', x: 'Jedes Symbol hat Chips. Bei einem Treffer gilt: Chips × Mult = Punkte. Die Rechnung siehst du unter den Walzen.', on: 'game', hl: '#status', next: true },
-    { t: 'Gewinnkombinationen', x: 'Drei gleiche Symbole auf einer aktiven Linie zählen dreifach, zwei nebeneinander einfach. Weitere Linien kaufst du im Shop.', on: 'game', hl: '#reels', next: true },
-    { t: 'Das Rundenziel', x: 'Oben stehen Punktziel und übrige Drehs. Erreiche das Ziel, bevor die Drehs ausgehen.', on: 'game', hl: '#hud-stats', next: true },
-    { t: 'Erste Runde schaffen', x: 'Dreh weiter, bis du das Punktziel erreichst. Dann ist das erste Level geschafft.', on: 'game', hl: '#spin-btn', done: () => st.hasRun && R().phase === 'shop' },
-    { t: 'Das Joker-System', x: 'Willkommen im Shop! Joker wirken dauerhaft auf jeden Dreh: mehr Chips, mehr Mult, besondere Effekte.', on: 'shop', next: true },
-    { t: 'Dein erster Joker', x: 'Kaufe einen Joker. Er erscheint rechts in deiner Joker-Leiste.', on: 'shop', hl: '.item:has(.kind)', done: () => st.hasRun && R().jokers.length > 0 },
-    { t: 'Symbole sammeln', x: 'Kaufe jetzt ein Symbol. Danach wählst du eine Walze und das Symbol, das es ersetzen soll.', on: 'shop', done: (o, s0) => st.hasRun && invCount() > s0 },
-    { t: 'Story-Belohnung', x: 'Für jedes geschaffte Story-Level bekommst du einmalig Manga Coins. Deine ersten Coins hast du schon!', on: 'any', next: true },
-    { t: 'Manga Coins', x: 'Manga Coins sind deine dauerhafte Währung. Damit kaufst du Kisten mit neuen Jokern und Symbolen. Als Geschenk bekommst du jetzt eine gewöhnliche Kiste!', on: 'any', next: true, enter: () => cmd({ op: 'tutCrate' }) },
-    { t: 'Erste Kiste öffnen', x: 'Tippe oben auf MENÜ und dann auf KISTEN. Öffne dort deine gewöhnliche Kiste. Dein Run bleibt gespeichert.', on: 'any', hl: '.menu-btn', done: o => o.op === 'openCrate' && st.res && st.res.ok },
-    { t: 'Neuer Gegenstand', x: 'Jede Kiste bringt 1 Joker und 3 Symbole. Neues gehört dir dauerhaft und taucht ab sofort im Shop auf. Doppelte werden zu Fragmenten – damit wertest du in der Sammlung auf.', on: 'any', next: true },
-    { t: 'Die Sammlung', x: 'Öffne im Hauptmenü FORTSCHRITT und dort die Sammlung. Hier siehst du alles, was du freigeschaltet hast.', on: 'any', done: o => o.op === '#collection' },
-    { t: 'Neues verwenden', x: 'Zurück in den Story-Modus: Kaufe im Shop ein Symbol oder setze mit „Symbol einsetzen“ ein Symbol aus dem Inventar auf eine Walze.', on: 'any', done: (o, s0) => (o.op === 'buy' && st.hasRun && invCount() > s0) || (o.op === 'swapSym' && st.res && st.res.ok) },
+    { t: 'Die Slotmaschine', x: 'Das ist dein Automat. Er hat drei Walzen voller Symbole. Bei jedem Dreh bleiben die Walzen stehen. Liegen passende Symbole auf einer Gewinnlinie, bekommst du Punkte.', on: 'game', hl: '#reels', next: true },
+    { t: 'Erster Dreh', x: 'Tippe auf DREHEN und lass die Walzen laufen. Jede Runde hat nur wenige Drehs, also zählt jeder.', on: 'game', hl: '#spin-btn', done: o => o.op === 'spin' },
+    { t: 'Chips × Mult', x: 'Jedes Symbol bringt Chips. Bei einem Treffer gilt: Chips × Mult = Punkte. Unter den Walzen siehst du nach jedem Dreh genau, wie gerechnet wurde.', on: 'game', hl: '#status', next: true },
+    { t: 'Gewinnlinien', x: 'Drei gleiche Symbole auf einer aktiven Linie zählen dreifach, zwei nebeneinander einfach. Am Anfang hast du nur eine Linie. Weitere Linien kaufst du später im Shop.', on: 'game', hl: '#reels', next: true },
+    { t: 'Das Rundenziel', x: 'Oben stehen das Punktziel und deine übrigen Drehs. Erreiche das Ziel, bevor die Drehs ausgehen. Jeder Abschnitt hat 3 Runden, die dritte ist ein Boss.', on: 'game', hl: '#hud-stats', next: true },
+    { t: 'Erste Runde schaffen', x: 'Dreh weiter, bis du das Punktziel erreichst. Danach geht es automatisch in den Shop.', on: 'game', hl: '#spin-btn', done: () => st.hasRun && R().phase === 'shop' },
+    { t: 'Der Shop', x: 'Willkommen im Shop! Hier gibst du das Geld aus, das du in der Runde verdient hast. Tippe auf ein Angebot, um genau zu lesen, was es kann. Geld, das du sparst, bringt Zinsen.', on: 'shop', next: true },
+    { t: 'Dein erster Joker', x: 'Joker wirken bei jedem Dreh: mehr Chips, mehr Mult oder besondere Effekte. Kaufe jetzt einen Joker. Er erscheint in deiner Joker-Leiste.', on: 'shop', hl: '.item:has(.kind)', done: () => st.hasRun && R().jokers.length > 0 },
+    { t: 'Symbole einsetzen', x: 'Kaufe ein Symbol. Danach wählst du eine Walze und das Symbol, das es ersetzen soll. So machst du deine Walzen Schritt für Schritt stärker.', on: 'shop', done: (o, s0) => (st.hasRun && invCount() > s0) || (o.op === 'swapSym' && st.res && st.res.ok) },
+    { t: 'Zur nächsten Runde', x: 'Fertig eingekauft? Tippe unten auf WEITER. Die nächste Runde hat ein höheres Punktziel.', on: 'shop', done: () => st.hasRun && R().phase !== 'shop' },
+    { t: 'Deine Joker-Leiste', x: 'Hier siehst du deine Joker. Sie wirken bei jedem Dreh nacheinander. Tippe einen Joker an, um seine Wirkung zu lesen. Gute Kombinationen geben Extra-Bonus.', on: 'game', next: true },
+    { t: 'Der Kisten-Bereich', x: 'Das ist der Kisten-Bereich. Hier kaufst du mit Manga Coins Kisten. Coins bekommst du für jedes geschaffte Story-Level. Als Geschenk liegt hier schon eine Kiste für dich bereit!', on: 'crates', gate: 'symCrates', next: true, way: 'Neu freigeschaltet: KISTEN. Tippe oben auf MENÜ und dann auf KISTEN. Dein Run bleibt gespeichert.' },
+    { t: 'Kiste öffnen', x: 'Öffne jetzt deine Geschenk-Kiste. Tippe dazu auf ÖFFNEN bei der Kiste.', on: 'crates', gate: 'symCrates', done: o => o.op === 'openCrate' && st.res && st.res.ok, way: 'Gehe im Hauptmenü zu KISTEN und öffne deine Geschenk-Kiste.' },
+    { t: 'Was in Kisten steckt', x: 'Jede Kiste bringt 1 Joker und 3 Symbole. Neues gehört dir für immer und taucht ab jetzt im Shop auf. Doppelte werden zu Fragmenten. Damit wertest du später in der Sammlung auf.', on: 'crates', gate: 'symCrates', next: true, way: 'Gehe im Hauptmenü zurück zu KISTEN.' },
+    { t: 'Die Bossrunde', x: 'Jede dritte Runde ist ein Boss. Er hat eine gemeine Regel, zum Beispiel halbierter Mult oder eine gesperrte Linie. Die Regel steht oben. Plane deine Drehs darum herum.', on: 'boss', next: true },
+    { t: 'Die Sammlung', x: 'Das ist deine Sammlung. Hier siehst du alle Joker und Symbole, die du besitzt. Graue Felder hast du noch nicht. Tippe ein Bild an, um alles darüber zu lesen.', on: 'col', gate: 'collection', next: true, way: 'Neu freigeschaltet: SAMMLUNG. Öffne im Hauptmenü FORTSCHRITT, dort den Reiter Sammlung.' },
+    { t: 'Aufwerten', x: 'Mit Fragmenten aus doppelten Kisten-Inhalten wertest du Joker und Symbole auf, bis Stufe 5. Jede Stufe macht sie stärker. Aufgewertet wird nur, wenn du selbst den Knopf drückst.', on: 'col', gate: 'collection', next: true, way: 'Öffne im Hauptmenü FORTSCHRITT, dort den Reiter Sammlung.' },
+    { t: 'Dein Story-Weg', x: 'Hier siehst du deinen Weg durch die Welten. Jede Welt hat 8 Abschnitte. Besiegte Bosse und gelesene Manga-Seiten kannst du hier jederzeit nachlesen.', on: 'story', gate: 'collection', next: true, way: 'Tippe oben auf den Reiter Story & Endlos.' },
+    { t: 'Herausforderungen', x: 'Neu: Herausforderungen. Das sind besondere Ziele, zum Beispiel viele Punkte mit einem Dreh. Jede geschaffte Herausforderung bringt Extra-Coins.', on: 'chg', gate: 'challenges', next: true, way: 'Neu freigeschaltet: HERAUSFORDERUNGEN. Tippe im Hauptmenü unten auf den STORY-Kasten und dann auf Herausforderungen.' },
+    { t: 'Neue Kisten-Ränge', x: 'Ab jetzt gibt es epische und legendäre Kisten. Sie kosten mehr Coins, bringen aber seltenere Joker und Symbole. Die Chancen stehen bei jeder Kiste.', on: 'crates', gate: 'jokerCrates', next: true, way: 'Neu freigeschaltet: bessere Kisten. Öffne im Hauptmenü KISTEN.' },
+    { t: 'Legendäre Symbole', x: 'Ab jetzt können legendäre Symbole erscheinen. Sie haben einen goldenen Rahmen und sehr starke Fähigkeiten. Du findest sie in Kisten und im Shop.', on: 'col', gate: 'legendSyms', next: true, way: 'Neu: legendäre Symbole. Öffne im Hauptmenü FORTSCHRITT, dort die Sammlung.' },
+    { t: 'Endlosmodus', x: 'Geschafft: Der Endlosmodus ist offen! Dort spielst du ohne Ende immer weiter und jagst deinen Rekord. Damit kennst du jetzt alle Bereiche. Viel Spaß!', on: 'menu', gate: 'endless', next: true, way: 'Neu freigeschaltet: ENDLOSMODUS. Schau ins Hauptmenü.' },
   ];
+  // Spielhilfe-Lektionen, die ein Schritt schon erklärt (Kiko wiederholt sie nicht)
+  const LESSON = { 6: 'money', 14: 'boss', 17: 'chapter', 18: 'challenges', 19: 'jokerCrates', 20: 'legendSyms', 21: 'endless' };
   let base = 0, hl = null, lastStep = -1;
   const invCount = () => { const inv = (st.hasRun && R().inv) || {}; return Array.isArray(inv) ? inv.reduce((a, x) => a + (x[1] || 0), 0) : Object.values(inv).reduce((a, b) => a + b, 0); };
   const active = () => st.prog && !st.prog.tutDone && Core;
-  const step = () => (st.prog && st.prog.tutStep) || 0;
+  // gespeichert als 100 + Schritt; alte Spielstände (0–15 vom früheren 15er-Tutorial) passend übernehmen
+  const step = () => { const r = (st.prog && st.prog.tutStep) || 0; return r >= 100 ? Math.min(S.length, r - 100) : r <= 5 ? Math.max(0, r) : r <= 8 ? 6 : r <= 12 ? 11 : 15; };
+  const flags = () => (st.meta && st.meta.flags) || [];
   function go(n) {
-    if (n >= S.length) { cmd({ op: 'tutorial', step: S.length, done: true }); autosave(true); ProgFx && ProgFx.handle(['unlock:story']); toast('Tutorial geschafft! Viel Spaß beim Freischalten.'); render(); return; }
-    cmd({ op: 'tutorial', step: n }); autosave(); base = invCount(); if (S[n].enter) S[n].enter(); render();
+    for (let i = 0; i < Math.min(n, S.length); i++) if (LESSON[i] && !flags().includes('guide:' + LESSON[i])) cmd({ op: 'guide', id: LESSON[i] });
+    if (n >= S.length) { cmd({ op: 'tutorial', step: 100 + S.length, done: true }); autosave(true); ProgFx && ProgFx.handle(['unlock:story']); toast('Tutorial geschafft! Du kennst jetzt alle Bereiche.'); render(); if (screen === 'menu') menu(); return; }
+    cmd({ op: 'tutorial', step: 100 + n }); autosave(); base = invCount(); render(); if (screen === 'menu') menu();
   }
-  function where() { const ov = !$('overlay').classList.contains('hidden'); if (ov && panelKind === 'shop') return 'shop'; return screen; }
+  function where() {
+    const ov = !$('overlay').classList.contains('hidden');
+    if (ov) return panelKind === 'shop' ? 'shop' : panelKind === 'crates' ? 'crates' : panelKind === 'proginfo' ? (progInfoTab === 'chg' ? 'chg' : 'proginfo') : 'panel';
+    if (screen === 'progress') return progTab === 'col' ? 'col' : progTab === 'story' ? 'story' : 'progress';
+    return screen;   // game, menu, story, login, …
+  }
+  // ist der Schritt jetzt dran? (Freischaltung da, Grundlagen nur im ersten Abschnitt, Boss nur im Bosskampf)
+  function gateOk(s) {
+    const Fe = (st.prog || {}).features || {};
+    if (s.gate && !Fe[s.gate]) return false;
+    if (s.on === 'game' || s.on === 'boss') { if (!st.hasRun) return false; return s.on === 'boss' ? !!st.bossOn : !st.bossOn && R().ante === 1; }
+    if (s.on === 'shop') return st.hasRun && R().ante === 1;
+    return true;
+  }
+  function here(s, w) { if (s.on === 'boss') return w === 'game' && !!st.bossOn && $('boss-band').classList.contains('hidden'); return s.on === w; }
   function render() {
     let box = $('tut'); if (!active()) { if (box) box.remove(); clearHl(); return; }
-    const n = step(), s = S[n]; if (!s) return;
-    // Stück für Stück: Kisten-Schritte (9–12) erst nach 2 geschafften Runden, Sammlung (13–14) erst nach 3
-    const Fe = (st.prog || {}).features || {};
-    if ((n >= 9 && n <= 12 && !Fe.symCrates) || (n >= 13 && !Fe.collection)) { if (box) box.classList.add('hidden'); clearHl(); return; }
+    let n = step();
+    if (n >= S.length) { go(S.length); return; }
+    // wer die Grundlagen im ersten Abschnitt verpasst hat, macht beim Kisten-Bereich weiter
+    if (n <= 10 && st.hasRun && R().ante > 1) { go(11); return; }
+    const s = S[n], Fe = (st.prog || {}).features || {};
+    // Geschenk-Kiste erst, wenn der Kisten-Bereich wirklich offen ist
+    if (n >= 11 && n <= 13 && Fe.symCrates && !flags().includes('tutCrate')) { cmd({ op: 'tutCrate' }); autosave(); if (screen === 'menu') menu(); }
     if (n !== lastStep) { lastStep = n; base = invCount(); }
-    // Übersicht: kein Tutorial im Bosskampf und nach dem ersten Abschnitt
-    const late = st.hasRun && (st.bossOn || (n < 9 && R().ante > 1));
-    const w = where(), show = !late && (s.on === 'any' ? (w !== 'login' && w !== 'load' && w !== 'story') : s.on === 'shop' ? w === 'shop' : (w === 'game' && $('overlay').classList.contains('hidden')));
+    const w = where(), ok = gateOk(s), at = ok && here(s, w);
+    // nicht im Bereich: nur zwischen den Runden (Shop, Menü, Fortschritt, Kisten) den Weg zeigen, nie beim Drehen
+    const pointer = ok && !at && s.way && ['shop', 'menu', 'crates', 'proginfo', 'chg', 'col', 'story', 'progress'].includes(w);
+    const show = at || pointer;
     if (!box) { box = h('div', 'tutbox'); box.id = 'tut'; document.body.appendChild(box); }
-    box.classList.toggle('hidden', !show);
-    const key = n + '|' + show + '|' + w; if (box.dataset.k === key) return; box.dataset.k = key;
-    box.innerHTML = `<div class="tut-top"><span class="tut-n">TUTORIAL ${n + 1}/${S.length}</span><a class="tut-skip">Überspringen</a></div><div class="tut-t">${esc(s.t)}</div><div class="tut-x">${esc(s.x)}</div><div class="tut-dots">${S.map((_, i) => `<i class="${i < n ? 'ok' : i === n ? 'cur' : ''}"></i>`).join('')}</div>${s.next ? '<button class="btn primary tut-next">WEITER</button>' : '<div class="tut-wait">Führe die Aktion aus, dann geht es weiter.</div>'}`;
+    box.classList.toggle('hidden', !show); box.classList.toggle('way', !!pointer);
+    const key = n + '|' + show + '|' + at + '|' + w; if (box.dataset.k === key) return; box.dataset.k = key;
+    const act = at ? (s.next ? '<button class="btn primary tut-next">WEITER</button>' : '<div class="tut-wait">Führe die Aktion aus, dann geht es weiter.</div>') : '<div class="tut-wait">Dort wird alles genau erklärt.</div>';
+    box.innerHTML = `<div class="tut-top"><span class="tut-n">TUTORIAL ${n + 1}/${S.length}${at ? '' : ' · WEG'}</span><a class="tut-skip">Überspringen</a></div><div class="tut-t">${esc(s.t)}</div><div class="tut-x">${esc(at ? s.x : s.way)}</div><div class="tut-dots">${S.map((_, i) => `<i class="${i < n ? 'ok' : i === n ? 'cur' : ''}"></i>`).join('')}</div>${act}`;
     const nb = box.querySelector('.tut-next'); if (nb) nb.onclick = () => { Snd.sfx(0); go(n + 1); };
     box.querySelector('.tut-skip').onclick = () => confirmBox('Tutorial überspringen?', 'Du kannst trotzdem alles normal spielen. Die Story-Freischaltungen kommen wie gewohnt mit deinem Fortschritt.', () => { cmd({ op: 'tutorial', done: true }); autosave(true); render(); if (screen === 'menu') menu(); });
-    clearHl(); box.classList.remove('top'); if (show && s.hl) { const el = document.querySelector(s.hl); if (el) { el.classList.add('tut-hl'); hl = el; placeBox(box, el); } }
+    clearHl(); box.classList.remove('top'); if (at && s.hl) { const el = document.querySelector(s.hl); if (el) { el.classList.add('tut-hl'); hl = el; placeBox(box, el); } }
   }
   // Handy: Kasten weicht nach oben aus, wenn er das markierte Element verdecken würde
   function placeBox(box, el) { const a = box.getBoundingClientRect(), b = el.getBoundingClientRect(); if (a.top < b.bottom - 6 && a.bottom > b.top + 6 && b.top > a.height + 20) box.classList.add('top'); }
   function clearHl() { if (hl) hl.classList.remove('tut-hl'); hl = null; }
   function onCmd(o) {
-    if (!active() || !o || o.op === 'tutorial' || o.op === 'tutCrate') return;
-    const n = step(), s = S[n]; if (s && s.done && s.done(o, base)) go(n + 1); else setTimeout(render, 0);
+    if (!active() || !o || o.op === 'tutorial' || o.op === 'tutCrate' || o.op === 'guide') return;
+    const n = step(), s = S[n]; if (s && s.done && gateOk(s) && s.done(o, base)) go(n + 1); else setTimeout(render, 0);
   }
+  // sichtbar = Kasten zeigt gerade etwas (dann wartet Kikos Spielhilfe)
+  const visible = () => { const b = $('tut'); return !!(active() && b && !b.classList.contains('hidden')); };
+  // Menü: welcher Bereich ist gerade dran? (zum Hervorheben der Knöpfe)
+  const area = () => { if (!active()) return ''; const n = step(), s = S[n]; return s && gateOk(s) ? s.on : ''; };
   setInterval(() => { if (active()) render(); else if ($('tut')) render(); }, 600);
-  return { onCmd, render, event(name) { onCmd({ op: '#' + name }); } };
+  const basics = () => !!(active() && step() < 11);   // in den Grundlagen keine zusätzlichen Tipps
+  return { onCmd, render, visible, area, basics, event(name) { onCmd({ op: '#' + name }); } };
 })();
 
 // ---------------- Spielhilfe im Story-Verlauf: Kiko erklärt jeden Bereich, sobald er relevant wird (Story.json "guide") ----------------
@@ -615,13 +652,14 @@ const Guide = (() => {
       challenges: () => !!F.challenges, jokerCrates: () => !!F.jokerCrates, legendSyms: () => !!F.legendSyms, endless: () => !!F.endless,
       defeat: () => (stats.losses || 0) >= 1,
     };
-    for (const l of L()) if (!seen(l.id) && fits(l.where, p) && T[l.id] && T[l.id]()) return l;
+    const tutLater = ['money', 'boss', 'chapter', 'challenges', 'jokerCrates', 'legendSyms', 'endless'];   // kommt noch im Tutorial-Weg
+    for (const l of L()) if (!seen(l.id) && fits(l.where, p) && T[l.id] && !(!P.tutDone && tutLater.includes(l.id)) && T[l.id]()) return l;
     return null;
   }
   const busy = () => (typeof spinning !== 'undefined' && spinning) || (typeof tally !== 'undefined' && tally.running) || document.querySelector('.pbanner');
   function tick() {
     if (cur) { if (!replay) { const ok = !busy() && fits(cur.where, place()); const el = $('guide'); if (el) el.classList.toggle('hidden', !ok); } return; }
-    if (cool > Date.now() || !Core || !st.prog || !st.prog.tutDone || off() || screen === 'story' || busy()) return;
+    if (cool > Date.now() || !Core || !st.prog || Tut.visible() || Tut.basics() || off() || screen === 'story' || busy()) return;
     const l = trigger(place()); if (l) show(l, false);
   }
   function show(l, isReplay) {

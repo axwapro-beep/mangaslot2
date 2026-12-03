@@ -192,10 +192,11 @@ function menu() {
     else if (m.stats && m.stats.endless_bestAnte) sub(`<span class="caption cyan">REKORD: ABSCHNITT ${m.stats.endless_bestAnte} · ${num(m.stats.endless_bestScore)} PUNKTE</span>`);
   } else locked('02', 'ENDLOSMODUS', 'endless');
   const nAch = (m.unlocked || []).filter(u => IDX.achievements[u]).length;
-  if (F.collection || (tutOn && ts >= 13)) btn('03', `FORTSCHRITT · ${nAch}/${D.achievements.length}`, tutOn && ts === 13, () => progress(tutOn && ts === 13 ? 'col' : 'story'));
+  const ta = typeof Tut !== 'undefined' ? Tut.area() : ''; void tutOn; void ts;   // Tutorial-Weg: Knopf zum aktuellen Bereich leuchtet
+  if (F.collection) btn('03', `FORTSCHRITT · ${nAch}/${D.achievements.length}`, ta === 'col' || ta === 'story', () => progress(ta === 'col' ? 'col' : 'story'));
   else locked('03', 'FORTSCHRITT & SAMMLUNG', 'collection');
   const nCr = crateTotal();
-  if (F.symCrates || (tutOn && ts >= 11)) btn('04', nCr ? `KISTEN · ${nCr} ZU ÖFFNEN` : 'KISTEN', nCr > 0, () => openCrates());
+  if (F.symCrates || nCr > 0) btn('04', nCr ? `KISTEN · ${nCr} ZU ÖFFNEN` : 'KISTEN', nCr > 0 || ta === 'crates', () => openCrates());
   else locked('04', 'KISTEN', 'symCrates');
   btn('05', 'EINSTELLUNGEN', false, () => { openSettings(); });
   btn('06', 'ABMELDEN', false, () => logout());
