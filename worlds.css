@@ -277,3 +277,19 @@ table.odds tr.frag td { font-size: 11px; background: #f3f8ff; } table.odds tr.fr
   #scr-game.active { padding-bottom: calc(118px + env(safe-area-inset-bottom)) !important; }
   #tally-wrap.show { bottom: calc(120px + env(safe-area-inset-bottom)) !important; }
 }
+
+/* Übersicht 2 (2026-12-03): Hinweise und kleine Banner kompakt und oben, damit Walzen und Shop frei bleiben */
+.toast { top: calc(6px + env(safe-area-inset-top)) !important; padding: 5px 14px !important; font-size: 13px; line-height: 1.3; box-shadow: 3px 3px 0 var(--line) !important; max-width: min(520px, 90vw) !important; }
+.pbanner:not(.world):not(.big):not(.gcrate) { top: calc(8px + env(safe-area-inset-top)); }
+.pbanner:not(.world):not(.big):not(.gcrate) .pb-burst { display: none; }
+.pbanner:not(.world):not(.big):not(.gcrate) .pb-in { min-width: 0; padding: 6px 18px; box-shadow: 5px 5px 0 var(--red); }
+.pbanner:not(.world):not(.big):not(.gcrate) .pb-t { font-size: 26px; }
+.pbanner:not(.world):not(.big):not(.gcrate) .pb-k { font-size: 10px; }
+/* Desktop: MENÜ und Musik-Knopf liegen oben rechts – Joker-Spalte etwas tiefer, damit nichts übereinander steht */
+@media (min-width: 1101px) and (min-height: 641px) { #scr-game.active .hud-right { padding-top: 40px; } }
+/* Handy quer: Fortschritt/Sammlung kompakter, damit mehr Karten auf eine Seite passen */
+@media (max-height: 500px) and (orientation: landscape) {
+  #scr-progress .tabs { margin-bottom: 2px; gap: 3px; } #scr-progress .tabs .btn { min-height: 26px; padding: 2px 8px; font-size: 11px; }
+  #scr-progress .title-band { margin-top: 4px; padding-top: 6px; padding-bottom: 4px; }
+  .citem { padding: 3px 5px; } .citem .ci-frag { margin-top: 0; } .btn.up { min-height: 22px; font-size: 10px; padding: 1px 4px; }
+}

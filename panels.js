@@ -454,7 +454,7 @@ const ProgFx = (() => {
     const el = h('div', 'pbanner ' + (it.cls || ''), it.x && it.x.html ? it.x.html : `<div class="pb-burst"></div><div class="pb-in">${it.x && it.x.pre ? it.x.pre : ''}<div class="pb-k">${esc(it.kind)}</div><div class="pb-t">${esc(it.title)}</div>${it.sub ? `<div class="pb-s">${esc(it.sub)}</div>` : ''}</div>`);
     if (it.x && it.x.style) el.setAttribute('style', it.x.style);
     document.body.appendChild(el); Snd.sfx(it.cls === 'world' ? 15 : it.cls === 'big' || it.cls === 'gcrate' ? 11 : 1);
-    const dur = it.cls === 'world' ? 4200 : it.cls === 'big' || it.cls === 'gcrate' ? 3200 : 2200;
+    const dur = it.cls === 'world' ? 4200 : it.cls === 'big' || it.cls === 'gcrate' ? 2600 : 1600;   // Übersicht: kleine Banner kürzer
     let gone = false; const fin = () => { if (gone) return; gone = true; cur = null; el.remove(); next(); };
     cur = { it, el, stop: () => { gone = true; cur = null; el.remove(); } };
     el.onclick = fin;

@@ -60,6 +60,7 @@ function fitPage(box) {
   // ganze Zeilen im Raster: auf ein Vielfaches der Spaltenzahl kürzen
   const cols = kids.filter(k => Math.abs(k.offsetTop - kids[0].offsetTop) < 2).length || 1;
   if (per > cols) per -= per % cols;
+  else if (per < cols) per = cols;   // Übersicht: mindestens eine ganze Zeile zeigen (quer passte sonst nur 1 Karte pro Seite)
   const pages = Math.ceil(kids.length / per); let p = Math.min(pageMemo[key] || 0, pages - 1);
   const L = bar.querySelector('.pg-l'), Rb = bar.querySelector('.pg-r');
   const draw = () => { kids.forEach((k, i) => k.style.display = i >= p * per && i < (p + 1) * per ? '' : 'none'); bar.querySelector('span').textContent = `SEITE ${p + 1} / ${pages}`; L.classList.toggle('off', p === 0); Rb.classList.toggle('off', p === pages - 1); pageMemo[key] = p; };
