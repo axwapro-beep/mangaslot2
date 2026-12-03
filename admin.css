@@ -1,0 +1,20 @@
+/* MangaSlot – Admin-Seite (nutzt die Farben/Bausteine aus style.css) */
+body.admin-page { overflow: auto; height: auto; min-height: 100vh; }
+.adm { display: flex; justify-content: center; padding: 24px 12px; }
+.adm-card { width: min(1100px, 96vw); padding: 0 0 18px; }
+.adm-form { padding: 18px 18px 0; display: flex; flex-direction: column; gap: 12px; max-width: 420px; margin: 0 auto; }
+.adm-form label { display: flex; flex-direction: column; font-weight: 800; font-size: 13px; letter-spacing: .06em; gap: 4px; }
+.adm-form input { font: 700 17px Rounded; padding: 9px 11px; border: 2.5px solid var(--line); border-radius: 3px; background: #fff; user-select: text; -webkit-user-select: text; }
+.adm-note { margin: 0; font-size: 14px; color: var(--mute); }
+.adm-msg { text-align: center; margin: 12px 16px 0; font-weight: 800; color: var(--red); min-height: 1em; }
+.adm-sum { padding: 14px 18px 6px; font-weight: 800; }
+.adm-scroll { overflow-x: auto; padding: 0 12px; }
+.adm-table { width: 100%; border-collapse: collapse; font: 600 14px Rounded; }
+.adm-table th { text-align: left; font-size: 12px; letter-spacing: .05em; border-bottom: 2.5px solid var(--line); padding: 8px 8px; white-space: nowrap; }
+.adm-table td { border-bottom: 1px solid #d6cfc2; padding: 7px 8px; white-space: nowrap; }
+.adm-table td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.adm-table .tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 1px 6px; margin-left: 6px; border: 2px solid var(--line); background: var(--yellow); }
+.adm-table .dim { color: var(--faint); }
+.adm-bar { display: flex; gap: 10px; align-items: center; justify-content: flex-end; padding: 14px 18px 0; flex-wrap: wrap; }
+.adm-bar span { margin-right: auto; font-weight: 800; color: var(--mute); }
+[hidden] { display: none !important; }

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>MangaSlot – Admin</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+<!-- Admin-Bereich: die Seite selbst ist öffentlich, die Daten liefert der Server aber nur an Admin-Accounts
+     (Supabase-Funktion admin_overview prüft die Tabelle public.admins). -->
+<main class="adm">
+  <div class="ink-panel adm-card">
+    <div class="title-band"><span class="eye">MANGASLOT · NUR FÜR DEN BETREIBER</span><h2>ADMIN</h2></div>
+
+    <form id="a-login" class="adm-form" autocomplete="on" hidden>
+      <label>Benutzername<input id="a-user" name="username" autocomplete="username" maxlength="20" required></label>
+      <label>Passwort<input id="a-pass" name="password" type="password" autocomplete="current-password" maxlength="72" required></label>
+      <button class="btn primary" type="submit">ANMELDEN</button>
+    </form>
+
+    <form id="a-claim" class="adm-form" hidden>
+      <p class="adm-note">Dieser Account hat keine Admin-Rechte. Wer den einmaligen Admin-Code hat, kann ihn hier einlösen – danach ist der Code verbraucht.</p>
+      <label>Admin-Code<input id="a-code" autocomplete="off" maxlength="80" required></label>
+      <button class="btn primary" type="submit">CODE EINLÖSEN</button>
+    </form>
+
+    <section id="a-list" hidden>
+      <div class="adm-sum" id="a-sum"></div>
+      <div class="adm-scroll"><table class="adm-table">
+        <thead><tr><th>Spieler</th><th>Registriert</th><th>Zuletzt angemeldet</th><th>Saison 2 gespeichert</th><th>Story-Level</th><th>Coins</th><th>Runs</th><th>Spielzeit</th><th>Saison 1</th></tr></thead>
+        <tbody id="a-rows"></tbody>
+      </table></div>
+    </section>
+
+    <p id="a-msg" class="adm-msg"></p>
+    <div class="adm-bar" id="a-bar" hidden>
+      <span id="a-who"></span>
+      <button class="btn" type="button" id="a-reload">Aktualisieren</button>
+      <button class="btn danger" type="button" id="a-logout">Abmelden</button>
+    </div>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

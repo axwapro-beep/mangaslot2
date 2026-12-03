@@ -1,0 +1,310 @@
+{
+ "info": "MangaSlot – Story-Modus. Szenen-IDs: prolog, epilog, chN_intro, chN_boss, chN_outro, chN_defeat. Neue Kapitel: Eintrag in chapters + Boss in SlotData.json (modes.story.bosses).",
+ "characters": {
+  "ren": { "name": "Ren", "art": "ren" },
+  "kiko": { "name": "Kiko", "art": "kiko" },
+  "tetsu": { "name": "Opa Tetsu", "art": "tetsu" },
+  "bolt": { "name": "Bolt", "art": "bolt" },
+  "krake": { "name": "Kapitän Krake", "art": "krake" },
+  "rei": { "name": "Schwester Rei", "art": "rei" },
+  "mute": { "name": "Professor Mute", "art": "mute" },
+  "rost": { "name": "Madame Rost", "art": "rost" },
+  "riegel": { "name": "Wächter Riegel", "art": "riegel" },
+  "kusari": { "name": "Kusari", "art": "kusari" },
+  "croupier": { "name": "Der Croupier", "art": "croupier" }
+ },
+ "guide_info": "Spielhilfe im Story-Verlauf: jede Lektion erscheint einmal, sobald der Bereich zum ersten Mal relevant wird (Auslöser im Code: PC SSlotUI GuideTrigger, Web panels.js Guide). where: game | shop | menu | any. Gesehen = Flag guide:<id> im Spielstand.",
+ "guide": [
+  { "id": "story", "who": "kiko", "where": "any", "title": "Der Story-Weg", "hint": "nach dem Tutorial",
+    "text": "Die Story hat 8 Kapitel mit je 3 Leveln: zwei normale Runden, dann ein Boss. Jedes Level gibt beim ersten Abschluss Manga Coins, jedes Kapitel einen Bonus und eine Gratis-Kiste. Mit jedem Kapitel kommen neue Symbole und Karten in den Shop. Ich erkläre dir jeden neuen Bereich genau dann, wenn er wichtig wird!" },
+  { "id": "money", "who": "kiko", "where": "shop", "title": "Geld und Zinsen", "hint": "im ersten Shop nach dem Tutorial",
+    "text": "Nach jeder geschafften Runde gibt es Geld: $4, $5 oder $7, dazu $1 für jeden übrigen Dreh und Zinsen von $1 je $5 Guthaben (bis $5). Sparen lohnt sich also! NEU WÜRFELN tauscht das Angebot aus und wird jedes Mal $1 teurer. Geld gilt nur in diesem Run, Manga Coins bleiben für immer." },
+  { "id": "lines", "who": "kiko", "where": "shop", "title": "Gewinnlinien", "hint": "wenn eine Gewinnlinie im Shop liegt",
+    "text": "Am Anfang zählt nur die Mittellinie. Im Shop kaufst du weitere: oben, unten, zwei Diagonalen, V, Dach und Zickzack, bis zu 9 Stück. Jede Linie wird bei jedem Dreh geprüft. Mehr Linien bedeuten mehr Treffer pro Dreh." },
+  { "id": "reelparts", "who": "kiko", "where": "shop", "title": "Walzen ausbauen", "hint": "wenn ein Walzenplatz oder Symbol-Level im Shop liegt",
+    "text": "Ein Walzenplatz verlängert einen Walzenstreifen um ein Feld. Ein Symbol-Level gibt diesem Symbol auf allen Walzen mehr Chips pro Treffer. Je öfter ein starkes Symbol auf deinen Walzen liegt, desto häufiger trifft es." },
+  { "id": "upgrades", "who": "kiko", "where": "shop", "title": "Automaten-Upgrades", "hint": "wenn ein Upgrade im Shop liegt",
+    "text": "Upgrades bauen mich selbst aus und gelten bis zum Ende des Runs: Extra-Hebel (+1 Dreh), Verstärker (+1 Mult), Kettenreaktion (mehrere Linien verstärken sich), Halte-Taste, Sparschwein (mehr Zinsen) und Joker-Halterung (+2 Plätze). Die meisten lassen sich mehrmals stufen." },
+  { "id": "cards", "who": "kiko", "where": "any", "title": "Verbrauchskarten", "hint": "wenn du deine erste Karte besitzt",
+    "text": "Karten liegen in deinen 3 Kartenplätzen, bis du sie unter KARTEN benutzt. Effekt-Karten wie Turbo (nächster Dreh ×3) oder Bonusdrehs wirken in der laufenden Runde. Symbol-Karten verbessern ein Symbol dauerhaft: Verbessert (Chips ×1,5), Gold (Chips ×2, +$1 je Treffer) oder Diamant (Chips ×3, ×1,5 Mult). Feld-Karten vergrößern dein Spielfeld." },
+  { "id": "swap", "who": "kiko", "where": "any", "title": "Symbole austauschen", "hint": "wenn du zum ersten Mal ein Symbol austauschst",
+    "text": "So baust du deine Walzen um: Kaufst du im Shop ein Symbol, wählst du zuerst eine Walze, dann das Symbol, das weichen soll, und bestätigst den Tausch. Nur dieses eine Feld ändert sich. Mit Zurück gehst du einen Schritt zurück, mit Abbrechen kommt das Symbol in dein Inventar und du tauschst später." },
+  { "id": "combo", "who": "kiko", "where": "any", "title": "Joker-Kombos", "hint": "sobald du zwei Joker besitzt",
+    "text": "Manche Joker sind Kombo-Partner: Liegen beide in deiner Leiste, werden sie deutlich stärker. Unbekannte Partner stehen als „?“ auf der Karte, bis du sie entdeckst. Besitzt du einen Joker, erscheint sein Partner im Shop viermal so oft. Entdeckte Kombos findest du unter Fortschritt → Sammlung → Kombos." },
+  { "id": "bench", "who": "kiko", "where": "any", "title": "Joker-Leiste und Bank", "hint": "wenn die Joker-Leiste voll ist",
+    "text": "In deiner Leiste wirken 6 Joker (mit der Joker-Halterung mehr). Was nicht hineinpasst, wartet auf der Bank und wirkt dort nicht. Tauschen kannst du im Shop und vor dem ersten Dreh einer Runde. Ein verkaufter Joker bringt Geld zurück." },
+  { "id": "hold", "who": "kiko", "where": "game", "title": "Walzen halten", "hint": "wenn du Halten freigeschaltet hast",
+    "text": "Mit Halten bleibt eine Walze beim nächsten Dreh stehen: Klicke die Walze vor dem Drehen an. Perfekt, wenn schon starke Symbole auf einer Linie liegen. Wie oft du pro Runde halten darfst, steht am Automaten." },
+  { "id": "boss", "who": "kiko", "where": "game", "title": "Bosskampf", "hint": "beim ersten Boss",
+    "text": "Jedes dritte Level ist ein Boss mit einer eigenen gemeinen Regel, zum Beispiel halbierter Mult, eine gesperrte Linie oder ein gefesselter Joker. Die Regel steht oben am Automaten. Stell dich darauf ein! Ein Sieg bringt Manga Coins und eine Symbol-Kiste." },
+  { "id": "wild", "who": "kiko", "where": "game", "title": "Joker-Symbole", "hint": "wenn ein Joker-Symbol auf deinen Walzen liegt",
+    "text": "Joker-Symbole auf den Walzen ersetzen jedes andere Symbol und machen so Treffer komplett. Manche bringen Extras: Chips, Geld, ×2 Mult oder einen Bonusdreh. Nicht verwechseln mit den Joker-Karten in deiner Leiste!" },
+  { "id": "abilities", "who": "kiko", "where": "game", "title": "Kämpfer mit Fähigkeiten", "hint": "wenn ein Fähigkeiten-Symbol auf deinen Walzen liegt",
+    "text": "Seltene Kämpfer haben Fähigkeiten: Der Aura-Meister verdoppelt die Chips seiner Nachbarn, Oni gibt ×2 Mult, Raiko wertet Treffer doppelt, Hiro setzt seine Walze in Flammen, Mira verwandelt ihre Nachbarn und Ryujin bringt einen Bonusdreh. Ihre Fähigkeit steht im Shop und in der Sammlung." },
+  { "id": "freespins", "who": "kiko", "where": "game", "title": "Freispiele", "hint": "bei deinen ersten Freispielen",
+    "text": "FREE-SPINS-Stempel landen unabhängig von den Walzen auf dem Feld. 3, 4 oder 5 und mehr Stempel geben 5, 8 oder 12 Freispiele. Freispiele verbrauchen keine normalen Drehs, und die Symbole unter den Stempeln zählen ganz normal." },
+  { "id": "field", "who": "kiko", "where": "game", "title": "Großes Spielfeld", "hint": "wenn dein Feld größer als 3×3 ist",
+    "text": "Dein Feld ist jetzt größer als 3×3! Jedes 3×3-Fenster darin wird mit deinen Linien ausgewertet: das erste voll, jedes weitere mit 60 %. Mehr Fenster bedeuten mehr Treffer pro Dreh." },
+  { "id": "chapter", "who": "kiko", "where": "menu", "title": "Kapitel geschafft", "hint": "nach Kapitel 1",
+    "text": "Für jedes abgeschlossene Kapitel gibt es einen Coin-Bonus und eine Gratis-Kiste: nach ungeraden Kapiteln eine Symbol-Kiste, nach geraden eine Joker-Kiste. Außerdem kommen neue Symbole und Karten in den Shop. Kisten öffnest du im Hauptmenü unter KISTEN." },
+  { "id": "challenges", "who": "kiko", "where": "menu", "title": "Herausforderungen", "hint": "wenn Herausforderungen freigeschaltet sind",
+    "text": "Ab jetzt warten Herausforderungen auf dich, zum Beispiel bestimmte Treffer, große Felder oder viele Freispiele. Jede gibt einmalig Manga Coins. Du findest sie im Hauptmenü unter FORTSCHRITT, der Balken zeigt, wie weit du bist." },
+  { "id": "jokerCrates", "who": "kiko", "where": "menu", "title": "Joker-Kisten", "hint": "wenn Joker-Kisten freigeschaltet sind",
+    "text": "Joker-Kisten enthalten nur legendäre Joker, die es nirgendwo sonst gibt. Du bekommst eine für jeden gewonnenen Run und nach geraden Kapiteln, oder du kaufst sie mit Manga Coins. Joker, die du schon hast, werden zu Coins." },
+  { "id": "legendSyms", "who": "kiko", "where": "menu", "title": "Legendäre Symbole", "hint": "wenn legendäre Symbole freigeschaltet sind",
+    "text": "Symbol-Kisten können jetzt auch legendäre Symbole enthalten, zum Beispiel Ryujin oder die Joker-Symbole. Einmal gezogen, gehören sie dir dauerhaft und tauchen ab dann im Shop auf." },
+  { "id": "endless", "who": "kiko", "where": "menu", "title": "Endlos-Modus", "hint": "wenn der Endlos-Modus freigeschaltet ist",
+    "text": "Der Endlos-Modus ist frei! Dort geht es nach Abschnitt 8 immer weiter: Die Ziele wachsen schneller und Bosse bekommen eine zweite Regel. Jeder besiegte Endlos-Boss bringt mehr Coins, je weiter du kommst. Du startest ihn im Hauptmenü." },
+  { "id": "defeat", "who": "kiko", "where": "menu", "title": "Verloren? Weiter geht's!", "hint": "nach deiner ersten Niederlage",
+    "text": "Ein verlorener Run ist kein Weltuntergang: Manga Coins, Kisten, Freischaltungen und deine Sammlung bleiben dir. Schon geschaffte Story-Level geben ihre Coins nicht noch einmal, aber mit jeder Freischaltung kommst du stärker zurück." }
+ ],
+ "scenes": {
+  "prolog": [
+   { "layout": "3", "panels": [
+     { "bg": "city", "caption": "Neo-Kabuki. Eine Stadt, in der Glück die einzige Währung ist." },
+     { "bg": "tone", "art": "tetsu", "pos": "left", "caption": "Vor einem Jahr verschwand mein Opa Tetsu.", "bubbles": [ { "who": "tetsu", "text": "Glück kann man nicht stehlen, Ren. Man muss es bauen." } ] },
+     { "bg": "black", "art": "croupier", "pos": "right", "caption": "Seitdem saugt das Haus Jackpot das Glück der Stadt in seine Automaten.", "sfx": "ズズズ" }
+   ] },
+   { "layout": "4", "panels": [
+     { "bg": "tone", "art": "ren", "pos": "left", "caption": "Ich bin Ren. Mechaniker-Lehrling. Pleite.", "bubbles": [ { "who": "ren", "text": "Opas Werkstatt … ein letzter Blick." } ] },
+     { "bg": "machine", "caption": "Unter der Plane: sein letzter Automat. „OVERDRIVE“." },
+     { "bg": "burst", "art": "kiko", "pos": "center", "sfx": "ピカッ", "bubbles": [ { "who": "kiko", "text": "Endlich! Jemand mit Tetsus Händen!" } ] },
+     { "bg": "speed", "art": "ren", "pos": "right", "flip": true, "bubbles": [ { "who": "ren", "text": "Ein … sprechender Automat?!" }, { "who": "kiko", "text": "Ich bin Kiko. Dreh mich – und wir holen uns das Glück der Stadt zurück!" } ] }
+   ] }
+  ],
+  "epilog": [
+   { "layout": "3", "panels": [
+     { "bg": "burst", "art": "tetsu", "pos": "center", "sfx": "ゴゴゴ", "caption": "Als die letzte Walze stoppt, zerspringt der goldene Tresor." },
+     { "bg": "tone", "art": "ren", "pos": "left", "bubbles": [ { "who": "ren", "text": "Opa!" }, { "who": "tetsu", "text": "Du hast gebaut, nicht gestohlen. Ich bin stolz auf dich." } ] },
+     { "bg": "city", "caption": "Über Neo-Kabuki gehen die Lichter wieder an. Das Glück fließt zurück zu den Menschen." }
+   ] },
+   { "layout": "2h", "panels": [
+     { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Und jetzt? Aufhören?" }, { "who": "ren", "text": "Niemals. Es gibt noch so viele Kombinationen!" } ] },
+     { "bg": "black", "caption": "ENDE DER GESCHICHTE – doch der Automat dreht weiter. Im Endlosmodus wartet jede Nacht ein neuer Gegner." }
+   ] }
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1, "title": "Neon-Gasse", "villain": "bolt",
+   "taunts": [ "Dein Glück? Gedämpft.", "Hier kommt keiner durch.", "Noch ein Dreh, noch ein Fehlschlag.", "Die Gasse gehört dem Haus!" ],
+   "scenes": {
+    "intro": [ { "layout": "2h", "panels": [
+      { "bg": "city", "caption": "KAPITEL 1 – NEON-GASSE. Hier verlieren die Leute zuerst ihr Glück." },
+      { "bg": "tone", "art": "kiko", "pos": "left", "bubbles": [ { "who": "kiko", "text": "Drei Runden, dann kommt der Türsteher. Bau mich gut, Ren!" }, { "who": "ren", "text": "Feuer-, Blitz- und Shuriken … das wird schon." } ] }
+    ] } ],
+    "boss": [ { "layout": "2v", "panels": [
+      { "bg": "black", "art": "bolt", "pos": "center", "sfx": "ドン", "caption": "BOSS: BOLT, DER TÜRSTEHER" },
+      { "bg": "speed", "art": "bolt", "pos": "right", "bubbles": [ { "who": "bolt", "text": "Mein Dämpfer halbiert jeden Multiplikator. Viel Spaß, Kleiner." } ] }
+    ] } ],
+    "outro": [
+     { "layout": "3", "panels": [
+       { "bg": "burst", "art": "bolt", "pos": "center", "sfx": "バキッ", "caption": "Bolts Dämpfer zerspringt." },
+       { "bg": "tone", "art": "bolt", "pos": "left", "bubbles": [ { "who": "bolt", "text": "Das … war Tetsus Automat?" } ] },
+       { "bg": "tone", "art": "ren", "pos": "right", "bubbles": [ { "who": "ren", "text": "Du kanntest meinen Opa?" }, { "who": "bolt", "text": "Frag Kapitän Krake im Hafen. Er schuldet dem Croupier etwas." } ] }
+     ] },
+     { "layout": "2h", "panels": [
+       { "bg": "city", "caption": "Die Lichter der Neon-Gasse flackern wieder bunt." },
+       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Ich spüre neue Kraft! Neue Joker und Halte-Knöpfe sind jetzt möglich!" } ] }
+     ] }
+    ],
+    "defeat": [ { "layout": "2h", "panels": [
+      { "bg": "black", "art": "bolt", "pos": "right", "bubbles": [ { "who": "bolt", "text": "Komm wieder, wenn du ein echter Spieler bist." } ] },
+      { "bg": "tone", "art": "kiko", "pos": "left", "bubbles": [ { "who": "kiko", "text": "Nicht aufgeben, Ren. Jeder Run macht uns stärker." } ] }
+    ] } ]
+   }
+  },
+  {
+   "n": 2, "title": "Der Hafen", "villain": "krake",
+   "taunts": [ "Zeit ist Geld, und du hast keins!", "Zwei Drehs weniger, Landratte.", "Die Flut nimmt alles mit.", "Har! Daneben!" ],
+   "scenes": {
+    "intro": [ { "layout": "2h", "panels": [
+      { "bg": "rain", "caption": "KAPITEL 2 – DER HAFEN. Nebel, Salz und rostige Container." },
+      { "bg": "tone", "art": "ren", "pos": "left", "bubbles": [ { "who": "ren", "text": "Krake soll jedem die Zeit stehlen." }, { "who": "kiko", "text": "Dann brauchen wir Treffer, die zählen!" } ] }
+    ] } ],
+    "boss": [ { "layout": "2v", "panels": [
+      { "bg": "black", "art": "krake", "pos": "center", "sfx": "ザバァ", "caption": "BOSS: KAPITÄN KRAKE" },
+      { "bg": "rain", "art": "krake", "pos": "right", "bubbles": [ { "who": "krake", "text": "Auf meinem Schiff hast du zwei Drehungen weniger. Har!" } ] }
+    ] } ],
+    "outro": [
+     { "layout": "3", "panels": [
+       { "bg": "burst", "art": "krake", "pos": "center", "sfx": "ドドド" },
+       { "bg": "tone", "art": "krake", "pos": "left", "bubbles": [ { "who": "krake", "text": "Tetsu hat mir einst das Leben gerettet … und ich hab ihn verkauft." } ] },
+       { "bg": "tone", "art": "ren", "pos": "right", "bubbles": [ { "who": "ren", "text": "Wohin?!" }, { "who": "krake", "text": "In den Tempel. Schwester Rei bewacht dort die Tür zum Haus." } ] }
+     ] },
+     { "layout": "2h", "panels": [
+       { "bg": "city", "caption": "Der Nebel über dem Hafen lichtet sich." },
+       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Neue Symbole! Sterne funkeln auf meinen Walzen – und der Shop kennt jetzt das 4×4-Feld!" } ] }
+     ] }
+    ],
+    "defeat": [ { "layout": "1", "panels": [
+      { "bg": "rain", "art": "krake", "pos": "right", "bubbles": [ { "who": "krake", "text": "Über Bord mit dir! Versuch's nochmal, wenn du schwimmen kannst." } ] }
+    ] } ]
+   }
+  },
+  {
+   "n": 3, "title": "Der Tempel", "villain": "rei",
+   "taunts": [ "Nur das Vollkommene zählt.", "Ein Paar ist halb so viel wert.", "Atme. Und verliere.", "Unvollkommen." ],
+   "scenes": {
+    "intro": [ { "layout": "2h", "panels": [
+      { "bg": "tone", "caption": "KAPITEL 3 – DER TEMPEL. Tausend Stufen, kein Laut." },
+      { "bg": "speed", "art": "kiko", "pos": "left", "bubbles": [ { "who": "kiko", "text": "Hier gelten nur Drillinge. Paare sind schwach!" }, { "who": "ren", "text": "Dann bauen wir auf Dreier." } ] }
+    ] } ],
+    "boss": [ { "layout": "2v", "panels": [
+      { "bg": "black", "art": "rei", "pos": "center", "sfx": "シン", "caption": "BOSS: SCHWESTER REI" },
+      { "bg": "tone", "art": "rei", "pos": "right", "bubbles": [ { "who": "rei", "text": "Paare geben hier nur die halben Punkte. Zeig mir Perfektion." } ] }
+    ] } ],
+    "outro": [
+     { "layout": "3", "panels": [
+       { "bg": "burst", "art": "rei", "pos": "center", "sfx": "パァン" },
+       { "bg": "tone", "art": "rei", "pos": "left", "bubbles": [ { "who": "rei", "text": "Dein Automat … er ist nicht perfekt. Aber er lebt." } ] },
+       { "bg": "tone", "art": "ren", "pos": "right", "bubbles": [ { "who": "rei", "text": "Professor Mute im Labor kennt den Weg zur Bank des Hauses." } ] }
+     ] },
+     { "layout": "2h", "panels": [
+       { "bg": "city", "caption": "Die Tempelglocken läuten zum ersten Mal seit Jahren." },
+       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Diamanten! Und Kombo-Joker wie Echo und Echohalle!" } ] }
+     ] }
+    ],
+    "defeat": [ { "layout": "1", "panels": [
+      { "bg": "tone", "art": "rei", "pos": "right", "bubbles": [ { "who": "rei", "text": "Übe weiter. Perfektion braucht Geduld." } ] }
+    ] } ]
+   }
+  },
+  {
+   "n": 4, "title": "Das Labor", "villain": "mute",
+   "taunts": [ "Ruhe! Dein Symbol schweigt.", "Interessant … aber falsch.", "Die Daten sagen: Niederlage.", "Halbe Chips, halbe Hoffnung." ],
+   "scenes": {
+    "intro": [ { "layout": "2h", "panels": [
+      { "bg": "tone", "caption": "KAPITEL 4 – DAS LABOR. Hier werden Glücksformeln gestohlen." },
+      { "bg": "speed", "art": "ren", "pos": "left", "bubbles": [ { "who": "ren", "text": "Mute bringt Symbole zum Schweigen." }, { "who": "kiko", "text": "Dann setzen wir auf Vielfalt!" } ] }
+    ] } ],
+    "boss": [ { "layout": "2v", "panels": [
+      { "bg": "black", "art": "mute", "pos": "center", "sfx": "ピッ", "caption": "BOSS: PROFESSOR MUTE" },
+      { "bg": "tone", "art": "mute", "pos": "right", "bubbles": [ { "who": "mute", "text": "Ein Symbol deines Automaten verliert jede Wirkung. Wissenschaft!" } ] }
+    ] } ],
+    "outro": [
+     { "layout": "3", "panels": [
+       { "bg": "burst", "art": "mute", "pos": "center", "sfx": "ボン" },
+       { "bg": "tone", "art": "mute", "pos": "left", "bubbles": [ { "who": "mute", "text": "Die Formel … dein Automat erzeugt Glück, statt es zu nehmen!" } ] },
+       { "bg": "tone", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Natürlich. Tetsu hat mich so gebaut." }, { "who": "mute", "text": "Madame Rost hütet die Bank. Dort liegt sein Plan." } ] }
+     ] },
+     { "layout": "2h", "panels": [
+       { "bg": "city", "caption": "Die Formeln des Labors gehören wieder der Stadt." },
+       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Zwilling und Spiegelbild! Und das 5×5-Feld ist jetzt im Shop zu finden!" } ] }
+     ] }
+    ],
+    "defeat": [ { "layout": "1", "panels": [
+      { "bg": "tone", "art": "mute", "pos": "right", "bubbles": [ { "who": "mute", "text": "Versuchsergebnis: gescheitert. Wiederholen!" } ] }
+    ] } ]
+   }
+  },
+  {
+   "n": 5, "title": "Die Bank", "villain": "rost",
+   "taunts": [ "Alles rostet. Auch du.", "Deine Walze gehört jetzt mir.", "Zinsen? Für dich nicht.", "Knirsch, knirsch!" ],
+   "scenes": {
+    "intro": [ { "layout": "2h", "panels": [
+      { "bg": "city", "caption": "KAPITEL 5 – DIE BANK. Tresore voller gestohlenem Glück." },
+      { "bg": "tone", "art": "ren", "pos": "left", "bubbles": [ { "who": "ren", "text": "Hier liegt Opas Plan." }, { "who": "kiko", "text": "Und eine Frau, die alles rosten lässt …" } ] }
+    ] } ],
+    "boss": [ { "layout": "2v", "panels": [
+      { "bg": "black", "art": "rost", "pos": "center", "sfx": "ギギギ", "caption": "BOSS: MADAME ROST" },
+      { "bg": "tone", "art": "rost", "pos": "right", "bubbles": [ { "who": "rost", "text": "Eine deiner Walzen rostet fest. Nicht halten, nicht umbauen!" } ] }
+    ] } ],
+    "outro": [
+     { "layout": "3", "panels": [
+       { "bg": "burst", "art": "rost", "pos": "center", "sfx": "ガシャン" },
+       { "bg": "machine", "caption": "Im Tresor: Tetsus Baupläne – und ein Foto. Tetsu und der Croupier, Seite an Seite." },
+       { "bg": "tone", "art": "ren", "pos": "right", "bubbles": [ { "who": "ren", "text": "Sie waren … Partner?" }, { "who": "kiko", "text": "Bis der Croupier das Glück für sich wollte." } ] }
+     ] },
+     { "layout": "2h", "panels": [
+       { "bg": "city", "caption": "Die Tresore öffnen sich. Münzen regnen über die Stadt." },
+       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Das Pulverfass ist frei! Mit dem Zündfunken wächst es ohne Grenze!" } ] }
+     ] }
+    ],
+    "defeat": [ { "layout": "1", "panels": [
+      { "bg": "tone", "art": "rost", "pos": "right", "bubbles": [ { "who": "rost", "text": "Komm wieder, wenn du nicht mehr quietschst." } ] }
+    ] } ]
+   }
+  },
+  {
+   "n": 6, "title": "Der Turm", "villain": "riegel",
+   "taunts": [ "Diese Linie ist gesperrt.", "Kein Durchgang!", "Der Turm schließt sich.", "Du kommst nicht nach oben." ],
+   "scenes": {
+    "intro": [ { "layout": "2h", "panels": [
+      { "bg": "city", "caption": "KAPITEL 6 – DER TURM. Der einzige Weg zum Haus Jackpot führt nach oben." },
+      { "bg": "speed", "art": "ren", "pos": "left", "bubbles": [ { "who": "ren", "text": "Noch zwei Wächter, dann der Croupier." }, { "who": "kiko", "text": "Mehr Gewinnlinien, Ren! Riegel sperrt welche." } ] }
+    ] } ],
+    "boss": [ { "layout": "2v", "panels": [
+      { "bg": "black", "art": "riegel", "pos": "center", "sfx": "ガチャ", "caption": "BOSS: WÄCHTER RIEGEL" },
+      { "bg": "tone", "art": "riegel", "pos": "right", "bubbles": [ { "who": "riegel", "text": "Eine deiner Linien ist versperrt. Für immer!" } ] }
+    ] } ],
+    "outro": [
+     { "layout": "3", "panels": [
+       { "bg": "burst", "art": "riegel", "pos": "center", "sfx": "ドカン" },
+       { "bg": "tone", "art": "riegel", "pos": "left", "bubbles": [ { "who": "riegel", "text": "Oben wartet Kusari. Ihre Ketten halten jeden Joker fest." } ] },
+       { "bg": "tone", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Dann nehmen wir mehr Joker mit, als sie fesseln kann!" } ] }
+     ] },
+     { "layout": "2h", "panels": [
+       { "bg": "city", "caption": "Vom Turm aus sieht Ren das Haus Jackpot. Golden. Gierig." },
+       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Midas ist erwacht – und das einmalige 6×6-Feld liegt im Shop bereit!" } ] }
+     ] }
+    ],
+    "defeat": [ { "layout": "1", "panels": [
+      { "bg": "tone", "art": "riegel", "pos": "right", "bubbles": [ { "who": "riegel", "text": "Zurück nach unten mit dir." } ] }
+    ] } ]
+   }
+  },
+  {
+   "n": 7, "title": "Die Ketten", "villain": "kusari",
+   "taunts": [ "Dein bester Joker? Gefesselt.", "Klirr, klirr!", "Ketten brechen nie.", "Du gehörst dem Haus." ],
+   "scenes": {
+    "intro": [ { "layout": "2h", "panels": [
+      { "bg": "tone", "caption": "KAPITEL 7 – DIE KETTEN. Die letzte Brücke vor dem Haus Jackpot." },
+      { "bg": "speed", "art": "ren", "pos": "left", "bubbles": [ { "who": "ren", "text": "Kusari fesselt den Joker ganz links." }, { "who": "kiko", "text": "Also stell einen Schwächling nach links!" } ] }
+    ] } ],
+    "boss": [ { "layout": "2v", "panels": [
+      { "bg": "black", "art": "kusari", "pos": "center", "sfx": "ジャラ", "caption": "BOSS: KUSARI" },
+      { "bg": "speed", "art": "kusari", "pos": "right", "bubbles": [ { "who": "kusari", "text": "Dein Joker ganz links schläft jetzt in meinen Ketten!" } ] }
+    ] } ],
+    "outro": [
+     { "layout": "3", "panels": [
+       { "bg": "burst", "art": "kusari", "pos": "center", "sfx": "バキィン" },
+       { "bg": "tone", "art": "kusari", "pos": "left", "bubbles": [ { "who": "kusari", "text": "Der Croupier hat Tetsu in eine goldene Münze verwandelt …" } ] },
+       { "bg": "tone", "art": "ren", "pos": "right", "sfx": "ゴゴゴ", "bubbles": [ { "who": "ren", "text": "Dann hole ich ihn zurück. Heute Nacht." } ] }
+     ] },
+     { "layout": "2h", "panels": [
+       { "bg": "city", "caption": "Die Tore des Hauses Jackpot öffnen sich." },
+       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Ich bin bereit. Bist du es auch?" } ] }
+     ] }
+    ],
+    "defeat": [ { "layout": "1", "panels": [
+      { "bg": "tone", "art": "kusari", "pos": "right", "bubbles": [ { "who": "kusari", "text": "Gefesselt und vergessen. So endet jeder." } ] }
+    ] } ]
+   }
+  },
+  {
+   "n": 8, "title": "Das Haus Jackpot", "villain": "croupier",
+   "taunts": [ "Das Haus gewinnt immer.", "Dein Opa hat auch so gespielt.", "Halbes Glück, weniger Zeit.", "Rien ne va plus!" ],
+   "scenes": {
+    "intro": [ { "layout": "2h", "panels": [
+      { "bg": "black", "caption": "KAPITEL 8 – DAS HAUS JACKPOT. Gold, Samt und das Geräusch von tausend Walzen." },
+      { "bg": "speed", "art": "ren", "pos": "left", "bubbles": [ { "who": "ren", "text": "Croupier! Gib mir meinen Opa zurück!" }, { "who": "kiko", "text": "Erst die Wachen, dann er." } ] }
+    ] } ],
+    "boss": [ { "layout": "3", "panels": [
+      { "bg": "burst", "art": "croupier", "pos": "center", "sfx": "ゴゴゴゴ", "caption": "ENDBOSS: DER CROUPIER" },
+      { "bg": "tone", "art": "croupier", "pos": "left", "bubbles": [ { "who": "croupier", "text": "Tetsu wollte das Glück verschenken. Ich habe es vermehrt!" } ] },
+      { "bg": "speed", "art": "ren", "pos": "right", "flip": true, "bubbles": [ { "who": "croupier", "text": "Halber Mult, zwei Drehs weniger. Das Haus gewinnt immer." }, { "who": "ren", "text": "Heute nicht!" } ] }
+    ] } ],
+    "outro": [
+     { "layout": "2h", "panels": [
+       { "bg": "burst", "art": "croupier", "pos": "center", "sfx": "ドォン" },
+       { "bg": "tone", "art": "croupier", "pos": "left", "bubbles": [ { "who": "croupier", "text": "Unmöglich … ein Automat, der Glück baut …" } ] }
+     ] }
+    ],
+    "defeat": [ { "layout": "1", "panels": [
+      { "bg": "black", "art": "croupier", "pos": "right", "bubbles": [ { "who": "croupier", "text": "Das Haus gewinnt. Wie immer. Komm ruhig wieder." } ] }
+    ] } ]
+   }
+  }
+ ]
+}
