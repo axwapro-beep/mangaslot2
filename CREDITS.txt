@@ -32,3 +32,9 @@ Content/Audio/Sfx/*            Kenney (kenney.nl), CC0: "Casino Audio", "Interfa
                                https://opengameart.org/content/interface-sounds
                                https://opengameart.org/content/85-short-music-jingles
 Umgewandelt mit Tools/Audio/convert_to_wav.ps1 (libsndfile aus der Unreal Engine). Nicht genannte Klänge (Walzen, Hebel, Feuer, Magie usw.) werden weiterhin im Code erzeugt.
+
+Content/Art/Backgrounds/*.jpg (20 Welt-Hintergründe, Hauptmenü, Kisten, Sammlung, Shop, Story) und Content/Art/Story/kiko.png (Neudesign 03.12.2026)
+  Eigene, frei erfundene Landschaften und die Figur Kiko, lokal erzeugt mit "Animagine XL 4.0" (Lizenz CreativeML Open RAIL++-M,
+  https://huggingface.co/cagliostrolab/animagine-xl-4.0 – kommerzielle Nutzung der Bilder erlaubt) über ComfyUI (nur Werkzeug).
+  Werkzeuge: Tools/Art/gen_ui.mjs (Erzeugen), Tools/Art/make_backgrounds.ps1 (JPG, Freistellen von Kiko).
+  Prompts ohne Namen bekannter Werke, Figuren, Studios oder Künstler.

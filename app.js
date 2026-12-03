@@ -121,7 +121,7 @@ const Snd = (() => {
 
 // ---------------- Bildschirme ----------------
 let screen = 'load';
-function show(name) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 'scr-' + name)); screen = name; document.body.dataset.screen = name; if (typeof tipHide === 'function') tipHide(); music(); }
+function show(name) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 'scr-' + name)); screen = name; document.body.dataset.screen = name; if (name !== 'game' && name !== 'summary') document.body.style.removeProperty('--bg'); if (typeof tipHide === 'function') tipHide(); music(); }
 function music() {
   if (st.meta) ['mute-game', 'mute-menu'].forEach(id => { const b = $(id); if (b) b.classList.toggle('mute-off', st.meta.settings.music <= .001); });
   if (screen === 'story') return; // Szene setzt die Stimmung
@@ -265,7 +265,7 @@ function renderGame() {
 }
 // Hintergrund-Stimmung in der Weltfarbe (rot im Bosskampf) und Boss-Kopf mit Porträt und HP-Leiste am Automaten
 function moodAndBoss(r, tgt) {
-  const scr = $('scr-game'), wd = DECK(r.deck || 1); scr.style.setProperty('--mood', hexA(wd.colors.main, .07 + .015 * Math.min(8, Math.max(1, r.ante)))); scr.style.setProperty('--wm', wd.colors.main); scr.classList.toggle('boss', !!st.bossOn);
+  const scr = $('scr-game'), wd = DECK(r.deck || 1); document.body.style.setProperty('--bg', 'url(art/Backgrounds/w' + String(Math.min(20, Math.max(1, r.deck || 1))).padStart(2, '0') + '.jpg)'); scr.style.setProperty('--mood', hexA(wd.colors.main, .07 + .015 * Math.min(8, Math.max(1, r.ante)))); scr.style.setProperty('--wm', wd.colors.main); scr.classList.toggle('boss', !!st.bossOn);
   let head = $('boss-head'); if (!head) { head = h('div', 'boss-head hidden'); head.id = 'boss-head'; const m = $('reels').parentElement; m.insertBefore(head, $('reels')); }
   if (!st.bossOn) { head.classList.add('hidden'); return; }
   const b = BOSS(r.boss.id) || {}, v = villainOf(r.boss.id), ch = v && STORY.characters[v], hp = Math.max(0, 1 - shownScore() / Math.max(1, tgt));
@@ -344,13 +344,13 @@ function drawMachine(cv, grid, n, opts) {
   const pad = 8, cell = Math.min((W - pad * 2) / n, (H - pad * 2) / n), x0 = (W - cell * n) / 2, y0 = (H - cell * n) / 2;
   const o = opts || {}, win = o.winCells || null, now = performance.now();
   // Speedlines hinter dem Automaten (beim Drehen und bei großen Treffern)
-  if (o.speed > 0) { g.save(); g.strokeStyle = '#1A1A1A'; const cxm = W / 2, cym = H / 2, R0 = cell * n * .5, R1 = Math.hypot(W, H) * .6; for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2 + Math.floor(now / 70) * .37, jit = ((i * 73) % 17) / 17; g.globalAlpha = o.speed * (.25 + .5 * jit); g.lineWidth = 1 + 3 * jit; g.beginPath(); g.moveTo(cxm + Math.cos(a) * R0, cym + Math.sin(a) * R0); g.lineTo(cxm + Math.cos(a) * R1, cym + Math.sin(a) * R1); g.stroke(); } g.restore(); }
+  if (o.speed > 0) { g.save(); g.strokeStyle = 'rgba(255,255,255,.35)'; const cxm = W / 2, cym = H / 2, R0 = cell * n * .5, R1 = Math.hypot(W, H) * .6; for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2 + Math.floor(now / 70) * .37, jit = ((i * 73) % 17) / 17; g.globalAlpha = o.speed * (.25 + .5 * jit); g.lineWidth = 1 + 3 * jit; g.beginPath(); g.moveTo(cxm + Math.cos(a) * R0, cym + Math.sin(a) * R0); g.lineTo(cxm + Math.cos(a) * R1, cym + Math.sin(a) * R1); g.stroke(); } g.restore(); }
   // Wackeln
   if (o.shake > 0) g.translate((Math.random() * 2 - 1) * o.shake, (Math.random() * 2 - 1) * o.shake);
-  g.fillStyle = '#1A1A1A'; g.fillRect(x0 - 6, y0 - 6, cell * n + 12, cell * n + 12);
+  g.fillStyle = 'rgba(10,12,24,.85)'; rrect(g, x0 - 6, y0 - 6, cell * n + 12, cell * n + 12, 10); g.fill();
   const rt = o.resolveAt ? now - o.resolveAt : 1e9;
   for (let c = 0; c < n; c++) {
-    g.fillStyle = '#F2ECDF'; g.fillRect(x0 + c * cell + 3, y0, cell - 6, cell * n);
+    g.fillStyle = 'rgba(27,31,58,.92)'; rrect(g, x0 + c * cell + 3, y0, cell - 6, cell * n, 8); g.fill(); g.strokeStyle = 'rgba(79,195,247,.55)'; g.lineWidth = 1.5; g.stroke();
     // Rasterton-Kopf/Fuß
     // Übersicht: kein Rasterton mehr in den Walzen
     if (false) for (let yy = 0; yy < cell * .35; yy += 9) for (let xx = 6; xx < cell - 6; xx += 9) { const s = 1.5 + 2.5 * (1 - yy / (cell * .35)); g.beginPath(); g.arc(x0 + c * cell + xx, y0 + yy, s / 2, 0, 7); g.arc(x0 + c * cell + xx, y0 + cell * n - yy, s / 2, 0, 7); g.fill(); }
@@ -361,9 +361,9 @@ function drawMachine(cv, grid, n, opts) {
       const cx = x0 + c * cell + cell / 2, cy = y0 + r * cell + cell / 2 + off;
       const isWin = win && win.has(c + ',' + r), dim = win && !isWin;
       // Übersicht: Treffer behalten ihre Farbkachel und bekommen einen dicken Goldrahmen (sonst sehen alle gleich gelb aus)
-      if (isWin && id) { const t = cell * .94; g.fillStyle = symCol(id); rrect(g, cx - t / 2, cy - t / 2, t, t, 7); g.fill(); g.strokeStyle = '#FFC21A'; g.lineWidth = Math.max(4, cell * .06); g.stroke(); g.strokeStyle = '#1A1A1A'; g.lineWidth = 1.5; g.stroke(); }
+      if (isWin && id) { const t = cell * .94; g.fillStyle = symCol(id) + '80'; rrect(g, cx - t / 2, cy - t / 2, t, t, 10); g.fill(); g.strokeStyle = '#FFC21A'; g.lineWidth = Math.max(4, cell * .06); g.stroke(); }
       if (o.held && o.held[c % 3]) { g.fillStyle = 'rgba(255,194,26,.25)'; g.fillRect(x0 + c * cell + 3, y0 + r * cell, cell - 6, cell); }
-      if (id && !isWin && !(anim && now < anim.stopAt)) { g.globalAlpha = dim ? .35 : .9; g.fillStyle = symCol(id); const t = cell * .94; rrect(g, cx - t / 2, cy - t / 2, t, t, 7); g.fill(); g.strokeStyle = '#1A1A1A'; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1; }
+      if (id && !isWin && !(anim && now < anim.stopAt)) { g.globalAlpha = dim ? .35 : 1; g.fillStyle = symCol(id) + '38'; const t = cell * .94; rrect(g, cx - t / 2, cy - t / 2, t, t, 10); g.fill(); g.strokeStyle = symCol(id) + 'D9'; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1; }
       if (id) { const im = img('art/Symbols/' + id + '.png'); if (im.complete && im.naturalWidth) { g.globalAlpha = dim ? .35 : 1; const s = cell * (isWin ? .9 + .03 * Math.sin(now / 160) + .22 * Math.max(0, 1 - rt / 260) : .88); g.drawImage(im, cx - s / 2, cy - s / 2, s, s); g.globalAlpha = 1; } }
     }
     // Übersicht: Rost als dunkle Walze mit kleinem Schild oben statt großem Wort über den Symbolen
