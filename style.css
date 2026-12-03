@@ -135,7 +135,7 @@ b { font-weight: 800; }
 .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .item { border: 2.5px solid var(--line); background: #fff; padding: 10px 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; position: relative; }
 .item.combo { background: #FFF3C8; border: 4px solid var(--red); }
-.item img.ia { width: 56px; height: 56px; }
+.item img.ia { width: 92px; height: 92px; }
 .item .kind { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .item .nm { font-weight: 800; font-size: 17px; }
 .item .fx { font-size: 12px; color: var(--mute); flex: 1; min-height: 3.4em; }
@@ -194,7 +194,7 @@ input[type=range] { width: 180px; accent-color: var(--red); }
   .mlogo { font-size: 30px; } .status { min-height: 56px; margin-top: 6px; } .status .big { font-size: 24px; } .status .calc { font-size: 12px; }
   .actionbar { bottom: calc(6px + env(safe-area-inset-bottom)); gap: 4px; } .actionbar .spin { min-width: 170px; font-size: 18px; padding: 8px 14px; } .actionbar .btn.ghost { font-size: 13px; padding: 6px 8px; }
   .boss-band .bn { font-size: 20px; } .boss-band img { width: 46px; height: 46px; } .boss-band .bt { font-size: 11px; }
-  .shop-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; } .item .nm { font-size: 14px; } .item img.ia { width: 42px; height: 42px; }
+  .shop-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; } .item .nm { font-size: 14px; } .item img.ia { width: 64px; height: 64px; }
 
   .grid3 { grid-template-columns: repeat(2, 1fr); } .tiles { grid-template-columns: repeat(2, 1fr); }
   .title-band h2 { font-size: 26px; }

@@ -79,7 +79,7 @@
   .pk-shop .cash { font-size: 12px; gap: 4px 10px; }
   .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-rows: 1fr; gap: 7px !important; }
   .item { padding: 6px 6px 6px; gap: 2px; min-height: 0; overflow: hidden; }
-  .item img.ia { width: clamp(28px, 5vh, 44px); height: clamp(28px, 5vh, 44px); }
+  .item img.ia { width: clamp(32px, 6.5vh, 56px); height: clamp(32px, 6.5vh, 56px); }
   .item .kind { font-size: 9px; letter-spacing: .03em; line-height: 1.15; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .item .btn { margin-top: auto !important; }
   .item .nm { font-size: 13px; line-height: 1.12; }
@@ -242,7 +242,7 @@
   /* Shop quer: Angebote als Zeilen-Kacheln, Knöpfe in einer Reihe */
   .shop-grid { grid-auto-rows: minmax(0, 1fr); }
   .item { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 6px; row-gap: 1px; align-items: center; text-align: left; align-content: center; }
-  .item img.ia { grid-row: 1 / span 2; width: 34px; height: 34px; }
+  .item img.ia { grid-row: 1 / span 2; width: 42px; height: 42px; }
   .item .nm, .item .fx { grid-column: 2; } .item .fx { -webkit-line-clamp: 2; }
   .item .combo-banner { display: none; }
   .item .btn { grid-column: 1 / -1; min-height: 30px; }

@@ -66,16 +66,19 @@ function openShop() {
       const it = r.shop[i], blk = st.shopBlocked[i] || '', can = !it.sold && !blk && r.money >= it.price;
       const d = it.t === 'joker' ? J(it.id) : null, combo = d && !it.sold && d.combo ? (owned.has(d.combo) ? 2 : inShop.has(d.combo) ? 1 : 0) : 0, cj = combo ? J(d.combo) : null;
       const cp = d && !combo ? comboPartner(d) : '';
-      const e = h('div', 'item tiptap' + (combo ? ' combo' : '') + (it.sold ? ' sold' : ''));
+      const e = h('div', 'item' + (d ? ' jtap' : ' tiptap') + (combo ? ' combo' : '') + (it.sold ? ' sold' : ''));
       const comboTxt = combo ? `${combo === 2 ? 'Mit deinem ' : 'Mit '}${cj.name}: ${d.comboFx}` : '';
       e.dataset.tipt = itemName(r, it); e.dataset.tip = `${itemKind(it)}\n${itemFx(it)}${comboTxt ? '\n\n★ KOMBO: ' + comboTxt : cp ? '\n\nKombo-Partner: ' + cp : ''}`;
       e.innerHTML = `${cp ? `<span class="ctag caption gold">KOMBO: ${esc(upper(cp))}</span>` : ''}<img class="ia" src="${itemArt(it)}">
         ${combo ? `<span class="caption ${combo === 2 ? 'red' : ''} combo-banner">★ ${combo === 2 ? 'KOMBO MIT DEINEM JOKER!' : 'KOMBO-PAAR IM SHOP!'}</span><div class="red cfx" style="font-size:11px;font-weight:800">${esc(comboTxt)}</div>` : `<span class="kind" style="color:${itemColor(it)}">${esc(itemKind(it))}</span>`}
         <div class="nm">${esc(itemName(r, it))}</div><div class="fx">${esc(itemFx(it))}</div>`;
-      e.appendChild(button(it.sold ? 'Gekauft' : blk ? blk : r.money < it.price ? `$${it.price} · zu teuer` : `Kaufen · $${it.price}`, can ? 'primary' : '', () => {
+      const buyLabel = it.sold ? 'Gekauft' : blk ? blk : r.money < it.price ? `$${it.price} · zu teuer` : `Kaufen · $${it.price}`;
+      const doBuy = () => {
         const feld = it.t === 'cons' && it.id.startsWith('feld');
         cmd({ op: 'buy', i }); if (st.res.ok) { Snd.sfx(1); if (it.t === 'sym') { autosave(); renderGame(); return openSwap(it.id); } if (feld) toast(`Feld ausgebaut: ${R().field}×${R().field}`); autosave(); openShop(); renderGame(); }
-      }, !can));
+      };
+      e.appendChild(button(buyLabel, can ? 'primary' : '', doBuy, !can));
+      if (d) e.onclick = ev => { if (ev.target.closest('button')) return; jokerPop(it.id, { note: comboTxt ? '★ KOMBO: ' + comboTxt : '', buttons: [[buyLabel, can ? 'primary' : '', doBuy, !can]] }); };
       grid.appendChild(e);
     }
     p.appendChild(grid);
@@ -168,6 +171,33 @@ function renderSwap(anim) {
 
 // ---------------- Karten / Joker ----------------
 function openJoker(bench, i) { openCards(null, { bench, i }); }
+// Große Joker-Karte als Fenster über allem (Shop, Joker-Plätze). o: { val, note, buttons: [[text, klasse, fn, gesperrt]] }
+function jokerPop(id, o = {}) {
+  const d = J(id); if (!d) return; jokerPopClose(); tipHide();
+  const dk = d.deck ? DECK(d.deck) : null, lv = lvlOf(id), col = RAR[d.rar], cp = comboPartner(d);
+  const w = h('div', 'jpop'); w.id = 'jpop';
+  w.innerHTML = `<div class="jpop-card" role="dialog" style="--rc:${col};--wc:${dk ? dk.colors.main : 'var(--red)'}">
+    <button type="button" class="jpop-x" aria-label="Schließen">✕</button>
+    <div class="jpop-art"><img src="${jArt(id)}" alt=""></div>
+    <div class="jpop-body">
+      <div class="jpop-tags"><span class="caption" style="background:${col}">${esc(upper(rarName(d.rar)))}</span>${dk ? `<span class="caption" style="background:var(--wc)">WELT ${d.deck} · ${esc(upper(dk.short || dk.name))}</span>` : ''}</div>
+      <div class="jpop-nm">${esc(d.name)}</div>
+      ${d.who ? `<div class="jpop-who">${esc(d.who)}</div>` : ''}
+      <div class="jpop-fx">${esc(d.fx)}</div>
+      ${lv ? `<div class="jpop-lv">Stufe ${lv} · Wirkung +${Math.round(lv * (D.crates.levelBonus || 0.15) * 100)} %</div>` : ''}
+      ${o.val ? `<div class="jpop-val">Gerade: ${esc(o.val)}</div>` : ''}
+      ${d.combo ? `<div class="jpop-combo"><b>Kombo-Partner: ${esc(cp)}</b>${cp !== '?' && d.comboFx ? ' · ' + esc(d.comboFx) : ''}</div>` : ''}
+      ${o.note ? `<div class="jpop-note">${esc(o.note)}</div>` : ''}
+    </div>
+    <div class="rowbtns jpop-btns"></div></div>`;
+  const rb = w.querySelector('.jpop-btns');
+  for (const b of (o.buttons || [])) rb.appendChild(button(b[0], b[1], () => { jokerPopClose(); b[2](); }, b[3]));
+  rb.appendChild(button('Schließen', 'grow', jokerPopClose));
+  w.onclick = e => { if (e.target === w || e.target.closest('.jpop-x')) jokerPopClose(); };
+  document.body.appendChild(w); if (typeof Snd !== 'undefined') Snd.sfx(0);
+}
+function jokerPopClose() { const o = $('jpop'); if (o) o.remove(); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('jpop')) { e.stopPropagation(); jokerPopClose(); } }, true);
 let cardTarget = null;
 function openCards(consIdx, sel) {
   openPanel('cards', p => {

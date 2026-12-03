@@ -243,7 +243,7 @@ function renderGame() {
     <div class="statrow"><div><span class="stat-label">DREHS</span><div class="v mint">${r.spins}</div></div><div><span class="stat-label">GELD</span><div class="v red">$${r.money}</div></div>${r.freeSpins > 0 ? `<div><span class="stat-label" style="background:var(--coral)">FREISPIELE</span><div class="v" style="color:var(--coral)">${r.freeSpins}</div></div>` : ''}</div>`;
   // Linien + letzter Dreh
   let info = '<span class="stat-label">GEWINNLINIEN</span>';
-  for (const l of D.lines) if (r.lines.includes(l.id)) info += `<div class="line-row"><i style="background:${l.col}"></i>${esc(l.name)}${st.bossOn && r.boss.id === 'sperre' && r.boss.line === l.id ? ' <span class="pill red">gesperrt</span>' : ''}</div>`;
+  for (const l of D.lines) if (r.lines.includes(l.id)) info += `<div class="line-row"><i style="background:${l.col}"></i>${esc(l.name)}${st.bossOn && bossIs(r.boss, 'sperre') && r.boss.line === l.id ? ' <span class="pill red">gesperrt</span>' : ''}</div>`;
   info += `<div class="faint" style="font-size:12px">${r.lines.length} von ${D.lines.length} Linien · weitere im Shop</div>`;
   if (r.field > 3) info += `<div style="margin-top:6px"><span class="caption red">Feld ${r.field}×${r.field} · ${(r.field - 2) ** 2} Fenster</span></div>`;
   if (!st.last || spinning) info += `<div class="eyebrow" style="margin-top:12px">So geht's</div><div class="muted">Drei gleiche Symbole auf einer aktiven Linie zählen dreifach, zwei nebeneinander einfach. Erreiche das Punktziel, bevor die Drehs ausgehen.</div>`;
@@ -282,6 +282,7 @@ function renderSpinBtn() {
   { const sb = $('swap-btn'), n = st.hasRun ? invEntries().reduce((a, e) => a + (e[1] || 0), 0) : 0; const lb = isPhone() ? 'Einsetzen' : 'Symbol einsetzen'; if (sb) sb.textContent = n > 0 ? `${lb} (${n})` : lb; }
 }
 function jokerFireClass(id) { return (tally.active && tally.pulseId === id && performance.now() - tally.pulseT < 420) || (firedJokers.has(id) && !tally.active && performance.now() - firedT < 600); }
+const bossIs = (b, k) => !!b && (b.id === k || b.rule === k || b.rule2 === k || b.extra === k);   // Hauptbosse haben Regeln statt eigener IDs
 function renderJokers() {
   const r = R(), ns = st.jokerSlots, grid = $('joker-grid'); grid.innerHTML = '';
   grid.style.setProperty('--cols', ns <= 4 ? 2 : ns <= 9 ? 3 : 4);
@@ -290,10 +291,10 @@ function renderJokers() {
     const j = r.jokers[i];
     if (!j) { grid.appendChild(h('div', 'jcard empty', '<div class="art">+</div>')); continue; }
     const d = J(j.id) || { name: j.id, rar: 0, fx: '' }, val = (st.jokerShow || [])[i] || '';
-    const chained = st.bossOn && r.boss.id === 'fessel' && i < (r.jokers.length >= 4 ? 2 : 1);
+    const chained = st.bossOn && bossIs(r.boss, 'fessel') && i < (r.jokers.length >= 4 ? 2 : 1);
     const c = h('div', 'jcard', `<div class="art" style="background:${RAR[d.rar]}"><img src="${jArt(j.id)}" alt="" ${chained ? 'style="filter:grayscale(1) brightness(.6)"' : ''}>${chained ? '<span class="val" style="background:var(--coral)">GEFESSELT</span>' : val ? `<span class="val">${esc(val)}</span>` : ''}</div><div class="nm">${esc(d.name.replace('-', '-\n'))}</div>`);
     c.dataset.id = j.id; c.title = `${d.name} · ${rarName(d.rar)}\n${d.fx}${val ? '\nAktuell: ' + val : ''}`;
-    c.onclick = () => openJoker(false, i);
+    c.onclick = () => jokerPop(j.id, { val, note: chained ? 'Gefesselt: wirkt in diesem Boss-Blind nicht.' : `Platz ${i + 1} von ${ns}. Joker wirken von oben nach unten.`, buttons: [['Verschieben / Verkaufen', '', () => openJoker(false, i)]] });
     grid.appendChild(c);
   }
 }
@@ -357,7 +358,7 @@ function drawMachine(cv, grid, n, opts) {
       const isWin = win && win.has(c + ',' + r), dim = win && !isWin;
       if (isWin) { g.fillStyle = '#FFC21A'; g.fillRect(x0 + c * cell + 6, y0 + r * cell + 6, cell - 12, cell - 12); g.strokeStyle = '#1A1A1A'; g.lineWidth = 3; g.strokeRect(x0 + c * cell + 6, y0 + r * cell + 6, cell - 12, cell - 12); }
       if (o.held && o.held[c % 3]) { g.fillStyle = 'rgba(255,194,26,.25)'; g.fillRect(x0 + c * cell + 3, y0 + r * cell, cell - 6, cell); }
-      if (id) { const im = img('art/Symbols/' + id + '.png'); if (im.complete && im.naturalWidth) { g.globalAlpha = dim ? .35 : 1; const s = cell * (isWin ? .82 + .04 * Math.sin(now / 160) + .28 * Math.max(0, 1 - rt / 260) : .78); g.drawImage(im, cx - s / 2, cy - s / 2, s, s); g.globalAlpha = 1; } }
+      if (id) { const im = img('art/Symbols/' + id + '.png'); if (im.complete && im.naturalWidth) { g.globalAlpha = dim ? .35 : 1; const s = cell * (isWin ? .9 + .03 * Math.sin(now / 160) + .22 * Math.max(0, 1 - rt / 260) : .88); g.drawImage(im, cx - s / 2, cy - s / 2, s, s); g.globalAlpha = 1; } }
     }
     if (o.rusted && o.rusted[c % 3]) { g.fillStyle = 'rgba(150,80,30,.35)'; g.fillRect(x0 + c * cell + 3, y0, cell - 6, cell * n); g.fillStyle = '#7a3b10'; g.font = `bold ${cell * .2}px Bangers`; g.textAlign = 'center'; g.fillText('ROST', x0 + c * cell + cell / 2, y0 + cell * n / 2); }
   }
