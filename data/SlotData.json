@@ -30146,7 +30146,7 @@
       "max": 3,
       "priceBase": 6,
       "priceStep": 2,
-      "fx": "+1 Drehung pro Blind.",
+      "fx": "+1 Drehung pro Runde.",
       "lock": ""
     },
     {
@@ -30173,7 +30173,7 @@
       "max": 3,
       "priceBase": 6,
       "priceStep": 2,
-      "fx": "+1 Halten pro Blind: eine Walze bleibt beim nächsten Dreh stehen.",
+      "fx": "+1 Halten pro Runde: eine Walze bleibt beim nächsten Dreh stehen.",
       "lock": "ch1"
     },
     {
@@ -30223,7 +30223,7 @@
       "price": 4,
       "kind": "effekt",
       "blind": true,
-      "fx": "+2 Drehungen in diesem Blind.",
+      "fx": "+2 Drehungen in dieser Runde.",
       "lock": ""
     },
     {
@@ -30672,7 +30672,7 @@
       "id": "w01j05",
       "name": "Lio Wurfstein",
       "rar": 0,
-      "fx": "Pro Gewinnlinie: +35 Chips, wenn es der erste Dreh im Blind ist und ein Treffer Wurfsteine oder Lavakiesel enthält.",
+      "fx": "Pro Gewinnlinie: +35 Chips, wenn es der erste Dreh in der Runde ist und ein Treffer Wurfsteine oder Lavakiesel enthält.",
       "lock": "",
       "flag": "",
       "price": 5,
@@ -32161,7 +32161,7 @@
       "id": "w04j12",
       "name": "Barnim Blasenkessel",
       "rar": 1,
-      "fx": "+$3 nach dem Dreh, im letzten Dreh eines Blinds.",
+      "fx": "+$3 nach dem Dreh, im letzten Dreh einer Runde.",
       "lock": "",
       "flag": "",
       "price": 7,
@@ -32516,7 +32516,7 @@
       "id": "w05j08",
       "name": "Hisa Nachtwache",
       "rar": 0,
-      "fx": "+6 Mult pro Gewinnlinie, wenn es der erste Dreh im Blind ist und sie eines von (Holzklapper-Wächter / Kieselwächter / Tempelkatze / Torwächter-Oni) enthält.",
+      "fx": "+6 Mult pro Gewinnlinie, wenn es der erste Dreh in der Runde ist und sie eines von (Holzklapper-Wächter / Kieselwächter / Tempelkatze / Torwächter-Oni) enthält.",
       "lock": "",
       "flag": "",
       "price": 6,
@@ -33338,7 +33338,7 @@
       "id": "w07j05",
       "name": "Mika Funkenzahn",
       "rar": 0,
-      "fx": "Im ersten Dreh eines Blinds: +$2.",
+      "fx": "Im ersten Dreh einer Runde: +$2.",
       "lock": "",
       "flag": "",
       "price": 6,
@@ -33783,7 +33783,7 @@
       "id": "w08j05",
       "name": "Lumi Taktgeber",
       "rar": 0,
-      "fx": "Im ersten Dreh eines Blinds: +$2.",
+      "fx": "Im ersten Dreh einer Runde: +$2.",
       "lock": "",
       "flag": "",
       "price": 6,
@@ -35181,7 +35181,7 @@
       "id": "w11j08",
       "name": "Dax Schlepphaken",
       "rar": 0,
-      "fx": "Pro Gewinnlinie: +6 Mult, wenn es der erste Dreh im Blind ist und der Treffer Schlepphaken oder Werftkran-Haken oder Ankerkette-Kralle enthält.",
+      "fx": "Pro Gewinnlinie: +6 Mult, wenn es der erste Dreh in der Runde ist und der Treffer Schlepphaken oder Werftkran-Haken oder Ankerkette-Kralle enthält.",
       "lock": "",
       "flag": "",
       "price": 7,
@@ -35602,7 +35602,7 @@
       "id": "w12j07",
       "name": "Zeynab Dünenläuferin",
       "rar": 0,
-      "fx": "Pro Gewinnlinie: +6 Mult, wenn es der erste Dreh im Blind ist und der Treffer Botensandalen oder Nomadenkompass oder Karawanenkarte enthält.",
+      "fx": "Pro Gewinnlinie: +6 Mult, wenn es der erste Dreh in der Runde ist und der Treffer Botensandalen oder Nomadenkompass oder Karawanenkarte enthält.",
       "lock": "",
       "flag": "",
       "price": 7,
@@ -39907,7 +39907,7 @@
     {
       "id": "div5",
       "name": "Vielfalt",
-      "desc": "Gewinne ein Blind mit mindestens 5 Symbolarten auf den Walzen.",
+      "desc": "Gewinne eine Runde mit mindestens 5 Symbolarten auf den Walzen.",
       "goal": 1,
       "reward": {
         "t": "",
@@ -39940,7 +39940,7 @@
     {
       "id": "zz",
       "name": "Zickzack-Finale",
-      "desc": "Gewinne ein Blind mit einem Dreh, der auf einer Zickzack-Linie trifft.",
+      "desc": "Gewinne eine Runde mit einem Dreh, der auf einer Zickzack-Linie trifft.",
       "goal": 1,
       "reward": {
         "t": "",
@@ -39973,7 +39973,7 @@
     {
       "id": "empty3",
       "name": "Leerstelle",
-      "desc": "Gewinne ein Blind mit mindestens 3 freien Walzenplätzen.",
+      "desc": "Gewinne eine Runde mit mindestens 3 freien Walzenplätzen.",
       "goal": 1,
       "reward": {
         "t": "",
@@ -40265,7 +40265,7 @@
     {
       "id": "spar",
       "name": "Sparfuchs",
-      "desc": "Schaffe einen Blind mit mindestens 4 übrigen Drehs.",
+      "desc": "Schaffe eine Runde mit mindestens 4 übrigen Drehs.",
       "stat": "flag:left4",
       "goal": 1,
       "coins": 40
@@ -40273,7 +40273,7 @@
     {
       "id": "x2",
       "name": "Doppelt hält besser",
-      "desc": "Schließe einen Blind mit dem doppelten Punktziel ab.",
+      "desc": "Schließe eine Runde mit dem doppelten Punktziel ab.",
       "stat": "flag:x2",
       "goal": 1,
       "coins": 50
@@ -40281,7 +40281,7 @@
     {
       "id": "x5",
       "name": "Überflieger",
-      "desc": "Schließe einen Blind mit dem fünffachen Punktziel ab.",
+      "desc": "Schließe eine Runde mit dem fünffachen Punktziel ab.",
       "stat": "flag:x5",
       "goal": 1,
       "coins": 100
@@ -40433,7 +40433,7 @@
     {
       "id": "feld6",
       "name": "Großes Kino",
-      "desc": "Schaffe einen Blind mit einem 6×6-Feld.",
+      "desc": "Schaffe eine Runde mit einem 6×6-Feld.",
       "stat": "flag:feld6",
       "goal": 1,
       "coins": 80

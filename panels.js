@@ -42,7 +42,7 @@ function confirmBox(title, text, yes, yesLabel = 'Ja', noLabel = 'Abbrechen', no
 }
 
 // ---------------- Shop ----------------
-function itemKind(it) { if (it.t === 'joker') return 'Joker · ' + rarName(J(it.id).rar); if (it.t === 'sym') return 'Symbol · ' + rarName(SYM(it.id).rar); if (it.t === 'lvl') return 'Symbol-Level'; if (it.t === 'line') return 'Gewinnlinie'; if (it.t === 'slot') return 'Walzenplatz'; if (it.t === 'upg') return 'Automaten-Upgrade'; if (it.id === 'feld6') return 'Verbrauchskarte · Einmalig'; return 'Verbrauchskarte · ' + rarName(CARD(it.id).rar); }
+function itemKind(it) { if (it.t === 'joker') return 'Joker · ' + rarName(J(it.id).rar); if (it.t === 'sym') return 'Symbol · ' + rarName(SYM(it.id).rar); if (it.t === 'lvl') return 'Symbol-Level'; if (it.t === 'line') return 'Gewinnlinie'; if (it.t === 'slot') return 'Walzenplatz'; if (it.t === 'upg') return 'Automaten-Upgrade'; if (it.id === 'feld6') return 'Karte · Einmalig'; return 'Karte · ' + rarName(CARD(it.id).rar); }
 function itemColor(it) { if (it.t === 'joker') return RAR[J(it.id).rar]; if (it.t === 'sym') return RAR[SYM(it.id).rar]; if (it.t === 'cons') return RAR[CARD(it.id).rar]; return 'var(--cyan)'; }
 function itemName(r, it) { if (it.t === 'joker') return J(it.id).name; if (it.t === 'sym') return SYM(it.id).name; if (it.t === 'lvl') return `${SYM(it.id).name} Level ${(r.lvl[it.id] || 0) + 1}`; if (it.t === 'line') return LINE(it.id).name; if (it.t === 'slot') return `Walze ${it.reel + 1}: Platz ${r.reels[it.reel].length + 1}`; if (it.t === 'upg') return `${UPG(it.id).name} (${(r.upg[it.id] || 0) + 1}/${UPG(it.id).max})`; return CARD(it.id).name; }
 function itemFx(it) { if (it.t === 'joker') return J(it.id).fx; if (it.t === 'sym') { const s = SYM(it.id); return `${s.chips} Chips. ${s.fx}`; } if (it.t === 'lvl') return `+${SYM(it.id).lc || 0} Chips pro Symbol im Treffer, auf allen Walzen.`; if (it.t === 'line') return 'Wird ab sofort auf dem 3×3-Ergebnis ausgewertet.'; if (it.t === 'slot') return 'Zusätzlicher freier Platz auf dem Walzenstreifen. Mit „Symbol einsetzen“ belegen.'; if (it.t === 'upg') return UPG(it.id).fx; return CARD(it.id).fx; }
@@ -51,8 +51,8 @@ function comboPartner(d) { if (!d || !d.combo) return ''; const p = J(d.combo); 
 function openShop() {
   openPanel('shop', p => {
     const r = R();
-    p.appendChild(band('Zwischen den Blinds', `SHOP · $${r.money}`, 'Schließen'));
-    if (r.cash && r.cash.name && r.phase === 'shop') { const c = r.cash; p.appendChild(h('div', 'cash', `<span>${esc(c.name)} +$${c.reward}</span><span>Drehs +$${c.left}</span><span>Zinsen +$${c.interest}</span>${tip(`Belohnung für ${c.name}: +$${c.reward}\nÜbrige Drehs: +$${c.left}\nZinsen auf dein Geld: +$${c.interest}\n\nTippe auf ein Angebot, um seine ganze Beschreibung zu lesen.`, 'Dein Verdienst')}`)); }
+    p.appendChild(band('Zwischen den Runden', `SHOP · $${r.money}`, 'Schließen'));
+    if (r.cash && r.cash.name && r.phase === 'shop') { const c = r.cash; p.appendChild(h('div', 'cash', `<span>Runde +$${c.reward}</span><span>Drehs +$${c.left}</span><span>Zinsen +$${c.interest}</span>${tip(`Belohnung für die Runde: +$${c.reward}\nÜbrige Drehs: +$${c.left}\nZinsen auf dein Geld: +$${c.interest}\n\nTippe auf ein Angebot, um seine ganze Beschreibung zu lesen.`, 'Dein Verdienst')}`)); }
     // gleiche Auswahl wie am PC: alle Joker, 2 Symbole, 1 Ausbau, 1 Verbrauchskarte
     const show = []; r.shop.forEach((it, i) => { if (it.t === 'joker') show.push(i); });
     let n = 0; r.shop.forEach((it, i) => { if (it.t === 'sym' && n < 2) { show.push(i); n++; } });
@@ -69,7 +69,8 @@ function openShop() {
       const e = h('div', 'item' + (d ? ' jtap' : ' tiptap') + (combo ? ' combo' : '') + (it.sold ? ' sold' : ''));
       const comboTxt = combo ? `${combo === 2 ? 'Mit deinem ' : 'Mit '}${cj.name}: ${d.comboFx}` : '';
       e.dataset.tipt = itemName(r, it); e.dataset.tip = `${itemKind(it)}\n${itemFx(it)}${comboTxt ? '\n\n★ KOMBO: ' + comboTxt : cp ? '\n\nKombo-Partner: ' + cp : ''}`;
-      e.innerHTML = `${cp ? `<span class="ctag caption gold">KOMBO: ${esc(upper(cp))}</span>` : ''}<img class="ia" src="${itemArt(it)}">
+      // Übersicht: Kombo-Partner als Zeile unter dem Bild statt Schild über dem Bild
+      e.innerHTML = `<img class="ia${d ? ' ia-joker' : ''}" src="${itemArt(it)}">${cp ? `<div class="cpline">Kombo mit ${esc(cp)}</div>` : ''}
         ${combo ? `<span class="caption ${combo === 2 ? 'red' : ''} combo-banner">★ KOMBO</span><div class="red cfx" style="font-size:11px;font-weight:800">${combo === 2 ? 'mit deinem ' + esc(cj.name) : 'mit ' + esc(cj.name) + ' (im Shop)'}</div>` : `<span class="kind" style="color:${itemColor(it)}">${esc(itemKind(it))}</span>`}
         <div class="nm">${esc(itemName(r, it))}</div><div class="fx">${esc(itemFx(it))}</div>`;
       const buyLabel = it.sold ? 'Gekauft' : blk ? blk : r.money < it.price ? `$${it.price} · zu teuer` : `Kaufen · $${it.price}`;
@@ -83,7 +84,7 @@ function openShop() {
       grid.appendChild(e);
     }
     p.appendChild(grid);
-    const nb = r.bi === 2 ? r.ante + 1 : r.ante, nbi = (r.bi + 1) % 3, next = nbi === 2 ? (BOSS(r.nextBoss) || {}).name : D.blinds[nbi];
+    const nb = r.bi === 2 ? r.ante + 1 : r.ante, nbi = (r.bi + 1) % 3, next = nbi === 2 ? 'Bossrunde' : `Runde ${nbi + 1}/3`;
     const tgt = JSON.parse(Core.target(nb, nbi, r.mode)).t;
     const row = h('div', 'rowbtns');
     row.appendChild(button(`Neu würfeln · $${r.reroll}`, '', () => { cmd({ op: 'reroll' }); if (st.res.ok) { autosave(); openShop(); } }, r.money < r.reroll));
@@ -303,6 +304,9 @@ function openInfo() {
     const g = h('div', 'grid3 info-grid'); g.dataset.fit = 'info';
     for (const s of D.symbols) if (cnt[s.id]) { const e = h('div', 'entry tiptap', `<img src="${sArt(s.id)}"><div><div class="t" style="color:${RAR[s.rar]}">${esc(s.name)} ×${cnt[s.id]}</div><div class="s">${s.chips + (r.lvl[s.id] || 0) * (s.lc || 0)} Chips${r.lvl[s.id] ? ' · Level ' + r.lvl[s.id] : ''}<span class="sfx"> · ${esc(s.fx)}</span></div></div>`); e.dataset.tipt = s.name; e.dataset.tip = s.fx; g.appendChild(e); }
     p.appendChild(h('div', 'eyebrow', `Symbole auf den Walzen ${tip('Tippe ein Symbol an, um seine Wirkung zu lesen.')}`)); p.appendChild(g);
+    // Übersicht: Rechnung in drei kurzen Zeilen (wie am PC)
+    p.appendChild(h('div', 'eyebrow', 'So wird gerechnet'));
+    p.appendChild(h('div', 'calc-short', '<b>Chips × Mult = Punkte</b><ul><li>Treffer: 3 gleiche auf einer Linie = Mult 3, 2 gleiche nebeneinander = Mult 1.</li><li>Chips kommen von den Symbolen, Mult von Treffer, Upgrades und Jokern.</li><li>Beispiel: 3 Symbole mit je 10 Chips = 30 Chips × Mult 3 = 90 Punkte.</li></ul>'));
   });
 }
 
@@ -442,8 +446,8 @@ function renderMenuProgress() {
   const foot = $('menu-foot'); foot.className = 'mprog ink-panel'; foot.setAttribute('style', deckVars(d));
   foot.innerHTML = `<div class="mp-head"><span>${P.tutDone ? `WELT ${cur} · ${esc(upper(d.short || d.name))}` : 'TUTORIAL'}</span><b>${ds.beaten ? 'BEFREIT' : lv + '/24'}</b></div>
     <div class="bar mp-wbar"><i style="width:${ds.beaten ? 100 : pct}%"></i></div>
-    <div class="mp-grid"><div><span class="coin">C</span><b>${num(P.coins || 0)}</b> Manga Coins</div><div><b>${beaten}</b>/${deckCount()} Welten befreit</div><div><b>${P.symOwned || 0}</b>/${D.symbols.length} Symbole</div><div><b>${P.jokerOwned || 0}</b>/${D.jokers.length} Joker</div></div>
-    <div class="mp-next">${nx ? `Nächste Freischaltung: <b>${esc(nx.name)}</b> nach ${levelName(nx.at)}` : (P.features || {}).challenges && open ? `<b>${open}</b> Herausforderungen offen · Gratis-Kiste in ${toCrate} Hauptboss${toCrate > 1 ? 'en' : ''}` : `Nächste Gratis-Kiste nach ${toCrate} weiteren Hauptboss${toCrate > 1 ? 'en' : ''}`}</div>`;
+    <div class="mp-next"><span class="coin">C</span><b>${num(P.coins || 0)}</b> Coins · ${nx ? `Als Nächstes: <b>${esc(nx.name)}</b>` : `<b>${beaten}</b>/${deckCount()} Welten befreit`}</div>`;   // Übersicht: eine Zeile statt Zahlenraster (Details unter Fortschritt)
+  void open; void toCrate;
   foot.onclick = () => openProgressInfo();
 }
 let progInfoTab = 'unl';
@@ -539,7 +543,9 @@ const Tut = (() => {
     let box = $('tut'); if (!active()) { if (box) box.remove(); clearHl(); return; }
     const n = step(), s = S[n]; if (!s) return;
     if (n !== lastStep) { lastStep = n; base = invCount(); }
-    const w = where(), show = s.on === 'any' ? (w !== 'login' && w !== 'load' && w !== 'story') : s.on === 'shop' ? w === 'shop' : (w === 'game' && $('overlay').classList.contains('hidden'));
+    // Übersicht: kein Tutorial im Bosskampf und nach dem ersten Abschnitt
+    const late = st.hasRun && (st.bossOn || R().ante > 1);
+    const w = where(), show = !late && (s.on === 'any' ? (w !== 'login' && w !== 'load' && w !== 'story') : s.on === 'shop' ? w === 'shop' : (w === 'game' && $('overlay').classList.contains('hidden')));
     if (!box) { box = h('div', 'tutbox'); box.id = 'tut'; document.body.appendChild(box); }
     box.classList.toggle('hidden', !show);
     const key = n + '|' + show + '|' + w; if (box.dataset.k === key) return; box.dataset.k = key;

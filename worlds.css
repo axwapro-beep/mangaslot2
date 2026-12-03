@@ -297,3 +297,12 @@ table.odds tr.frag td { font-size: 11px; background: #f3f8ff; } table.odds tr.fr
   #scr-progress .title-band { margin-top: 4px; padding-top: 6px; padding-bottom: 4px; }
   .citem { padding: 3px 5px; } .citem .ci-frag { margin-top: 0; } .btn.up { min-height: 22px; font-size: 10px; padding: 1px 4px; }
 }
+/* Übersicht 3: Kombo-Partner als Zeile unter dem Bild, kurze Rechnung in der Übersicht */
+.item .cpline { font-size: 11px; font-weight: 800; color: #B8860B; margin-top: 2px; }
+.calc-short { font-size: 14px; line-height: 1.45; margin-top: 4px; }
+.calc-short b { font-size: 17px; }
+.calc-short ul { margin: 4px 0 0; padding-left: 18px; }
+.mp-next .coin { margin-right: 4px; }
+/* Handy hochkant: Kopf hat nur noch ein Schild – Punkte etwas tiefer, damit sie nicht unter „MENÜ“ liegen */
+@media (orientation: portrait) and (max-width: 900px) { #hud-stats > :nth-child(5) { margin-top: 20px; } }
+@media (orientation: portrait) and (max-width: 900px), (max-height: 500px) { .item .cpline { display: none; } }

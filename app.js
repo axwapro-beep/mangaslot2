@@ -229,15 +229,17 @@ function enterGame() {
 
 // ---------------- Spielbildschirm ----------------
 let spinning = false, awaitResolve = false, firedJokers = new Set(), firedT = 0, holdSel = [false, false, false];
-const blindName = r => r.bi === 2 && r.boss && r.boss.id ? (BOSS(r.boss.id) || {}).name : D.blinds[r.bi];
+// Übersicht: ein Begriff statt Small/Big Blind – „Runde 1/3“, die dritte ist die Bossrunde
+const blindName = r => r.bi === 2 ? 'Bossrunde 3/3' : `Runde ${r.bi + 1}/3`;
 function bossText(id) { const b = BOSS(id); if (!b) return ''; const r = R(); return (b.desc || '').replace('{line}', r.boss.line ? (LINE(r.boss.line) || {}).name : 'eine Linie').replace('{reel}', (r.boss.reel + 1) || 'X').replace('{sym}', r.boss.sym ? (SYM(r.boss.sym) || {}).name : 'dein häufigstes Symbol'); }
 function shownScore() { if (tally.active && tally.running) return tally.scoreFrom + tallyShownTotal(); if (spinning) return R().score - (st.last ? st.last.total : 0); return R().score; }
 function renderGame() {
   if (!st.hasRun) return;
   const r = R(), tgt = st.target;
-  const bossRule = st.bossOn ? bossText(r.boss.id) + (r.boss.extra ? ' + ' + bossText(r.boss.extra) : '') : (r.bi < 2 && r.nextBoss ? 'Boss dieses Abschnitts: ' + (BOSS(r.nextBoss) || {}).name : '');
+  const bossRule = st.bossOn ? bossText(r.boss.id) + (r.boss.extra ? ' + ' + bossText(r.boss.extra) : '') : (r.bi < 2 && r.nextBoss ? 'Runde 3: Boss ' + (BOSS(r.nextBoss) || {}).name : '');
   const wd = DECK(r.deck || 1);
-  $('hud-stats').innerHTML = `<span class="hud-top"><span class="stat-label">${st.kind === 'story' ? `ABSCHNITT ${r.ante} · LEVEL ${r.bi + 1}/3` : r.ante > D.constants.finalAnte ? 'ENDLOS · ABSCHNITT ' + r.ante : 'ABSCHNITT ' + r.ante + ' VON ' + D.constants.finalAnte}</span><span class="wtag" style="${deckVars(wd)}" title="${esc(wd.name)}">WELT ${wd.n} · ${esc(upper(wd.short || wd.name))}</span></span>
+  // Übersicht: eine Zeile „Welt · Abschnitt“ statt zwei Schildern
+  $('hud-stats').innerHTML = `<span class="hud-top"><span class="wtag" style="${deckVars(wd)}" title="${esc(wd.name)}">${st.kind === 'story' ? `WELT ${wd.n} · ABSCHNITT ${r.ante}` : r.ante > D.constants.finalAnte ? 'ENDLOS · ABSCHNITT ' + r.ante : `WELT ${wd.n} · ABSCHNITT ${r.ante}/${D.constants.finalAnte}`}</span></span>
     <div class="blind-name" style="color:${r.bi === 2 ? 'var(--coral)' : 'var(--ink)'}">${esc(blindName(r))}</div><div class="boss-rule">${esc(bossRule)}</div>
     <div style="margin-top:10px"><span class="stat-label">PUNKTE</span></div><div><span class="score-big" id="score-big">${num(shownScore())}</span><span class="score-target">/ ${num(tgt)}</span></div>
     <div class="bar"><i id="score-bar" style="width:${Math.min(100, shownScore() / Math.max(1, tgt) * 100)}%"></i></div>
@@ -312,7 +314,7 @@ function renderStatus() {
     const shown = tally.active && tally.running ? tallyShownTotal() : L.total;
     s.innerHTML = `<div class="calc">${esc((LINE(cur.lid) || {}).name)} · ${cur.kind === 'triple' ? '3×' : '2×'} ${esc((SYM(cur.target) || {}).name || '')} · ${num(cur.chips)} Chips × ${dec(cur.mult)} Mult = ${num(cur.score)}</div><div><span class="big">${tally.active && tally.running && shown < .5 ? '...' : '+' + num(shown)}</span> ${L.sm > 1.0001 ? `<b class="red">Dreh ×${dec(L.sm)}</b>` : ''} ${L.money > 0 ? `<b class="red">+$${L.money}</b>` : ''}</div>`;
   } else if (awaitResolve && L) s.innerHTML = `<div class="big" style="color:var(--coral)">KEIN TREFFER${L.money > 0 ? ' · +$' + L.money : ''}</div>`;
-  else s.innerHTML = `<div class="idle">${r.phase === 'shop' ? 'BLIND GESCHAFFT – AB IN DEN SHOP' : 'BEREIT – ANTIPPEN ZUM DREHEN'}</div>`;
+  else s.innerHTML = `<div class="idle">${r.phase === 'shop' ? 'RUNDE GESCHAFFT – AB IN DEN SHOP' : 'BEREIT – ANTIPPEN ZUM DREHEN'}</div>`;
 }
 
 // ---------------- Walzen (Canvas) ----------------
@@ -355,12 +357,14 @@ function drawMachine(cv, grid, n, opts) {
       if (anim && now < anim.stopAt) { const t = (now - o.anim.start) / 60; const k = Math.floor(t + r * 1.7 + c * 3) % anim.strip.length; id = symId(anim.strip[k]); off = ((t % 1) - .5) * cell * .6; }
       const cx = x0 + c * cell + cell / 2, cy = y0 + r * cell + cell / 2 + off;
       const isWin = win && win.has(c + ',' + r), dim = win && !isWin;
-      if (isWin) { g.fillStyle = '#FFC21A'; g.fillRect(x0 + c * cell + 6, y0 + r * cell + 6, cell - 12, cell - 12); g.strokeStyle = '#1A1A1A'; g.lineWidth = 3; g.strokeRect(x0 + c * cell + 6, y0 + r * cell + 6, cell - 12, cell - 12); }
+      // Übersicht: Treffer behalten ihre Farbkachel und bekommen einen dicken Goldrahmen (sonst sehen alle gleich gelb aus)
+      if (isWin && id) { const t = cell * .94; g.fillStyle = symCol(id); rrect(g, cx - t / 2, cy - t / 2, t, t, 7); g.fill(); g.strokeStyle = '#FFC21A'; g.lineWidth = Math.max(4, cell * .06); g.stroke(); g.strokeStyle = '#1A1A1A'; g.lineWidth = 1.5; g.stroke(); }
       if (o.held && o.held[c % 3]) { g.fillStyle = 'rgba(255,194,26,.25)'; g.fillRect(x0 + c * cell + 3, y0 + r * cell, cell - 6, cell); }
       if (id && !isWin && !(anim && now < anim.stopAt)) { g.globalAlpha = dim ? .35 : .9; g.fillStyle = symCol(id); const t = cell * .94; rrect(g, cx - t / 2, cy - t / 2, t, t, 7); g.fill(); g.strokeStyle = '#1A1A1A'; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1; }
       if (id) { const im = img('art/Symbols/' + id + '.png'); if (im.complete && im.naturalWidth) { g.globalAlpha = dim ? .35 : 1; const s = cell * (isWin ? .9 + .03 * Math.sin(now / 160) + .22 * Math.max(0, 1 - rt / 260) : .88); g.drawImage(im, cx - s / 2, cy - s / 2, s, s); g.globalAlpha = 1; } }
     }
-    if (o.rusted && o.rusted[c % 3]) { g.fillStyle = 'rgba(150,80,30,.35)'; g.fillRect(x0 + c * cell + 3, y0, cell - 6, cell * n); g.fillStyle = '#7a3b10'; g.font = `bold ${cell * .2}px Bangers`; g.textAlign = 'center'; g.fillText('ROST', x0 + c * cell + cell / 2, y0 + cell * n / 2); }
+    // Übersicht: Rost als dunkle Walze mit kleinem Schild oben statt großem Wort über den Symbolen
+    if (o.rusted && o.rusted[c % 3]) { g.fillStyle = 'rgba(77,33,10,.45)'; g.fillRect(x0 + c * cell + 3, y0, cell - 6, cell * n); const fs = Math.max(10, Math.min(14, cell * .14)), tw = fs * 3.4, tx = x0 + c * cell + cell / 2; g.fillStyle = '#9E4D1A'; rrect(g, tx - tw / 2, y0 + 4, tw, fs + 6, 6); g.fill(); g.strokeStyle = '#1A1A1A'; g.lineWidth = 1.5; g.stroke(); g.fillStyle = '#fff'; g.font = `800 ${fs}px "M PLUS Rounded 1c", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ROST', tx, y0 + 4 + (fs + 6) / 2); g.textBaseline = 'alphabetic'; }
   }
   // Gewinnlinien
   if (o.wins) for (let i = 0; i < o.wins.length; i++) {
@@ -474,7 +478,7 @@ function onBlindResolved(end, prev) {
   if ((end === 1 || end === 3) && st.kind === 'endless' && prev.bi === 2 && prev.ante === D.constants.finalAnte) { toast('Abschnitt 8 überstanden – es geht endlos weiter!'); renderGame(); return openShop(); }
   if (end === 1 || end === 3) {
     if (R().won && R().ante === D.constants.finalAnte && R().bi === 2) return confirmBox('Automat gemeistert!', 'Du hast alle 8 Abschnitte geschafft. Möchtest du endlos weiterspielen? Mit „Run beenden“ siehst du die Zusammenfassung.', () => openShop(), 'Endlos weiterspielen', 'Run beenden', () => { cmd({ op: 'endRun' }); autosave(true); summaryScreen(); });
-    toast(end === 3 ? 'Vom Phönix gerettet!' : 'Blind geschafft!'); renderGame(); return openShop();
+    toast(end === 3 ? 'Vom Phönix gerettet!' : 'Runde geschafft!'); renderGame(); return openShop();
   }
   renderGame();
 }
@@ -538,8 +542,8 @@ function tallyStart(L) {
   const mode = M().settings.tally || 'normal'; if (mode === 'aus' || !L.wins.length) return false;
   const S = []; tally.total = L.total; tally.sub = L.sum;
   L.wins.forEach((w, i) => {
-    if (i >= 12) return;
-    S.push({ k: 'head', win: i, l: `${(LINE(w.lid) || {}).name || 'Linie'} · ${w.kind === 'triple' ? '3×' : '2×'} ${(SYM(w.target) || {}).name || ''}`, r: `${num(w.chips0)} × ${dec(w.mult0)}`, chips: w.chips0, mult: w.mult0, dur: .4, col: (LINE(w.lid) || {}).col || '#1E5FB4' });
+    if (i >= 6) return;   // Übersicht: höchstens 6 Treffer einzeln (wie am PC)
+    S.push({ k: 'head', win: i, l: `${w.kind === 'triple' ? '3×' : '2×'} ${(SYM(w.target) || {}).name || ''}`, r: `${num(w.chips0)} × ${dec(w.mult0)}`, chips: w.chips0, mult: w.mult0, dur: .4, col: (LINE(w.lid) || {}).col || '#1E5FB4' });
     w.log.forEach((lg, k) => { const jd = jokerIdOfLog(lg); const r = jd ? lg.slice(jd.name.length + 1) : ''; const tr = w.trail[k] || [w.chips, w.mult]; S.push({ k: 'joker', win: i, id: jd ? jd.id : '', l: jd ? jd.name : lg, r, chips: tr[0], mult: tr[1], dur: .3, col: r.includes('Chips') ? '#1A6BD9' : r.startsWith('x') ? '#8E2EBF' : '#E53935' }); });
     const lastM = w.trail.length ? w.trail[w.trail.length - 1][1] : w.mult0;
     if (lastM > 0 && Math.abs(w.mult / lastM - 1) > .02) S.push({ k: 'rule', win: i, l: 'Boss-Regel (Mult)', r: '×' + dec(w.mult / lastM), dur: .25, col: w.mult < lastM ? '#D32F2F' : '#18904F', chips: w.chips, mult: w.mult });
@@ -548,7 +552,7 @@ function tallyStart(L) {
     if (Math.abs(fac - 1) > .02) S.push({ k: 'rule', win: i, l: w.wf < 1 ? 'Zusatzfenster' : fac < 1 ? 'Boss-Regel' : 'Boss-Bonus', r: '×' + dec(fac), dur: .25, col: fac < 1 ? '#D32F2F' : '#18904F', chips: w.chips, mult: w.mult * w.retrig * fac });
     S.push({ k: 'score', win: i, l: 'Treffer', r: '= ' + num(w.score), dur: .32, chips: w.chips, mult: w.mult * w.retrig * fac });
   });
-  if (L.wins.length > 12) { const rest = L.wins.slice(12).reduce((a, w) => a + w.score, 0); S.push({ k: 'score', l: `+ ${L.wins.length - 12} weitere Treffer`, r: '= ' + num(rest), dur: .4 }); }
+  if (L.wins.length > 6) { const rest = L.wins.slice(6).reduce((a, w) => a + w.score, 0); S.push({ k: 'score', l: `+ ${L.wins.length - 6} weitere Treffer`, r: '= ' + num(rest), dur: .4 }); }
   S.push({ k: 'sub', l: 'ZWISCHENSUMME', r: num(L.sum), dur: .4, mult: 1 });
   let prod = 1;
   for (const s of L.slog) { const p = s.lastIndexOf(' x'); if (p <= 0) continue; const v = parseFloat(s.slice(p + 2)); if (!(v > 0)) continue; prod *= v; const jd = jokerIdOfLog(s); S.push({ k: 'spinx', id: jd ? jd.id : '', l: s.slice(0, p), r: '×' + dec(v), mult: prod, dur: .36, col: '#8E2EBF' }); }
