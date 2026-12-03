@@ -2,7 +2,7 @@
    Wird nach style.css geladen. Gilt für Handys hochkant und quer (wenig Höhe). Am PC/Tablet quer bleibt alles wie bisher. */
 
 /* ---------- ⓘ-Knopf und Sprechblase (überall) ---------- */
-.ib { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; min-height: 0; padding: 0; border-radius: 50%; border: 2px solid var(--edge); background: var(--yellow); color: var(--ink); font: 400 15px/1 Bangers, sans-serif; cursor: pointer; vertical-align: middle; flex: 0 0 auto; box-shadow: 0 4px 14px rgba(0,0,0,.45); position: relative; letter-spacing: 0; text-transform: none; transform: none; }
+.ib { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; min-height: 0; padding: 0; border-radius: 50%; border: 2px solid var(--edge); background: var(--yellow); color: #141414; font: 400 15px/1 Bangers, sans-serif; cursor: pointer; vertical-align: middle; flex: 0 0 auto; box-shadow: 0 4px 14px rgba(0,0,0,.45); position: relative; letter-spacing: 0; text-transform: none; transform: none; }
 .ib::after { content: ''; position: absolute; inset: -10px; }   /* größere Tippfläche */
 .ib:active { transform: translate(1px,1px); box-shadow: none; }
 .ib.light { border-color: #fff; }
@@ -70,7 +70,7 @@
   .tutbox .tut-next { width: auto; min-height: 32px; padding: 2px 18px; font-size: 13px; margin-top: 5px; float: right; }
   .tutbox .tut-wait { margin-top: 4px; font-size: 11px; }
   .tutbox::after { content: ''; display: block; clear: both; }
-  #hud-stats::after { content: 'i'; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--edge); background: var(--yellow); color: var(--ink); font: 400 13px/14px Bangers; text-align: center; right: 7px; bottom: 6px; }
+  #hud-stats::after { content: 'i'; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--edge); background: var(--yellow); color: #141414; font: 400 13px/14px Bangers; text-align: center; right: 7px; bottom: 6px; }
   #hud-stats > :nth-child(3) { padding-right: 26px; }
   .boss-band { padding: 6px 8px; gap: 8px; } .boss-band .bt { font-size: 11px; } .boss-band .btn { min-height: 36px; }
   .details-body { font-size: 13px; }
@@ -242,7 +242,7 @@
   /* Spiel quer: Details per Antippen der Anzeige (wie hochkant) */
   #hud-info { display: none !important; }
   #hud-stats { cursor: pointer; position: relative; }
-  #hud-stats::after { content: 'i'; position: absolute; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--edge); background: var(--yellow); color: var(--ink); font: 400 13px/14px Bangers; text-align: center; right: 7px; bottom: 6px; }
+  #hud-stats::after { content: 'i'; position: absolute; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--edge); background: var(--yellow); color: #141414; font: 400 13px/14px Bangers; text-align: center; right: 7px; bottom: 6px; }
   /* Shop quer: Angebote als Zeilen-Kacheln, Knöpfe in einer Reihe */
   .shop-grid { grid-auto-rows: minmax(0, 1fr); }
   .item { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 6px; row-gap: 1px; align-items: center; text-align: left; align-content: center; }

@@ -43,7 +43,7 @@ img.ph { object-fit: contain; }
 .ws-n { font-family: Bangers; font-size: 32px; line-height: 1; -webkit-text-stroke: 1.5px var(--line); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--line); }
 .ws-t { font-size: 13px; font-weight: 700; margin: 2px 0; text-shadow: 1px 1px 0 rgba(0,0,0,.6); }
 .ws-b { font-size: 12px; font-weight: 800; text-shadow: 1px 1px 0 rgba(0,0,0,.6); } .ws-ok { color: var(--wa); }
-.ws-btns { margin: 0; } .ws-btns .btn { font-family: Bangers; font-weight: 400; font-size: 24px; letter-spacing: .04em; padding: 6px 22px; background: var(--wa); color: var(--ink); }
+.ws-btns { margin: 0; } .ws-btns .btn { font-family: Bangers; font-weight: 400; font-size: 24px; letter-spacing: .04em; padding: 6px 22px; background: linear-gradient(180deg, #FF6B78, var(--red)); color: #fff; border-color: #FFB3BA; box-shadow: 0 0 16px rgba(255,71,87,.45); text-shadow: 0 2px 4px rgba(0,0,0,.35); }
 
 /* ---------- Kisten ---------- */
 .cr-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 12px; }
@@ -99,7 +99,7 @@ table.odds tr.frag td { font-size: 11px; background: var(--surfacehi); } table.o
 .wfilter { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 6px; }
 .wchip { font-family: Bangers; font-size: 16px; min-width: 36px; height: 32px; padding: 0 6px; border: 2.5px solid var(--edge); background: var(--wm); color: #fff; -webkit-text-stroke: .8px var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.45); cursor: pointer; transform: skewX(-6deg); flex: 0 0 auto; }
 .wchip.on { background: var(--wa); color: var(--ink); -webkit-text-stroke: 0; outline: 3px solid var(--red); outline-offset: 1px; transform: skewX(-6deg) translateY(-2px); }
-.wchip.lock { background: #ccc; color: #666; -webkit-text-stroke: 0; font-size: 12px; cursor: not-allowed; box-shadow: none; }
+.wchip.lock { background: var(--surface); color: var(--faint); -webkit-text-stroke: 0; font-size: 12px; cursor: not-allowed; box-shadow: none; }
 .wfilter-name { font-family: Bangers; font-size: 20px; letter-spacing: .03em; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
 .wfilter-name i { width: 14px; height: 14px; border: 2px solid var(--edge); transform: skewX(-12deg); }
 .col-sum { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
