@@ -177,13 +177,15 @@ function menu() {
   $('menu-ch').textContent = highestOpen();
   const wlbl = s => s && s.deck ? `WELT ${s.deck} · ` : '';
   const box = $('menu-buttons'); box.innerHTML = '';
-  const btn = (n, label, hot, fn) => { const b = h('div', 'mbtn' + (hot ? ' hot' : ''), `<span class="num">${n}</span><span class="lbl">${label}</span>`); b.onclick = () => { Snd.sfx(0); fn(); }; box.appendChild(b); return b; };
+  // Stück für Stück: gesperrte Bereiche werden nicht angezeigt, die Nummern laufen ohne Lücke durch
+  let mnr = 0;
+  const btn = (n, label, hot, fn) => { n = String(++mnr).padStart(2, '0'); const b = h('div', 'mbtn' + (hot ? ' hot' : ''), `<span class="num">${n}</span><span class="lbl">${label}</span>`); b.onclick = () => { Snd.sfx(0); fn(); }; box.appendChild(b); return b; };
   const sub = (html) => { const s = h('div', 'msub', html); box.appendChild(s); return s; };
   btn('01', (st.prog && !st.prog.tutDone) ? 'STORY-MODUS · TUTORIAL' : 'STORY-MODUS', true, () => startMode('story', !saves.story));
   if (saves.story) { const s = sub(`<span class="caption">WEITERLESEN · ${wlbl(saves.story)}ABSCHNITT ${saves.story.ante}</span><a>Neu beginnen</a>`); s.querySelector('a').onclick = () => confirmBox('Neue Geschichte?', 'Der laufende Story-Run geht verloren.', () => startMode('story', true)); const c = s.querySelector('.caption'); c.style.cursor = 'pointer'; c.onclick = () => { Snd.sfx(0); startMode('story', false); }; }
   const P = st.prog || { features: {}, unlockAt: {} }, F = P.features || {}, tutOn = !P.tutDone, ts = P.tutStep || 0;
   const lockLbl = f => `ab ${levelName(P.unlockAt[f] || 0)}`;
-  const locked = (n, label, f) => { const b = btn(n, `${label} · 🔒`, false, () => toast(`${label.split(' ·')[0]} wird ${lockLbl(f)} freigeschaltet.`)); b.classList.add('locked'); return b; };
+  const locked = () => null; void lockLbl;
   if (F.endless) {
     btn('02', 'ENDLOSMODUS', false, () => startMode('endless', !saves.endless));
     if (saves.endless) { const s = sub(`<span class="caption cyan">WEITERSPIELEN · ${wlbl(saves.endless)}ABSCHNITT ${saves.endless.ante}</span><a>Neu beginnen</a>`); s.querySelector('a').onclick = () => confirmBox('Neuer Endlos-Run?', 'Der laufende Endlos-Run geht verloren.', () => startMode('endless', true)); const c = s.querySelector('.caption'); c.style.cursor = 'pointer'; c.onclick = () => { Snd.sfx(0); startMode('endless', false); }; }

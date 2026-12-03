@@ -446,7 +446,7 @@ function renderMenuProgress() {
   const foot = $('menu-foot'); foot.className = 'mprog ink-panel'; foot.setAttribute('style', deckVars(d));
   foot.innerHTML = `<div class="mp-head"><span>${P.tutDone ? `WELT ${cur} · ${esc(upper(d.short || d.name))}` : 'TUTORIAL'}</span><b>${ds.beaten ? 'BEFREIT' : lv + '/24'}</b></div>
     <div class="bar mp-wbar"><i style="width:${ds.beaten ? 100 : pct}%"></i></div>
-    <div class="mp-next"><span class="coin">C</span><b>${num(P.coins || 0)}</b> Coins · ${nx ? `Als Nächstes: <b>${esc(nx.name)}</b>` : `<b>${beaten}</b>/${deckCount()} Welten befreit`}</div>`;   // Übersicht: eine Zeile statt Zahlenraster (Details unter Fortschritt)
+    <div class="mp-next">${(P.features || {}).coins ? `<span class="coin">C</span><b>${num(P.coins || 0)}</b> Coins · ` : ''}${nx ? `Als Nächstes: <b>${esc(nx.name)}</b>` : `<b>${beaten}</b>/${deckCount()} Welten befreit`}</div>`;   // Übersicht: eine Zeile statt Zahlenraster (Details unter Fortschritt)
   void open; void toCrate;
   foot.onclick = () => openProgressInfo();
 }
@@ -542,9 +542,12 @@ const Tut = (() => {
   function render() {
     let box = $('tut'); if (!active()) { if (box) box.remove(); clearHl(); return; }
     const n = step(), s = S[n]; if (!s) return;
+    // Stück für Stück: Kisten-Schritte (9–12) erst nach 2 geschafften Runden, Sammlung (13–14) erst nach 3
+    const Fe = (st.prog || {}).features || {};
+    if ((n >= 9 && n <= 12 && !Fe.symCrates) || (n >= 13 && !Fe.collection)) { if (box) box.classList.add('hidden'); clearHl(); return; }
     if (n !== lastStep) { lastStep = n; base = invCount(); }
     // Übersicht: kein Tutorial im Bosskampf und nach dem ersten Abschnitt
-    const late = st.hasRun && (st.bossOn || R().ante > 1);
+    const late = st.hasRun && (st.bossOn || (n < 9 && R().ante > 1));
     const w = where(), show = !late && (s.on === 'any' ? (w !== 'login' && w !== 'load' && w !== 'story') : s.on === 'shop' ? w === 'shop' : (w === 'game' && $('overlay').classList.contains('hidden')));
     if (!box) { box = h('div', 'tutbox'); box.id = 'tut'; document.body.appendChild(box); }
     box.classList.toggle('hidden', !show);

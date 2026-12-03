@@ -40252,12 +40252,12 @@
     "achCoins": 25,
     "shardToCoins": 12,
     "unlocks": {
-      "coins": 1,
-      "symCrates": 1,
-      "collection": 1,
-      "challenges": 3,
-      "jokerCrates": 4,
-      "legendSyms": 6,
+      "coins": 2,
+      "symCrates": 2,
+      "collection": 3,
+      "challenges": 4,
+      "jokerCrates": 6,
+      "legendSyms": 7,
       "endless": 9
     }
   },
