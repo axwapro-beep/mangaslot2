@@ -173,24 +173,25 @@ function menu() {
   closePanel(); show('menu'); state();
   const m = M(), saves = st.saves || {};
   $('menu-user').textContent = Api.guest ? 'Gast (nur dieses Gerät)' : (Api.user ? 'Angemeldet: ' + Api.user : '');
-  const chDone = (m.stats && (m.stats.storyChapters || m.stats.story_chapters)) || 0; $('menu-ch').textContent = Math.min(8, chDone + 1);
+  $('menu-ch').textContent = highestOpen();
+  const wlbl = s => s && s.deck ? `WELT ${s.deck} · ` : '';
   const box = $('menu-buttons'); box.innerHTML = '';
   const btn = (n, label, hot, fn) => { const b = h('div', 'mbtn' + (hot ? ' hot' : ''), `<span class="num">${n}</span><span class="lbl">${label}</span>`); b.onclick = () => { Snd.sfx(0); fn(); }; box.appendChild(b); return b; };
   const sub = (html) => { const s = h('div', 'msub', html); box.appendChild(s); return s; };
   btn('01', (st.prog && !st.prog.tutDone) ? 'STORY-MODUS · TUTORIAL' : 'STORY-MODUS', true, () => startMode('story', !saves.story));
-  if (saves.story) { const s = sub(`<span class="caption">WEITERLESEN · KAPITEL ${saves.story.ante}</span><a>Neu beginnen</a>`); s.querySelector('a').onclick = () => confirmBox('Neue Geschichte?', 'Der laufende Story-Run geht verloren.', () => startMode('story', true)); const c = s.querySelector('.caption'); c.style.cursor = 'pointer'; c.onclick = () => { Snd.sfx(0); startMode('story', false); }; }
+  if (saves.story) { const s = sub(`<span class="caption">WEITERLESEN · ${wlbl(saves.story)}ABSCHNITT ${saves.story.ante}</span><a>Neu beginnen</a>`); s.querySelector('a').onclick = () => confirmBox('Neue Geschichte?', 'Der laufende Story-Run geht verloren.', () => startMode('story', true)); const c = s.querySelector('.caption'); c.style.cursor = 'pointer'; c.onclick = () => { Snd.sfx(0); startMode('story', false); }; }
   const P = st.prog || { features: {}, unlockAt: {} }, F = P.features || {}, tutOn = !P.tutDone, ts = P.tutStep || 0;
   const lockLbl = f => `ab ${levelName(P.unlockAt[f] || 0)}`;
   const locked = (n, label, f) => { const b = btn(n, `${label} · 🔒`, false, () => toast(`${label.split(' ·')[0]} wird ${lockLbl(f)} freigeschaltet.`)); b.classList.add('locked'); return b; };
   if (F.endless) {
     btn('02', 'ENDLOSMODUS', false, () => startMode('endless', !saves.endless));
-    if (saves.endless) { const s = sub(`<span class="caption cyan">WEITERSPIELEN · ABSCHNITT ${saves.endless.ante}</span><a>Neu beginnen</a>`); s.querySelector('a').onclick = () => confirmBox('Neuer Endlos-Run?', 'Der laufende Endlos-Run geht verloren.', () => startMode('endless', true)); const c = s.querySelector('.caption'); c.style.cursor = 'pointer'; c.onclick = () => { Snd.sfx(0); startMode('endless', false); }; }
+    if (saves.endless) { const s = sub(`<span class="caption cyan">WEITERSPIELEN · ${wlbl(saves.endless)}ABSCHNITT ${saves.endless.ante}</span><a>Neu beginnen</a>`); s.querySelector('a').onclick = () => confirmBox('Neuer Endlos-Run?', 'Der laufende Endlos-Run geht verloren.', () => startMode('endless', true)); const c = s.querySelector('.caption'); c.style.cursor = 'pointer'; c.onclick = () => { Snd.sfx(0); startMode('endless', false); }; }
     else if (m.stats && m.stats.endless_bestAnte) sub(`<span class="caption cyan">REKORD: ABSCHNITT ${m.stats.endless_bestAnte} · ${num(m.stats.endless_bestScore)} PUNKTE</span>`);
   } else locked('02', 'ENDLOSMODUS', 'endless');
   const nAch = (m.unlocked || []).filter(u => IDX.achievements[u]).length;
   if (F.collection || (tutOn && ts >= 13)) btn('03', `FORTSCHRITT · ${nAch}/${D.achievements.length}`, tutOn && ts === 13, () => progress(tutOn && ts === 13 ? 'col' : 'story'));
   else locked('03', 'FORTSCHRITT & SAMMLUNG', 'collection');
-  const nCr = crateCount('sym') + crateCount('joker');
+  const nCr = crateTotal();
   if (F.symCrates || (tutOn && ts >= 11)) btn('04', nCr ? `KISTEN · ${nCr} ZU ÖFFNEN` : 'KISTEN', nCr > 0, () => openCrates());
   else locked('04', 'KISTEN', 'symCrates');
   btn('05', 'EINSTELLUNGEN', false, () => { openSettings(); });
@@ -206,14 +207,19 @@ function menuReels() {
   clearInterval(menuAnim); menuAnim = setInterval(() => { if (screen !== 'menu') return clearInterval(menuAnim); for (const c of grid) c.unshift(c.pop()); grid[Math.floor(Math.random() * 3)][1] = syms[Math.floor(Math.random() * syms.length)]; drawMachine(cv, grid, 3, null); }, 1600);
 }
 
-function startMode(mode, isNew) {
-  if (isNew) cmd({ op: 'newRun', mode, seed: (Date.now() ^ (Math.random() * 1e9)) | 0 });
+// Neuer Run: zuerst die Welt wählen (im Tutorial direkt Welt 1). Fortsetzen bleibt wie bisher.
+function startMode(mode, isNew, deck) {
+  if (isNew && deck == null) { if (needWorldPick()) return chooseWorld(mode, d => startMode(mode, true, d)); deck = 1; }
+  if (isNew) cmd({ op: 'newRun', mode, seed: (Date.now() ^ (Math.random() * 1e9)) | 0, deck });
   else { cmd({ op: 'continue', mode }); if (!st.res.ok) return toast('Kein Spielstand gefunden.'); }
   autosave(true);
-  if (mode === 'story' && isNew) return playScenes(['prolog', 'ch1_intro'], enterGame);
-  if (mode === 'story' && !isNew && R().phase === 'blind' && R().bi === 2 && !st.last) return playScenes([`ch${R().ante}_boss`], enterGame);
+  const dk = runDeck();
+  if (mode === 'story' && isNew) return playScenes(['prolog', `w${dk}_intro`], enterGame);
+  if (mode === 'story' && !isNew && atMainBoss() && !st.last) return playScenes([`w${dk}_boss`], enterGame);
   enterGame();
 }
+// Hauptboss-Blind der Welt (Abschnitt 8, Boss-Blind)
+function atMainBoss() { if (!st.hasRun) return false; const r = R(); return r.phase === 'blind' && r.bi === 2 && isMainBoss((r.boss && r.boss.id) || r.nextBoss); }
 function enterGame() {
   show('game'); if (!st.hasRun) return menu();
   tallyClear(); renderGame();
@@ -229,7 +235,8 @@ function renderGame() {
   if (!st.hasRun) return;
   const r = R(), tgt = st.target;
   const bossRule = st.bossOn ? bossText(r.boss.id) + (r.boss.extra ? ' + ' + bossText(r.boss.extra) : '') : (r.bi < 2 && r.nextBoss ? 'Boss dieses Abschnitts: ' + (BOSS(r.nextBoss) || {}).name : '');
-  $('hud-stats').innerHTML = `<span class="stat-label">${st.kind === 'story' ? `KAPITEL ${r.ante} · LEVEL ${r.bi + 1}/3` : r.ante > D.constants.finalAnte ? 'ENDLOS · ABSCHNITT ' + r.ante : 'ABSCHNITT ' + r.ante + ' VON ' + D.constants.finalAnte}</span>
+  const wd = DECK(r.deck || 1);
+  $('hud-stats').innerHTML = `<span class="hud-top"><span class="stat-label">${st.kind === 'story' ? `ABSCHNITT ${r.ante} · LEVEL ${r.bi + 1}/3` : r.ante > D.constants.finalAnte ? 'ENDLOS · ABSCHNITT ' + r.ante : 'ABSCHNITT ' + r.ante + ' VON ' + D.constants.finalAnte}</span><span class="wtag" style="${deckVars(wd)}" title="${esc(wd.name)}">WELT ${wd.n} · ${esc(upper(wd.short || wd.name))}</span></span>
     <div class="blind-name" style="color:${r.bi === 2 ? 'var(--coral)' : 'var(--ink)'}">${esc(blindName(r))}</div><div class="boss-rule">${esc(bossRule)}</div>
     <div style="margin-top:10px"><span class="stat-label">PUNKTE</span></div><div><span class="score-big" id="score-big">${num(shownScore())}</span><span class="score-target">/ ${num(tgt)}</span></div>
     <div class="bar"><i id="score-bar" style="width:${Math.min(100, shownScore() / Math.max(1, tgt) * 100)}%"></i></div>
@@ -247,7 +254,8 @@ function renderGame() {
     if (L.sm > 1.0001) info += `<div class="red"><b>Dreh-Faktor ×${dec(L.sm)}</b></div>`;
     if (L.wins.length) info += `<div class="red"><b>Gesamt +${num(L.total)}</b></div>`;
   }
-  if (r.bi < 2 && r.nextBoss) info += `<div class="eyebrow red" style="margin-top:10px">Nächster Boss</div><div class="red"><b>${esc((BOSS(r.nextBoss) || {}).name)}</b></div>`;
+  if (r.bi < 2 && r.nextBoss) info += `<div class="eyebrow red" style="margin-top:10px">${isMainBoss(r.nextBoss) ? 'Hauptboss der Welt' : 'Nächster Boss'}</div><div class="red"><b>${esc((BOSS(r.nextBoss) || {}).name)}</b></div>`;
+  if (st.bossOn && isMainBoss(r.boss.id)) { const t = tauntOf(r.boss.id, r.spins); if (t) info += `<div class="taunt">„${esc(t)}“</div>`; }
   $('hud-info').innerHTML = info;
   renderJokers(); renderCards(); renderSpinBtn(); renderStatus(); drawReels();
   $('tally-wrap').classList.toggle('show', tally.active);
@@ -256,14 +264,13 @@ function renderGame() {
   moodAndBoss(r, tgt);
   bulbs(); music();
 }
-// Hintergrund-Stimmung je Abschnitt (rot im Bosskampf) und Boss-Kopf mit Porträt und HP-Leiste am Automaten
-const MOOD = ['rgba(255,214,120,.16)', 'rgba(120,190,255,.16)', 'rgba(110,220,170,.16)', 'rgba(185,150,255,.16)', 'rgba(255,160,120,.18)', 'rgba(80,200,210,.18)', 'rgba(120,100,180,.2)', 'rgba(60,40,90,.22)'];
+// Hintergrund-Stimmung in der Weltfarbe (rot im Bosskampf) und Boss-Kopf mit Porträt und HP-Leiste am Automaten
 function moodAndBoss(r, tgt) {
-  const scr = $('scr-game'); scr.style.setProperty('--mood', MOOD[(Math.max(1, r.ante) - 1) % MOOD.length]); scr.classList.toggle('boss', !!st.bossOn);
+  const scr = $('scr-game'), wd = DECK(r.deck || 1); scr.style.setProperty('--mood', hexA(wd.colors.main, .07 + .015 * Math.min(8, Math.max(1, r.ante)))); scr.style.setProperty('--wm', wd.colors.main); scr.classList.toggle('boss', !!st.bossOn);
   let head = $('boss-head'); if (!head) { head = h('div', 'boss-head hidden'); head.id = 'boss-head'; const m = $('reels').parentElement; m.insertBefore(head, $('reels')); }
   if (!st.bossOn) { head.classList.add('hidden'); return; }
   const b = BOSS(r.boss.id) || {}, v = villainOf(r.boss.id), ch = v && STORY.characters[v], hp = Math.max(0, 1 - shownScore() / Math.max(1, tgt));
-  head.innerHTML = `${ch ? `<img src="art/Story/${ch.art}.png">` : '<img src="art/Icons/jester.png" style="background:#fff">'}<div class="bh-main"><div class="bh-vs">VS. ${esc(ch ? upper(ch.name) : upper(b.name || ''))}</div><div class="bh-bar"><i style="width:${(hp * 100).toFixed(1)}%"></i></div></div><div class="bh-hp">${Math.ceil(hp * 100)}%</div>`;
+  head.innerHTML = `${ch ? `<img src="${cArt(ch.art)}">` : '<img src="art/Icons/jester.png" style="background:#fff">'}<div class="bh-main"><div class="bh-vs">VS. ${esc(ch ? upper(ch.name) : upper(b.name || ''))}</div><div class="bh-bar"><i style="width:${(hp * 100).toFixed(1)}%"></i></div></div><div class="bh-hp">${Math.ceil(hp * 100)}%</div>`;
   head.classList.remove('hidden');
 }
 function renderSpinBtn() {
@@ -284,7 +291,7 @@ function renderJokers() {
     if (!j) { grid.appendChild(h('div', 'jcard empty', '<div class="art">+</div>')); continue; }
     const d = J(j.id) || { name: j.id, rar: 0, fx: '' }, val = (st.jokerShow || [])[i] || '';
     const chained = st.bossOn && r.boss.id === 'fessel' && i < (r.jokers.length >= 4 ? 2 : 1);
-    const c = h('div', 'jcard', `<div class="art" style="background:${RAR[d.rar]}"><img src="art/Jokers/${j.id}.png" alt="" ${chained ? 'style="filter:grayscale(1) brightness(.6)"' : ''}>${chained ? '<span class="val" style="background:var(--coral)">GEFESSELT</span>' : val ? `<span class="val">${esc(val)}</span>` : ''}</div><div class="nm">${esc(d.name.replace('-', '-\n'))}</div>`);
+    const c = h('div', 'jcard', `<div class="art" style="background:${RAR[d.rar]}"><img src="${jArt(j.id)}" alt="" ${chained ? 'style="filter:grayscale(1) brightness(.6)"' : ''}>${chained ? '<span class="val" style="background:var(--coral)">GEFESSELT</span>' : val ? `<span class="val">${esc(val)}</span>` : ''}</div><div class="nm">${esc(d.name.replace('-', '-\n'))}</div>`);
     c.dataset.id = j.id; c.title = `${d.name} · ${rarName(d.rar)}\n${d.fx}${val ? '\nAktuell: ' + val : ''}`;
     c.onclick = () => openJoker(false, i);
     grid.appendChild(c);
@@ -315,7 +322,15 @@ function renderStatus() {
 
 // ---------------- Walzen (Canvas) ----------------
 const IMG = {}; let needRedraw = false;
-function img(src) { if (!IMG[src]) { const i = new Image(); i.onload = () => { if (screen === 'game') drawReels(); else if (screen === 'menu') drawMachine($('menu-reels'), menuGrid, 3, null); }; i.src = src; IMG[src] = i; } return IMG[src]; }
+function img(src) {
+  if (!IMG[src]) {
+    const i = new Image(); i.onload = () => { if (screen === 'game') drawReels(); else if (screen === 'menu') drawMachine($('menu-reels'), menuGrid, 3, null); };
+    // Bild fehlt (neue Welten): Ausweichdarstellung in Weltfarbe mit Initialen
+    i.onerror = () => { const m = /art\/Symbols\/([^/?#]+)\.png/.exec(src); i.onerror = null; if (m && typeof phSrc === 'function') { ART_MISSING.add(src); i.src = phSrc('sym', m[1]); } };
+    i.src = src; IMG[src] = i;
+  }
+  return IMG[src];
+}
 function symId(x) { return x ? String(x).split(/[~|:]/)[0] : ''; }   // Spielkern schreibt verbesserte Symbole als id~Qualität~Chips~Mult
 let reelAnim = null; // {start, cols:[{stopAt, strip}], grid}
 function drawMachine(cv, grid, n, opts) {
@@ -437,20 +452,21 @@ function spinDone() {
 }
 function resolve() {
   if (!awaitResolve) return; awaitResolve = false;
-  const wasStory = st.kind === 'story', ante = R().ante, bi = R().bi, mode = R().mode;
+  const wasStory = st.kind === 'story', ante = R().ante, bi = R().bi, mode = R().mode, deck = R().deck || 1, main = st.bossOn && isMainBoss(R().boss.id);
   cmd({ op: 'resolve' }); const end = st.res.end; autosave(true);
   if (end === 1 || end === 3) Snd.sfx(5); if (end === 2) Snd.sfx(3);
-  onBlindResolved(end, { wasStory, ante, bi, mode });
+  onBlindResolved(end, { wasStory, ante, bi, mode, deck, main });
 }
 function onBlindResolved(end, prev) {
-  if (end === 2) { // verloren
-    if (prev.wasStory) return playScenes([`ch${prev.ante}_defeat`], summaryScreen);
+  if (end === 2) { // verloren: Niederlage-Szene der Welt (einmal je Welt)
+    if (prev.wasStory) return playScenes([`w${prev.deck}_defeat`], summaryScreen);
     return summaryScreen();
   }
-  if ((end === 1 || end === 3) && prev.bi === 2) { Snd.sfx(11); setTimeout(() => toast('+1 Symbol-Kiste! Öffnen im Hauptmenü unter „Kisten“'), 1800); if (prev.ante === D.constants.finalAnte) setTimeout(() => toast('Run gewonnen: +1 Joker-Kiste!'), 4200); }
+  if ((end === 1 || end === 3) && prev.bi === 2) Snd.sfx(11);
   if ((end === 1 || end === 3) && prev.wasStory && prev.bi === 2) {
-    if (prev.ante >= D.constants.finalAnte) return playScenes([`ch${prev.ante}_outro`, 'epilog'], () => { cmd({ op: 'endRun' }); autosave(true); summaryScreen(); }, false);
-    toast(`Kapitel ${prev.ante} abgeschlossen!`); return playScenes([`ch${prev.ante}_outro`], enterGame);
+    // Hauptboss besiegt: Sieg-Szene der Welt (nach der letzten Welt der Epilog), dann Zusammenfassung
+    if (prev.main || prev.ante >= D.constants.finalAnte) return playScenes([`w${prev.deck}_outro`, ...(prev.deck >= deckCount() ? ['epilog'] : [])], () => { if (st.hasRun) { cmd({ op: 'endRun' }); autosave(true); } summaryScreen(); }, false);
+    toast(`Abschnitt ${prev.ante} geschafft!`); renderGame(); return openShop();
   }
   if ((end === 1 || end === 3) && st.kind === 'endless' && prev.bi === 2 && prev.ante === D.constants.finalAnte) { toast('Abschnitt 8 überstanden – es geht endlos weiter!'); renderGame(); return openShop(); }
   if (end === 1 || end === 3) {
@@ -461,15 +477,14 @@ function onBlindResolved(end, prev) {
 }
 function afterNextBlind() {
   tallyClear();
-  if (st.kind !== 'story') return bossIntro();
-  if (R().bi === 0) { toast(`Kapitel ${R().ante}`); return playScenes([`ch${R().ante}_intro`], enterGame); }
-  if (R().bi === 2) return playScenes([`ch${R().ante}_boss`], enterGame);
+  if (st.kind === 'story' && R().bi === 0) toast(`Abschnitt ${R().ante} von ${D.constants.finalAnte}`);
+  if (st.kind === 'story' && atMainBoss()) return playScenes([`w${runDeck()}_boss`], enterGame);   // Hauptboss erscheint
+  return bossIntro();
 }
-function villainOf(bossId) { const sb = (MODE('story') || {}).bosses || []; const i = sb.indexOf(bossId); const ch = i >= 0 ? STORY.chapters[i] : null; return ch ? ch.villain : ''; }
 function bossIntro(force) {
   const band = $('boss-band'); if (!st.hasRun || !st.bossOn) { band.classList.add('hidden'); return; }
-  const r = R(), b = BOSS(r.boss.id) || {}, v = villainOf(r.boss.id), ch = v && STORY.characters[v];
-  band.innerHTML = `${ch ? `<img src="art/Story/${ch.art}.png">` : '<img src="art/Icons/jester.png" style="background:#fff">'}<div style="flex:1"><span class="caption red">BOSSKAMPF</span> <span class="bn">${esc(ch ? upper(ch.name) : upper(b.name))}</span><div class="hp"></div><div class="bt">${esc(bossText(r.boss.id))}</div></div><button class="btn primary">Los!</button>`;
+  const r = R(), b = BOSS(r.boss.id) || {}, v = villainOf(r.boss.id), ch = v && STORY.characters[v], main = isMainBoss(r.boss.id), t = main ? tauntOf(r.boss.id, Math.floor(Math.random() * 8)) : '';
+  band.innerHTML = `${ch ? `<img src="${cArt(ch.art)}">` : '<img src="art/Icons/jester.png" style="background:#fff">'}<div style="flex:1;min-width:0"><span class="caption red">${main ? 'HAUPTBOSS' : 'BOSSKAMPF'}</span> <span class="bn">${esc(ch ? upper(ch.name) : upper(b.name))}</span>${t ? `<div class="taunt">„${esc(t)}“</div>` : ''}<div class="hp"></div><div class="bt">${esc(bossText(r.boss.id))}</div></div><button class="btn primary">Los!</button>`;
   band.classList.remove('hidden'); Snd.sfx(10);
   band.querySelector('button').onclick = () => { band.classList.add('hidden'); Snd.sfx(0); };
 }
@@ -567,7 +582,7 @@ function tallyRender() {
   const first = Math.max(0, tally.shown - 9);
   for (let i = first; i < tally.shown; i++) {
     const s = S[i], nw = i === tally.shown - 1 && tally.running;
-    const art = s.id ? `<img src="art/Jokers/${s.id}.png" style="width:20px;height:20px;vertical-align:middle;margin-right:4px">` : '';
+    const art = s.id ? `<img src="${jArt(s.id)}" style="width:20px;height:20px;vertical-align:middle;margin-right:4px">` : '';
     const val = s.k === 'total' ? num(tallyShownTotal()) : s.r;
     const cls = s.k === 'sub' || s.k === 'total' ? 'trow big' : 'trow ' + s.k;
     rows += `<div class="${cls}${nw ? ' new' : ''}"><span class="tl">${s.k === 'head' ? `<i style="background:${s.col}"></i>` : ''}${art}${esc(s.l)}</span><span class="tr" style="color:${s.k === 'total' ? 'var(--red)' : s.col || 'inherit'}">${esc(val)}</span></div>`;

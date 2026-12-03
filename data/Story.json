@@ -1,310 +1,4110 @@
 {
- "info": "MangaSlot – Story-Modus. Szenen-IDs: prolog, epilog, chN_intro, chN_boss, chN_outro, chN_defeat. Neue Kapitel: Eintrag in chapters + Boss in SlotData.json (modes.story.bosses).",
- "characters": {
-  "ren": { "name": "Ren", "art": "ren" },
-  "kiko": { "name": "Kiko", "art": "kiko" },
-  "tetsu": { "name": "Opa Tetsu", "art": "tetsu" },
-  "bolt": { "name": "Bolt", "art": "bolt" },
-  "krake": { "name": "Kapitän Krake", "art": "krake" },
-  "rei": { "name": "Schwester Rei", "art": "rei" },
-  "mute": { "name": "Professor Mute", "art": "mute" },
-  "rost": { "name": "Madame Rost", "art": "rost" },
-  "riegel": { "name": "Wächter Riegel", "art": "riegel" },
-  "kusari": { "name": "Kusari", "art": "kusari" },
-  "croupier": { "name": "Der Croupier", "art": "croupier" }
- },
- "guide_info": "Spielhilfe im Story-Verlauf: jede Lektion erscheint einmal, sobald der Bereich zum ersten Mal relevant wird (Auslöser im Code: PC SSlotUI GuideTrigger, Web panels.js Guide). where: game | shop | menu | any. Gesehen = Flag guide:<id> im Spielstand.",
- "guide": [
-  { "id": "story", "who": "kiko", "where": "any", "title": "Der Story-Weg", "hint": "nach dem Tutorial",
-    "text": "Die Story hat 8 Kapitel mit je 3 Leveln: zwei normale Runden, dann ein Boss. Jedes Level gibt beim ersten Abschluss Manga Coins, jedes Kapitel einen Bonus und eine Gratis-Kiste. Mit jedem Kapitel kommen neue Symbole und Karten in den Shop. Ich erkläre dir jeden neuen Bereich genau dann, wenn er wichtig wird!" },
-  { "id": "money", "who": "kiko", "where": "shop", "title": "Geld und Zinsen", "hint": "im ersten Shop nach dem Tutorial",
-    "text": "Nach jeder geschafften Runde gibt es Geld: $4, $5 oder $7, dazu $1 für jeden übrigen Dreh und Zinsen von $1 je $5 Guthaben (bis $5). Sparen lohnt sich also! NEU WÜRFELN tauscht das Angebot aus und wird jedes Mal $1 teurer. Geld gilt nur in diesem Run, Manga Coins bleiben für immer." },
-  { "id": "lines", "who": "kiko", "where": "shop", "title": "Gewinnlinien", "hint": "wenn eine Gewinnlinie im Shop liegt",
-    "text": "Am Anfang zählt nur die Mittellinie. Im Shop kaufst du weitere: oben, unten, zwei Diagonalen, V, Dach und Zickzack, bis zu 9 Stück. Jede Linie wird bei jedem Dreh geprüft. Mehr Linien bedeuten mehr Treffer pro Dreh." },
-  { "id": "reelparts", "who": "kiko", "where": "shop", "title": "Walzen ausbauen", "hint": "wenn ein Walzenplatz oder Symbol-Level im Shop liegt",
-    "text": "Ein Walzenplatz verlängert einen Walzenstreifen um ein Feld. Ein Symbol-Level gibt diesem Symbol auf allen Walzen mehr Chips pro Treffer. Je öfter ein starkes Symbol auf deinen Walzen liegt, desto häufiger trifft es." },
-  { "id": "upgrades", "who": "kiko", "where": "shop", "title": "Automaten-Upgrades", "hint": "wenn ein Upgrade im Shop liegt",
-    "text": "Upgrades bauen mich selbst aus und gelten bis zum Ende des Runs: Extra-Hebel (+1 Dreh), Verstärker (+1 Mult), Kettenreaktion (mehrere Linien verstärken sich), Halte-Taste, Sparschwein (mehr Zinsen) und Joker-Halterung (+2 Plätze). Die meisten lassen sich mehrmals stufen." },
-  { "id": "cards", "who": "kiko", "where": "any", "title": "Verbrauchskarten", "hint": "wenn du deine erste Karte besitzt",
-    "text": "Karten liegen in deinen 3 Kartenplätzen, bis du sie unter KARTEN benutzt. Effekt-Karten wie Turbo (nächster Dreh ×3) oder Bonusdrehs wirken in der laufenden Runde. Symbol-Karten verbessern ein Symbol dauerhaft: Verbessert (Chips ×1,5), Gold (Chips ×2, +$1 je Treffer) oder Diamant (Chips ×3, ×1,5 Mult). Feld-Karten vergrößern dein Spielfeld." },
-  { "id": "swap", "who": "kiko", "where": "any", "title": "Symbole austauschen", "hint": "wenn du zum ersten Mal ein Symbol austauschst",
-    "text": "So baust du deine Walzen um: Kaufst du im Shop ein Symbol, wählst du zuerst eine Walze, dann das Symbol, das weichen soll, und bestätigst den Tausch. Nur dieses eine Feld ändert sich. Mit Zurück gehst du einen Schritt zurück, mit Abbrechen kommt das Symbol in dein Inventar und du tauschst später." },
-  { "id": "combo", "who": "kiko", "where": "any", "title": "Joker-Kombos", "hint": "sobald du zwei Joker besitzt",
-    "text": "Manche Joker sind Kombo-Partner: Liegen beide in deiner Leiste, werden sie deutlich stärker. Unbekannte Partner stehen als „?“ auf der Karte, bis du sie entdeckst. Besitzt du einen Joker, erscheint sein Partner im Shop viermal so oft. Entdeckte Kombos findest du unter Fortschritt → Sammlung → Kombos." },
-  { "id": "bench", "who": "kiko", "where": "any", "title": "Joker-Leiste und Bank", "hint": "wenn die Joker-Leiste voll ist",
-    "text": "In deiner Leiste wirken 6 Joker (mit der Joker-Halterung mehr). Was nicht hineinpasst, wartet auf der Bank und wirkt dort nicht. Tauschen kannst du im Shop und vor dem ersten Dreh einer Runde. Ein verkaufter Joker bringt Geld zurück." },
-  { "id": "hold", "who": "kiko", "where": "game", "title": "Walzen halten", "hint": "wenn du Halten freigeschaltet hast",
-    "text": "Mit Halten bleibt eine Walze beim nächsten Dreh stehen: Klicke die Walze vor dem Drehen an. Perfekt, wenn schon starke Symbole auf einer Linie liegen. Wie oft du pro Runde halten darfst, steht am Automaten." },
-  { "id": "boss", "who": "kiko", "where": "game", "title": "Bosskampf", "hint": "beim ersten Boss",
-    "text": "Jedes dritte Level ist ein Boss mit einer eigenen gemeinen Regel, zum Beispiel halbierter Mult, eine gesperrte Linie oder ein gefesselter Joker. Die Regel steht oben am Automaten. Stell dich darauf ein! Ein Sieg bringt Manga Coins und eine Symbol-Kiste." },
-  { "id": "wild", "who": "kiko", "where": "game", "title": "Joker-Symbole", "hint": "wenn ein Joker-Symbol auf deinen Walzen liegt",
-    "text": "Joker-Symbole auf den Walzen ersetzen jedes andere Symbol und machen so Treffer komplett. Manche bringen Extras: Chips, Geld, ×2 Mult oder einen Bonusdreh. Nicht verwechseln mit den Joker-Karten in deiner Leiste!" },
-  { "id": "abilities", "who": "kiko", "where": "game", "title": "Symbole mit Fähigkeiten", "hint": "wenn ein Fähigkeiten-Symbol auf deinen Walzen liegt",
-    "text": "Seltene Symbole haben Fähigkeiten: Die Blaue Aura verdoppelt die Chips ihrer Nachbarn, die Leere-Kugel gibt ×2 Mult, das Allsehende Auge wertet Treffer doppelt, der Feuerfuchs setzt seine Walze in Flammen, die Schattenkatze verwandelt ihre Nachbarn und das Piratenschiff bringt einen Bonusdreh. Ihre Fähigkeit steht im Shop und in der Sammlung." },
-  { "id": "freespins", "who": "kiko", "where": "game", "title": "Freispiele", "hint": "bei deinen ersten Freispielen",
-    "text": "FREE-SPINS-Stempel landen unabhängig von den Walzen auf dem Feld. 3, 4 oder 5 und mehr Stempel geben 5, 8 oder 12 Freispiele. Freispiele verbrauchen keine normalen Drehs, und die Symbole unter den Stempeln zählen ganz normal." },
-  { "id": "field", "who": "kiko", "where": "game", "title": "Großes Spielfeld", "hint": "wenn dein Feld größer als 3×3 ist",
-    "text": "Dein Feld ist jetzt größer als 3×3! Jedes 3×3-Fenster darin wird mit deinen Linien ausgewertet: das erste voll, jedes weitere mit 60 %. Mehr Fenster bedeuten mehr Treffer pro Dreh." },
-  { "id": "chapter", "who": "kiko", "where": "menu", "title": "Kapitel geschafft", "hint": "nach Kapitel 1",
-    "text": "Für jedes abgeschlossene Kapitel gibt es einen Coin-Bonus und eine Gratis-Kiste: nach ungeraden Kapiteln eine Symbol-Kiste, nach geraden eine Joker-Kiste. Außerdem kommen neue Symbole und Karten in den Shop. Kisten öffnest du im Hauptmenü unter KISTEN." },
-  { "id": "challenges", "who": "kiko", "where": "menu", "title": "Herausforderungen", "hint": "wenn Herausforderungen freigeschaltet sind",
-    "text": "Ab jetzt warten Herausforderungen auf dich, zum Beispiel bestimmte Treffer, große Felder oder viele Freispiele. Jede gibt einmalig Manga Coins. Du findest sie im Hauptmenü unter FORTSCHRITT, der Balken zeigt, wie weit du bist." },
-  { "id": "jokerCrates", "who": "kiko", "where": "menu", "title": "Joker-Kisten", "hint": "wenn Joker-Kisten freigeschaltet sind",
-    "text": "Joker-Kisten enthalten nur legendäre Joker, die es nirgendwo sonst gibt. Du bekommst eine für jeden gewonnenen Run und nach geraden Kapiteln, oder du kaufst sie mit Manga Coins. Joker, die du schon hast, werden zu Coins." },
-  { "id": "legendSyms", "who": "kiko", "where": "menu", "title": "Legendäre Symbole", "hint": "wenn legendäre Symbole freigeschaltet sind",
-    "text": "Symbol-Kisten können jetzt auch legendäre Symbole enthalten, zum Beispiel das Piratenschiff oder die Joker-Symbole. Einmal gezogen, gehören sie dir dauerhaft und tauchen ab dann im Shop auf." },
-  { "id": "endless", "who": "kiko", "where": "menu", "title": "Endlos-Modus", "hint": "wenn der Endlos-Modus freigeschaltet ist",
-    "text": "Der Endlos-Modus ist frei! Dort geht es nach Abschnitt 8 immer weiter: Die Ziele wachsen schneller und Bosse bekommen eine zweite Regel. Jeder besiegte Endlos-Boss bringt mehr Coins, je weiter du kommst. Du startest ihn im Hauptmenü." },
-  { "id": "defeat", "who": "kiko", "where": "menu", "title": "Verloren? Weiter geht's!", "hint": "nach deiner ersten Niederlage",
-    "text": "Ein verlorener Run ist kein Weltuntergang: Manga Coins, Kisten, Freischaltungen und deine Sammlung bleiben dir. Schon geschaffte Story-Level geben ihre Coins nicht noch einmal, aber mit jeder Freischaltung kommst du stärker zurück." }
- ],
- "scenes": {
-  "prolog": [
-   { "layout": "3", "panels": [
-     { "bg": "city", "caption": "Neo-Kabuki. Eine Stadt, in der Glück die einzige Währung ist." },
-     { "bg": "tone", "art": "tetsu", "pos": "left", "caption": "Vor einem Jahr verschwand mein Opa Tetsu.", "bubbles": [ { "who": "tetsu", "text": "Glück kann man nicht stehlen, Ren. Man muss es bauen." } ] },
-     { "bg": "black", "art": "croupier", "pos": "right", "caption": "Seitdem saugt das Haus Jackpot das Glück der Stadt in seine Automaten.", "sfx": "ズズズ" }
-   ] },
-   { "layout": "4", "panels": [
-     { "bg": "tone", "art": "ren", "pos": "left", "caption": "Ich bin Ren. Mechaniker-Lehrling. Pleite.", "bubbles": [ { "who": "ren", "text": "Opas Werkstatt … ein letzter Blick." } ] },
-     { "bg": "machine", "caption": "Unter der Plane: sein letzter Automat. „OVERDRIVE“." },
-     { "bg": "burst", "art": "kiko", "pos": "center", "sfx": "ピカッ", "bubbles": [ { "who": "kiko", "text": "Endlich! Jemand mit Tetsus Händen!" } ] },
-     { "bg": "speed", "art": "ren", "pos": "right", "flip": true, "bubbles": [ { "who": "ren", "text": "Ein … sprechender Automat?!" }, { "who": "kiko", "text": "Ich bin Kiko. Dreh mich – und wir holen uns das Glück der Stadt zurück!" } ] }
-   ] }
+  "info": "Story: 20 Welten des Weltenautomaten. Kapitel n = Welt n (intro beim Start, boss vor dem Hauptboss, outro nach dem Sieg, defeat nach einer Niederlage).",
+  "characters": {
+    "kiko": {
+      "name": "Kiko",
+      "art": "kiko"
+    },
+    "wb01": {
+      "name": "Meister Gorran Eisenberg",
+      "art": "wb01"
+    },
+    "w01j01": {
+      "name": "Hana Funkenfaust",
+      "art": "w01j01"
+    },
+    "w01j06": {
+      "name": "Senja Aschenschritt",
+      "art": "w01j06"
+    },
+    "wb02": {
+      "name": "Kagero, die Nebelherrin",
+      "art": "wb02"
+    },
+    "w02j01": {
+      "name": "Sora Nebelschritt",
+      "art": "w02j01"
+    },
+    "wb03": {
+      "name": "Admiral Varek Salzzahn",
+      "art": "wb03"
+    },
+    "w03j03": {
+      "name": "Bootsmann Grummel Eisenzahn",
+      "art": "w03j03"
+    },
+    "w03j19": {
+      "name": "Piratenkönigin Ilvara Goldwoge",
+      "art": "w03j19"
+    },
+    "w03j01": {
+      "name": "Seifenbart-Jan",
+      "art": "w03j01"
+    },
+    "wb04": {
+      "name": "Rektorin Ysolde Morgenquell",
+      "art": "wb04"
+    },
+    "w04j02": {
+      "name": "Jessa Leuchtlocke",
+      "art": "w04j02"
+    },
+    "w04j17": {
+      "name": "Elowen Silberzunge",
+      "art": "w04j17"
+    },
+    "w04j01": {
+      "name": "Pim Funkenfinger",
+      "art": "w04j01"
+    },
+    "wb05": {
+      "name": "Fürst Hakuro",
+      "art": "wb05"
+    },
+    "w05j01": {
+      "name": "Kaori Tuschenpinsel",
+      "art": "w05j01"
+    },
+    "w05j20": {
+      "name": "Kenzo, der letzte Laternenträger",
+      "art": "w05j20"
+    },
+    "w05j19": {
+      "name": "Nagi, Hüterin des Stroms",
+      "art": "w05j19"
+    },
+    "wb06": {
+      "name": "Shogun Tetsugen Aschefeder",
+      "art": "wb06"
+    },
+    "w06j01": {
+      "name": "Ren Funkenhammer",
+      "art": "w06j01"
+    },
+    "w06j19": {
+      "name": "Hinata Weißblüte",
+      "art": "w06j19"
+    },
+    "w06j20": {
+      "name": "Kiyotsugu, der Blütenmeister",
+      "art": "w06j20"
+    },
+    "wb07": {
+      "name": "Altdrache Sarnoth",
+      "art": "wb07"
+    },
+    "w07j01": {
+      "name": "Fenna Rauchschwinge",
+      "art": "w07j01"
+    },
+    "w07j19": {
+      "name": "Aurelia Weitflug",
+      "art": "w07j19"
+    },
+    "w07j02": {
+      "name": "Dorn Felsbrecher",
+      "art": "w07j02"
+    },
+    "wb08": {
+      "name": "Direktorin NOVA-9",
+      "art": "wb08"
+    },
+    "w08j01": {
+      "name": "Zeta Schraubwerk",
+      "art": "w08j01"
+    },
+    "w08j17": {
+      "name": "Nyx Datenfresser",
+      "art": "w08j17"
+    },
+    "w08j02": {
+      "name": "Pix Kabelfuchs",
+      "art": "w08j02"
+    },
+    "wb09": {
+      "name": "Professor Lior Spiegelglas",
+      "art": "wb09"
+    },
+    "w09j01": {
+      "name": "Pria Lichtbruch",
+      "art": "w09j01"
+    },
+    "w09j19": {
+      "name": "Aeona Weltenspiegel",
+      "art": "w09j19"
+    },
+    "w09j03": {
+      "name": "Orin Torwächter",
+      "art": "w09j03"
+    },
+    "w09j02": {
+      "name": "Fenn Glasgaukler",
+      "art": "w09j02"
+    },
+    "wb10": {
+      "name": "Champion Brakka Wildherz",
+      "art": "wb10"
+    },
+    "w10j03": {
+      "name": "Rufmeister Haldi",
+      "art": "w10j03"
+    },
+    "w10j16": {
+      "name": "Gromm Rudelführer",
+      "art": "w10j16"
+    },
+    "w10j09": {
+      "name": "Orla Zähmerin",
+      "art": "w10j09"
+    },
+    "w10j01": {
+      "name": "Torka Moossammlerin",
+      "art": "w10j01"
+    },
+    "wb11": {
+      "name": "Kommandant Ironveil",
+      "art": "wb11"
+    },
+    "w11j02": {
+      "name": "Odda Kranwind",
+      "art": "w11j02"
+    },
+    "w11j19": {
+      "name": "Isenhild Sturmkern",
+      "art": "w11j19"
+    },
+    "w11j01": {
+      "name": "Tobbe Funkenfinger",
+      "art": "w11j01"
+    },
+    "wb12": {
+      "name": "Sultanin Sahra Glasdorn",
+      "art": "wb12"
+    },
+    "w12j02": {
+      "name": "Hakim Kamelglocke",
+      "art": "w12j02"
+    },
+    "w12j19": {
+      "name": "Amara Sonnenklinge",
+      "art": "w12j19"
+    },
+    "w12j01": {
+      "name": "Nuri Wasserträger",
+      "art": "w12j01"
+    },
+    "wb13": {
+      "name": "Jarl Hrimgar Weißbart",
+      "art": "wb13"
+    },
+    "w13j01": {
+      "name": "Ketil Schneeschuh",
+      "art": "w13j01"
+    },
+    "w13j19": {
+      "name": "Jarlin Ingrid Weißmantel",
+      "art": "w13j19"
+    },
+    "wb14": {
+      "name": "Maskenkönig Oyo",
+      "art": "wb14"
+    },
+    "w14j01": {
+      "name": "Tamuri Blattflüsterer",
+      "art": "w14j01"
+    },
+    "w14j19": {
+      "name": "Älteste Mamuri Tausendgesicht",
+      "art": "w14j19"
+    },
+    "wb15": {
+      "name": "Uhrmacherin Tessaly Zahnrad",
+      "art": "wb15"
+    },
+    "w15j01": {
+      "name": "Pip Kolbenfunke",
+      "art": "w15j01"
+    },
+    "w15j09": {
+      "name": "Ingenieurin Valve Kesselbaum",
+      "art": "w15j09"
+    },
+    "w15j19": {
+      "name": "Chronomant Eon Sekundenfall",
+      "art": "w15j19"
+    },
+    "w15j02": {
+      "name": "Oma Ratsch Federwerk",
+      "art": "w15j02"
+    },
+    "wb16": {
+      "name": "Leviathanpriester Nereon",
+      "art": "wb16"
+    },
+    "w16j01": {
+      "name": "Finni Flossenschlag",
+      "art": "w16j01"
+    },
+    "w16j09": {
+      "name": "Sirene Lorelai Glimmerstimme",
+      "art": "w16j09"
+    },
+    "w16j19": {
+      "name": "Prinzessin Aqualia Perlenthron",
+      "art": "w16j19"
+    },
+    "w16j02": {
+      "name": "Muschelmutter Brandungsbart",
+      "art": "w16j02"
+    },
+    "wb17": {
+      "name": "Sturmgraf Zephyrion",
+      "art": "wb17"
+    },
+    "w17j01": {
+      "name": "Pip Windfang",
+      "art": "w17j01"
+    },
+    "w17j19": {
+      "name": "Himmelsfürstin Aurelia Sonnenschwinge",
+      "art": "w17j19"
+    },
+    "w17j20": {
+      "name": "Zefi, das Auge des Orkans",
+      "art": "w17j20"
+    },
+    "wb18": {
+      "name": "Zirkusdirektor Grinsel",
+      "art": "wb18"
+    },
+    "w18j01": {
+      "name": "Fips Knopfauge",
+      "art": "w18j01"
+    },
+    "w18j19": {
+      "name": "Madame Mondlicht, Herrin der Manege",
+      "art": "w18j19"
+    },
+    "w18j20": {
+      "name": "Gigel, der lachende Schatten",
+      "art": "w18j20"
+    },
+    "wb19": {
+      "name": "Sternenorakel Vael",
+      "art": "wb19"
+    },
+    "w19j01": {
+      "name": "Orrin Kerzenhüter",
+      "art": "w19j01"
+    },
+    "w19j19": {
+      "name": "Vesper, Hüterin des Urlichts",
+      "art": "w19j19"
+    },
+    "w19j02": {
+      "name": "Tamsa Glockenschlägerin",
+      "art": "w19j02"
+    },
+    "wb20": {
+      "name": "Der Architekt",
+      "art": "wb20"
+    },
+    "w20j17": {
+      "name": "Dyn der Abtrünnige",
+      "art": "w20j17"
+    },
+    "w20j20": {
+      "name": "Das Letzte Echo",
+      "art": "w20j20"
+    },
+    "w20j02": {
+      "name": "Ticka Ölerin",
+      "art": "w20j02"
+    }
+  },
+  "guide_info": "Spielhilfe im Story-Verlauf: jede Lektion erscheint einmal, sobald der Bereich zum ersten Mal relevant wird (Auslöser im Code: PC SSlotUI GuideTrigger, Web panels.js Guide). where: game | shop | menu | any. Gesehen = Flag guide:<id> im Spielstand.",
+  "guide": [
+    {
+      "id": "story",
+      "who": "kiko",
+      "where": "any",
+      "title": "Der Story-Weg",
+      "hint": "nach dem Tutorial",
+      "text": "Die Story führt durch 20 Welten. Jede Welt hat 8 Abschnitte mit je 3 Leveln; am Ende wartet ihr Hauptboss. Besiegst du ihn, öffnet sich die nächste Welt. Verlierst du, versuchst du die Welt einfach noch einmal. Je 2 besiegte Hauptbosse gibt es eine Gratis-Kiste."
+    },
+    {
+      "id": "money",
+      "who": "kiko",
+      "where": "shop",
+      "title": "Geld und Zinsen",
+      "hint": "im ersten Shop nach dem Tutorial",
+      "text": "Nach jeder geschafften Runde gibt es Geld: $4, $5 oder $7, dazu $1 für jeden übrigen Dreh und Zinsen von $1 je $5 Guthaben (bis $5). Sparen lohnt sich also! NEU WÜRFELN tauscht das Angebot aus und wird jedes Mal $1 teurer. Geld gilt nur in diesem Run, Manga Coins bleiben für immer."
+    },
+    {
+      "id": "lines",
+      "who": "kiko",
+      "where": "shop",
+      "title": "Gewinnlinien",
+      "hint": "wenn eine Gewinnlinie im Shop liegt",
+      "text": "Am Anfang zählt nur die Mittellinie. Im Shop kaufst du weitere: oben, unten, zwei Diagonalen, V, Dach und Zickzack, bis zu 9 Stück. Jede Linie wird bei jedem Dreh geprüft. Mehr Linien bedeuten mehr Treffer pro Dreh."
+    },
+    {
+      "id": "reelparts",
+      "who": "kiko",
+      "where": "shop",
+      "title": "Walzen ausbauen",
+      "hint": "wenn ein Walzenplatz oder Symbol-Level im Shop liegt",
+      "text": "Ein Walzenplatz verlängert einen Walzenstreifen um ein Feld. Ein Symbol-Level gibt diesem Symbol auf allen Walzen mehr Chips pro Treffer. Je öfter ein starkes Symbol auf deinen Walzen liegt, desto häufiger trifft es."
+    },
+    {
+      "id": "upgrades",
+      "who": "kiko",
+      "where": "shop",
+      "title": "Automaten-Upgrades",
+      "hint": "wenn ein Upgrade im Shop liegt",
+      "text": "Upgrades bauen mich selbst aus und gelten bis zum Ende des Runs: Extra-Hebel (+1 Dreh), Verstärker (+1 Mult), Kettenreaktion (mehrere Linien verstärken sich), Halte-Taste, Sparschwein (mehr Zinsen) und Joker-Halterung (+2 Plätze). Die meisten lassen sich mehrmals stufen."
+    },
+    {
+      "id": "cards",
+      "who": "kiko",
+      "where": "any",
+      "title": "Verbrauchskarten",
+      "hint": "wenn du deine erste Karte besitzt",
+      "text": "Karten liegen in deinen 3 Kartenplätzen, bis du sie unter KARTEN benutzt. Effekt-Karten wie Turbo (nächster Dreh ×3) oder Bonusdrehs wirken in der laufenden Runde. Symbol-Karten verbessern ein Symbol dauerhaft: Verbessert (Chips ×1,5), Gold (Chips ×2, +$1 je Treffer) oder Diamant (Chips ×3, ×1,5 Mult). Feld-Karten vergrößern dein Spielfeld."
+    },
+    {
+      "id": "swap",
+      "who": "kiko",
+      "where": "any",
+      "title": "Symbole austauschen",
+      "hint": "wenn du zum ersten Mal ein Symbol austauschst",
+      "text": "So baust du deine Walzen um: Kaufst du im Shop ein Symbol, wählst du zuerst eine Walze, dann das Symbol, das weichen soll, und bestätigst den Tausch. Nur dieses eine Feld ändert sich. Mit Zurück gehst du einen Schritt zurück, mit Abbrechen kommt das Symbol in dein Inventar und du tauschst später."
+    },
+    {
+      "id": "combo",
+      "who": "kiko",
+      "where": "any",
+      "title": "Joker-Kombos",
+      "hint": "sobald du zwei Joker besitzt",
+      "text": "Manche Joker sind Kombo-Partner: Liegen beide in deiner Leiste, werden sie deutlich stärker. Unbekannte Partner stehen als „?“ auf der Karte, bis du sie entdeckst. Besitzt du einen Joker, erscheint sein Partner im Shop viermal so oft. Entdeckte Kombos findest du unter Fortschritt → Sammlung → Kombos."
+    },
+    {
+      "id": "bench",
+      "who": "kiko",
+      "where": "any",
+      "title": "Joker-Leiste und Bank",
+      "hint": "wenn die Joker-Leiste voll ist",
+      "text": "In deiner Leiste wirken 6 Joker (mit der Joker-Halterung mehr). Was nicht hineinpasst, wartet auf der Bank und wirkt dort nicht. Tauschen kannst du im Shop und vor dem ersten Dreh einer Runde. Ein verkaufter Joker bringt Geld zurück."
+    },
+    {
+      "id": "hold",
+      "who": "kiko",
+      "where": "game",
+      "title": "Walzen halten",
+      "hint": "wenn du Halten freigeschaltet hast",
+      "text": "Mit Halten bleibt eine Walze beim nächsten Dreh stehen: Klicke die Walze vor dem Drehen an. Perfekt, wenn schon starke Symbole auf einer Linie liegen. Wie oft du pro Runde halten darfst, steht am Automaten."
+    },
+    {
+      "id": "boss",
+      "who": "kiko",
+      "where": "game",
+      "title": "Bosskampf",
+      "hint": "beim ersten Boss",
+      "text": "Jedes dritte Level ist ein Boss mit einer eigenen gemeinen Regel, zum Beispiel halbierter Mult, eine gesperrte Linie oder ein gefesselter Joker. Die Regel steht oben am Automaten. Im letzten Abschnitt jeder Welt wartet der Hauptboss – oft mit zwei Regeln."
+    },
+    {
+      "id": "wild",
+      "who": "kiko",
+      "where": "game",
+      "title": "Joker-Symbole",
+      "hint": "wenn ein Joker-Symbol auf deinen Walzen liegt",
+      "text": "Joker-Symbole auf den Walzen ersetzen jedes andere Symbol und machen so Treffer komplett. Manche bringen Extras: Chips, Geld, ×2 Mult oder einen Bonusdreh. Nicht verwechseln mit den Joker-Karten in deiner Leiste!"
+    },
+    {
+      "id": "abilities",
+      "who": "kiko",
+      "where": "game",
+      "title": "Symbole mit Fähigkeiten",
+      "hint": "wenn ein Fähigkeiten-Symbol auf deinen Walzen liegt",
+      "text": "Seltene Symbole haben Fähigkeiten: Die Blaue Aura verdoppelt die Chips ihrer Nachbarn, die Leere-Kugel gibt ×2 Mult, das Allsehende Auge wertet Treffer doppelt, der Feuerfuchs setzt seine Walze in Flammen, die Schattenkatze verwandelt ihre Nachbarn und das Piratenschiff bringt einen Bonusdreh. Ihre Fähigkeit steht im Shop und in der Sammlung."
+    },
+    {
+      "id": "freespins",
+      "who": "kiko",
+      "where": "game",
+      "title": "Freispiele",
+      "hint": "bei deinen ersten Freispielen",
+      "text": "FREE-SPINS-Stempel landen unabhängig von den Walzen auf dem Feld. 3, 4 oder 5 und mehr Stempel geben 5, 8 oder 12 Freispiele. Freispiele verbrauchen keine normalen Drehs, und die Symbole unter den Stempeln zählen ganz normal."
+    },
+    {
+      "id": "field",
+      "who": "kiko",
+      "where": "game",
+      "title": "Großes Spielfeld",
+      "hint": "wenn dein Feld größer als 3×3 ist",
+      "text": "Dein Feld ist jetzt größer als 3×3! Jedes 3×3-Fenster darin wird mit deinen Linien ausgewertet: das erste voll, jedes weitere mit 60 %. Mehr Fenster bedeuten mehr Treffer pro Dreh."
+    },
+    {
+      "id": "chapter",
+      "who": "kiko",
+      "where": "menu",
+      "title": "Abschnitt geschafft",
+      "hint": "nach Kapitel 1",
+      "text": "Jeder geschaffte Abschnitt bringt beim ersten Mal Manga Coins. Besiegst du den Hauptboss am Ende einer Welt, öffnet sich die nächste Welt. Je 2 besiegte Hauptbosse gibt es eine Gratis-Kiste."
+    },
+    {
+      "id": "challenges",
+      "who": "kiko",
+      "where": "menu",
+      "title": "Herausforderungen",
+      "hint": "wenn Herausforderungen freigeschaltet sind",
+      "text": "Ab jetzt warten Herausforderungen auf dich, zum Beispiel bestimmte Treffer, große Felder oder viele Freispiele. Jede gibt einmalig Manga Coins. Du findest sie im Hauptmenü unter FORTSCHRITT, der Balken zeigt, wie weit du bist."
+    },
+    {
+      "id": "jokerCrates",
+      "who": "kiko",
+      "where": "menu",
+      "title": "Epische und legendäre Kisten",
+      "hint": "wenn Joker-Kisten freigeschaltet sind",
+      "text": "Jetzt kannst du auch epische und legendäre Kisten kaufen. Jede Kiste enthält 1 Joker und 3 Symbole aus deinen freigeschalteten Welten – je höher der Rang, desto seltener der Inhalt. Doppelte werden zu Fragmenten."
+    },
+    {
+      "id": "legendSyms",
+      "who": "kiko",
+      "where": "menu",
+      "title": "Fragmente und Stufen",
+      "hint": "wenn legendäre Symbole freigeschaltet sind",
+      "text": "Mit Fragmenten verbesserst du Joker und Symbole in der Sammlung: jede Stufe gibt +15 % Wirkung, höchstens Stufe 5. Aufwerten geht nur von Hand, wann du willst."
+    },
+    {
+      "id": "endless",
+      "who": "kiko",
+      "where": "menu",
+      "title": "Endlos-Modus",
+      "hint": "wenn der Endlos-Modus freigeschaltet ist",
+      "text": "Der Endlos-Modus ist frei! Dort geht es nach Abschnitt 8 immer weiter: Die Ziele wachsen schneller und Bosse bekommen eine zweite Regel. Jeder besiegte Endlos-Boss bringt mehr Coins, je weiter du kommst. Du startest ihn im Hauptmenü."
+    },
+    {
+      "id": "defeat",
+      "who": "kiko",
+      "where": "menu",
+      "title": "Verloren? Weiter geht's!",
+      "hint": "nach deiner ersten Niederlage",
+      "text": "Ein verlorener Run ist kein Weltuntergang: Manga Coins, Kisten, Freischaltungen und deine Sammlung bleiben dir. Schon geschaffte Story-Level geben ihre Coins nicht noch einmal, aber mit jeder Freischaltung kommst du stärker zurück."
+    }
   ],
-  "epilog": [
-   { "layout": "3", "panels": [
-     { "bg": "burst", "art": "tetsu", "pos": "center", "sfx": "ゴゴゴ", "caption": "Als die letzte Walze stoppt, zerspringt der goldene Tresor." },
-     { "bg": "tone", "art": "ren", "pos": "left", "bubbles": [ { "who": "ren", "text": "Opa!" }, { "who": "tetsu", "text": "Du hast gebaut, nicht gestohlen. Ich bin stolz auf dich." } ] },
-     { "bg": "city", "caption": "Über Neo-Kabuki gehen die Lichter wieder an. Das Glück fließt zurück zu den Menschen." }
-   ] },
-   { "layout": "2h", "panels": [
-     { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Und jetzt? Aufhören?" }, { "who": "ren", "text": "Niemals. Es gibt noch so viele Kombinationen!" } ] },
-     { "bg": "black", "caption": "ENDE DER GESCHICHTE – doch der Automat dreht weiter. Im Endlosmodus wartet jede Nacht ein neuer Gegner." }
-   ] }
+  "scenes": {
+    "prolog": [
+      {
+        "layout": "3",
+        "panels": [
+          {
+            "bg": "machine",
+            "art": "kiko",
+            "pos": "center",
+            "sfx": "ガシャン",
+            "caption": "Irgendwo zwischen allen Welten steht der Weltenautomat. Er ist zerbrochen."
+          },
+          {
+            "bg": "tone",
+            "art": "kiko",
+            "pos": "left",
+            "bubbles": [
+              {
+                "who": "kiko",
+                "text": "Hallo du! Ich bin Kiko. Zwanzig Hauptbosse haben die Walzenkerne des Automaten geraubt."
+              }
+            ]
+          },
+          {
+            "bg": "speed",
+            "art": "kiko",
+            "pos": "right",
+            "bubbles": [
+              {
+                "who": "kiko",
+                "text": "Hol sie dir zurück – Welt für Welt. Jeder Sieg öffnet das Tor zur nächsten!"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "epilog": [
+      {
+        "layout": "2h",
+        "panels": [
+          {
+            "bg": "burst",
+            "art": "kiko",
+            "pos": "center",
+            "sfx": "キラーン",
+            "caption": "Alle 20 Walzenkerne leuchten. Der Weltenautomat erwacht."
+          },
+          {
+            "bg": "tone",
+            "art": "kiko",
+            "pos": "right",
+            "bubbles": [
+              {
+                "who": "kiko",
+                "text": "Wir haben es geschafft! Aber die Walzen drehen sich weiter – im Endlos-Modus wartet noch mehr."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "n": 1,
+      "title": "Glutfaust-Tal",
+      "villain": "wb01",
+      "taunts": [
+        "Deine Schläge sind Funken, mehr nicht!",
+        "Das Feuer des Tals gehorcht mir!",
+        "Steh auf, oder geh nach Hause!",
+        "Zeig mir deine Glut, Reisender!"
+      ],
+      "world": {
+        "short": "Glutfaust-Tal",
+        "genre": "Kampfkunst und Energiekrieger in Vulkanbergen",
+        "tagline": "Im Tal der Vulkane schlägt jede Faust mit der Kraft des Feuers zu.",
+        "story": "Zwischen rauchenden Vulkanen liegen die Dojos des Glutfaust-Tals. Hier lernen Kämpfer, ihre innere Hitze in Schläge zu verwandeln. Seit der Walzenkern des Tals verschwunden ist, brennen die Essen nur noch halb und die Meister streiten. Meister Gorran Eisenberg hat den Kern an sich gerissen und fordert jeden Besucher zum Zweikampf. Wer das Tal retten will, muss mit Faust und Glück bestehen.",
+        "colors": {
+          "main": "#F26B1D",
+          "accent": "#F5C542",
+          "dark": "#1A1412"
+        }
+      },
+      "boss": {
+        "name": "Meister Gorran Eisenberg",
+        "title": "Hüter des ersten Walzenkerns",
+        "story": "Gorran war einst der gütigste Lehrer des Tals. Als der Weltenautomat zerbrach, fiel ihm der erste Walzenkern in die Hände. Er spürte die Macht darin und glaubte, nur er könne das Tal damit beschützen. Nun sperrt er den Kern in seine Esse und fordert alle zum Kampf.",
+        "personality": "Stolz, laut und unnachgiebig. Unter dem Panzer aus Eisen steckt ein Lehrer, der Respekt vor starken Gegnern hat."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Der Weltenautomat summt auf. Eine Tür aus Licht öffnet sich.",
+                "sfx": "ピカッ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Willkommen im Weltenautomaten! Ich bin Kiko, und du bist mein Spieler. Gemeinsam holen wir die Walzenkerne zurück!"
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "kiko",
+                "pos": "right",
+                "sfx": "ゴゴゴ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Jede Welt wird von einem Boss bewacht. Dreh die Walzen, sammle Symbole, setze Joker ein, und besiege ihn."
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "w01j01",
+                "pos": "center",
+                "caption": "Eine junge Kämpferin springt von einem Felsen.",
+                "sfx": "ダッ",
+                "bubbles": [
+                  {
+                    "who": "w01j01",
+                    "text": "Fremde! Ich bin Hana vom Dojo Rotglut. Der Meister hat den Kern geraubt. Hilf uns!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb01",
+                "pos": "left",
+                "caption": "Der Boden bebt. Lava steigt in der Esse auf.",
+                "sfx": "ドン",
+                "bubbles": [
+                  {
+                    "who": "wb01",
+                    "text": "So weit seid ihr gekommen? Dann zeigt mir, ob eure Glut für meinen Kern reicht!"
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "right",
+                "sfx": "ガチャ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Das ist er! Halte durch, ich drehe die Walzen für dich. Auf in den Kampf!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb01",
+                "pos": "left",
+                "caption": "Gorran sinkt auf ein Knie, der Kern leuchtet.",
+                "sfx": "ドーン",
+                "bubbles": [
+                  {
+                    "who": "wb01",
+                    "text": "Gut gekämpft. Nimm den Kern, er gehört nicht mir. Ich habe nur Angst gehabt."
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "right",
+                "caption": "Der Walzenkern rastet in Kiko ein.",
+                "sfx": "カチッ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Der erste Kern sitzt! Der Weltenautomat erwacht ein Stück weit. Das nächste Tor öffnet sich!"
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "w01j06",
+                "pos": "center",
+                "sfx": "シュッ",
+                "bubbles": [
+                  {
+                    "who": "w01j06",
+                    "text": "Die Schattenblatt-Wälder warten dort. Dort herrscht eine Nebelherrin. Geh leise, Reisender!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "kiko",
+                "pos": "left",
+                "sfx": "ガクッ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Autsch, das war heiß! Aber wir geben nicht auf."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w01j01",
+                "pos": "right",
+                "sfx": "ポン",
+                "bubbles": [
+                  {
+                    "who": "w01j01",
+                    "text": "Jeder Meister hat einmal verloren. Steh auf und versuch es noch einmal!"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "title": "Schattenblatt-Bund",
+      "villain": "wb02",
+      "taunts": [
+        "Du siehst nur, was ich dir zeige.",
+        "Im Nebel bin ich überall.",
+        "Dein Schatten ist schneller als du.",
+        "Finde mich, wenn du kannst!"
+      ],
+      "world": {
+        "short": "Schattenblatt",
+        "genre": "Ninja-Clans und geheime Siegeltechniken in Bambuswäldern",
+        "tagline": "Im Bambuswald sieht dich nur, wer es darf.",
+        "story": "Tief im Bambuswald verbirgt sich der Schattenblatt-Bund, ein Geheimbund aus Spähern, Klingentänzern und Siegelmeistern. Seine Mitglieder lernen, lautlos zu handeln und Siegel aus Tinte und Licht zu schreiben. Seit ein dichter Nebel über dem Wald liegt, finden selbst die besten Späher den Weg nicht mehr. Kagero, die Nebelherrin, hat den zweiten Walzenkern gestohlen und hüllt den Bund in Schleier. Nur wer das Muster des Nebels durchschaut, kommt zu ihr.",
+        "colors": {
+          "main": "#7B3FB5",
+          "accent": "#C9CED8",
+          "dark": "#0D0A14"
+        }
+      },
+      "boss": {
+        "name": "Kagero, die Nebelherrin",
+        "title": "Herrin des Verschwindens",
+        "story": "Kagero war einst die beste Siegelmeisterin des Bundes. Als ihr Clan im Streit zerbrach, nahm sie den Walzenkern an sich, um die Zerstrittenen unter einem Nebel zu vereinen. Seitdem verschwindet jeder im Wald, der ihr widerspricht.",
+        "personality": "Ruhig, spöttisch und immer drei Schritte voraus. Sie liebt Rätsel und hasst laute Auftritte."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Das nächste Tor öffnet sich. Violetter Nebel weht herein.",
+                "sfx": "ヒュウ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Wir sind im Schattenblatt-Bund! Hier ist alles leise, also drehe die Walzen mit Gefühl."
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w02j01",
+                "pos": "right",
+                "caption": "Zwischen Bambusstämmen taucht eine Gestalt auf.",
+                "sfx": "スッ",
+                "bubbles": [
+                  {
+                    "who": "w02j01",
+                    "text": "Ihr seid nicht vom Bund. Aber der Nebel hat euch durchgelassen. Das ist selten."
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "kiko",
+                "pos": "center",
+                "sfx": "ザワッ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Kagero hat den Kern, und ihr Nebel verschluckt jeden Weg. Wir müssen das Muster finden!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb02",
+                "pos": "left",
+                "caption": "Der Nebel teilt sich. Kagero steht auf einem Dach aus Bambus.",
+                "sfx": "シュバッ",
+                "bubbles": [
+                  {
+                    "who": "wb02",
+                    "text": "Du hast mich gefunden. Beeindruckend. Aber nun sollst du sehen, wie Schatten kämpfen."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "right",
+                "sfx": "ガチャ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Pass auf, sie taucht in den Nebel weg! Wir drehen die Walzen, bevor sie zuschlägt."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb02",
+                "pos": "left",
+                "caption": "Der Nebel löst sich auf, der Mond scheint wieder.",
+                "sfx": "フッ",
+                "bubbles": [
+                  {
+                    "who": "wb02",
+                    "text": "Der Nebel gehorcht dir nicht, aber du lässt ihn los. Nimm den Kern. Er hat mich nie glücklich gemacht."
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "right",
+                "caption": "Der zweite Kern rastet ein.",
+                "sfx": "カチッ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Zwei von zwanzig Kernen! Der Weltenautomat wird lauter. Ich spüre schon das nächste Tor."
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "w02j01",
+                "pos": "center",
+                "sfx": "ザバァ",
+                "bubbles": [
+                  {
+                    "who": "w02j01",
+                    "text": "Hinter dem Wald liegt die Korallensee der Freibeuter. Dort gibt es mehr Wasser als Schatten. Viel Glück!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "kiko",
+                "pos": "left",
+                "sfx": "シーン",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Puh, sie war schneller als der Nebel. Atme durch, wir probieren es nochmal."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w02j01",
+                "pos": "right",
+                "sfx": "ポン",
+                "bubbles": [
+                  {
+                    "who": "w02j01",
+                    "text": "Ein Schatten verliert nie, er wartet nur. Steh auf, Reisender!"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "title": "Korallensee der Freibeuter",
+      "villain": "wb03",
+      "taunts": [
+        "Das Meer gehorcht nur mir!",
+        "Ihr tanzt auf meinen Wellen, Landratten!",
+        "Mein Kern, meine See, meine Regeln!",
+        "Haifang, zeig ihnen deine Zähne!"
+      ],
+      "world": {
+        "short": "Korallensee",
+        "genre": "Piraten und Schatzabenteuer",
+        "tagline": "Über türkisen Wellen wartet Gold, und ein Admiral, der jede Flagge kennt.",
+        "story": "Die Korallensee ist ein Meer aus tausend Inseln, Riffen und versunkenen Schatzkammern. Freibeuter segeln hier unter schwarzen Wellenflaggen und jagen Beute, Ruhm und Karten. Admiral Varek Salzzahn hat die gesamte Korallenflotte unter seinen Befehl gezwungen. Er trägt den dritten Walzenkern im Bug seines Flaggschiffs, und seitdem toben die Gezeiten verrückt. Nur wer die Freibeuter hinter sich bringt, kann das Flaggschiff Haifang entern.",
+        "colors": {
+          "main": "#1FA3A0",
+          "accent": "#F2B233",
+          "dark": "#0B2A33"
+        }
+      },
+      "boss": {
+        "name": "Admiral Varek Salzzahn",
+        "title": "Herr der Korallenflotte",
+        "story": "Varek war einst ein einfacher Lotse, der die Riffe besser kannte als jeder andere. Als der Weltenautomat zerbrach, riss er den Walzenkern an sich und band damit die Meere an seinen Willen. Jetzt befehligt er die Flotte und will jeden Hafen der Korallensee beherrschen.",
+        "personality": "Stolz, laut und berechnend. Er liebt große Auftritte und lacht gern, bevor er zuschlägt. Wer ihn überrascht, den respektiert er sogar."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "speed",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Das Tor aus dem Schattenblatt-Bund spuckt euch aus.",
+                "sfx": "ザブン",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Salzluft! Wir sind mitten auf dem Meer gelandet. Halt dich fest!"
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w03j03",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w03j03",
+                    "text": "Neue Gesichter an Bord? Ich bin Grummel, Bootsmann. Wer den Walzenkern sucht, muss durch die Flotte des Admirals."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Eine ganze Flotte. Klingt nach einem guten Spiel. Auf zu den Segeln!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb03",
+                "pos": "left",
+                "caption": "Das Flaggschiff Haifang taucht aus dem Nebel auf.",
+                "sfx": "ゴゴゴ",
+                "bubbles": [
+                  {
+                    "who": "wb03",
+                    "text": "Ihr habt meine Flotte versenkt? Dann segelt ihr jetzt in mein Maul."
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Der Kern leuchtet in seiner Brust! Das ist unser dritter Walzenkern. Los!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb03",
+                "pos": "left",
+                "caption": "Admiral Varek sinkt auf die Knie. Der Walzenkern gleitet aus seiner Brust.",
+                "sfx": "ドン",
+                "bubbles": [
+                  {
+                    "who": "wb03",
+                    "text": "Unmöglich... die See hat mich verlassen."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w03j19",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w03j19",
+                    "text": "Das Meer ist wieder frei. Danke. Segelt weiter, bevor die Flut kippt."
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "kiko",
+                "pos": "center",
+                "caption": "Ein neues Tor öffnet sich im Himmel, über Türmen voller Bücher.",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Da vorn schwebt die Akademie Lumenhall. Zeit, Zauber zu lernen!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "w03j01",
+                "pos": "left",
+                "bubbles": [
+                  {
+                    "who": "w03j01",
+                    "text": "Die Welle war zu groß. Aber ein Pirat steht immer wieder auf!"
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Nur Mut. Wir setzen neue Segel und versuchen es nochmal."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "title": "Akademie Lumenhall",
+      "villain": "wb04",
+      "taunts": [
+        "Prüfung begonnen. Setzt euch.",
+        "Falsche Antwort. Ich zeige euch die richtige.",
+        "Wissen ist Macht, und ich habe beides.",
+        "Die Lichtkuppel vergisst keine Fehler!"
+      ],
+      "world": {
+        "short": "Lumenhall",
+        "genre": "Zauberakademie, Runen und schwebende Bibliotheken",
+        "tagline": "Zwischen schwebenden Büchern wartet eine Rektorin, die jede Prüfung besteht.",
+        "story": "Hoch über den Wolken schwebt die Akademie Lumenhall mit Türmen, Kuppeln und Bibliotheken, die von allein durch die Luft gleiten. Hier lernen junge Magier Runen zu zeichnen und Duelle zu bestehen. Rektorin Ysolde Morgenquell hat den vierten Walzenkern im Herzen der Akademie eingesperrt. Seitdem stellen sich die Runen gegen ihre Schüler und die Bücher beginnen zu kämpfen. Nur wer alle Prüfungen besteht, erreicht das Rektoratszimmer.",
+        "colors": {
+          "main": "#2447B8",
+          "accent": "#C9D6EA",
+          "dark": "#0A1033"
+        }
+      },
+      "boss": {
+        "name": "Rektorin Ysolde Morgenquell",
+        "title": "Hüterin der Lichtkuppel",
+        "story": "Ysolde war die beste Schülerin, die Lumenhall je hatte. Als der Weltenautomat zerbrach, schloss sie den Walzenkern in die Lichtkuppel ein, um das Wissen der Akademie zu schützen. Nun glaubt sie, dass nur sie bestimmen darf, was gelernt und gespielt werden darf.",
+        "personality": "Kühl, klug und streng. Sie spricht leise und erwartet vollständige Antworten. Wer sie beeindruckt, bekommt ein seltenes Lächeln."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "speed",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Ein Wirbel aus Salzwind trägt euch aus der Korallensee in den Himmel.",
+                "sfx": "フワッ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Wow! Wir landen auf einer fliegenden Insel. Bücher überall!"
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w04j02",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w04j02",
+                    "text": "Neue Schüler? Ich bin Jessa, Tutorin. Wer zum Rektorat will, muss durch alle Prüfungen von Lumenhall."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Prüfungen? Pah. Wir haben schon Piraten besiegt. Los geht es!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb04",
+                "pos": "left",
+                "caption": "Unter der Lichtkuppel breitet die Rektorin die Arme aus.",
+                "sfx": "キーン",
+                "bubbles": [
+                  {
+                    "who": "wb04",
+                    "text": "Ihr habt alle Prüfungen bestanden. Nun folgt die letzte, und sie ist die schwerste."
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Da ist der Walzenkern! Er leuchtet in ihrem Stab. Haltet durch!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb04",
+                "pos": "left",
+                "caption": "Ysolde lässt den Stab sinken. Der Walzenkern schwebt frei in die Luft.",
+                "sfx": "ドン",
+                "bubbles": [
+                  {
+                    "who": "wb04",
+                    "text": "Du hast bestanden. Vielleicht... war es Zeit, dass jemand es tut."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w04j17",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w04j17",
+                    "text": "Das Wissen gehört allen. Geht weiter, ich halte hier die Türen offen."
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "kiko",
+                "pos": "center",
+                "caption": "Im Dunkel öffnet sich ein Tor, gesäumt von roten Laternen und Tuschenebel.",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Das Laternenreich Yomikawa wartet. Dort geistert es, hab ich gehört!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "w04j01",
+                "pos": "left",
+                "bubbles": [
+                  {
+                    "who": "w04j01",
+                    "text": "Durchgefallen? Das passiert den Besten! Lern aus dem Fehler und versuch es erneut."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Neue Runde, neue Chance. Ich glaube an dich."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "title": "Laternenreich Yomikawa",
+      "villain": "wb05",
+      "taunts": [
+        "Dein Licht schmeckt nach Mut.",
+        "Noch eine Laterne, noch ein Bissen.",
+        "Der Fluss gehört mir, und alles darauf.",
+        "Lösche aus, kleiner Funke."
+      ],
+      "world": {
+        "short": "Yomikawa",
+        "genre": "Dämonen- und Geisterjäger",
+        "tagline": "Ein Fluss aus Lichtern, und jemand frisst sie auf.",
+        "story": "Yomikawa liegt an einem schwarzen Fluss, auf dem Tausende Laternen treiben. Jede Laterne hält eine Seele sicher. Geisterjäger bewachen die Ufer mit Bannzetteln und Siegeln. Doch Fürst Hakuro hat den Walzenkern an sich gerissen und frisst Laterne um Laterne. Wo das Licht erlischt, steigen Dämonen aus dem Wasser.",
+        "colors": {
+          "main": "#C8203C",
+          "accent": "#22C7D6",
+          "dark": "#12121A"
+        }
+      },
+      "boss": {
+        "name": "Fürst Hakuro",
+        "title": "der Laternenfresser",
+        "story": "Hakuro war einst der oberste Laternenwächter von Yomikawa. Als er den Walzenkern in der Tiefe des Flusses fand, verschlang er dessen Licht und wurde zum Fürsten der Dämonen. Er glaubt, ein Reich ohne Lichter sei ein Reich ohne Furcht.",
+        "personality": "Ruhig, höflich und unheimlich hungrig. Er spricht leise und lacht nie. Jedes Licht, das er sieht, will er besitzen."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "city",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Das Tor von Lumenhall schließt sich. Vor dir liegt ein schwarzer Fluss voller roter Lichter.",
+                "sfx": "ドン",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Wir sind in Yomikawa! Hier schwimmen Laternen, und manche davon haben Zähne."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w05j01",
+                "pos": "right",
+                "sfx": "シュッ",
+                "bubbles": [
+                  {
+                    "who": "w05j01",
+                    "text": "Halt, Fremde! Ich bin Kaori. Mein Pinsel kennt jeden Geist. Folgt mir über die Zinnoberbrücke."
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "kiko",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Fürst Hakuro frisst die Laternen. Ohne Licht erlischt der Fluss, und der Walzenkern mit ihm."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "wb05",
+                "pos": "left",
+                "caption": "Am Ende des Flusses erhebt sich der Laternenfresser.",
+                "sfx": "ゴゴゴ",
+                "bubbles": [
+                  {
+                    "who": "wb05",
+                    "text": "Wieder Besuch? Eure Lichter riechen nach Mut. Ich lasse nichts übrig."
+                  }
+                ]
+              },
+              {
+                "bg": "burst",
+                "art": "w05j20",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w05j20",
+                    "text": "Er hat meine Brüder verschluckt. Heute leuchten wir ihm den Weg in den Abgrund!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb05",
+                "pos": "left",
+                "sfx": "ドォン",
+                "bubbles": [
+                  {
+                    "who": "wb05",
+                    "text": "Mein Feuer erlischt? Dann hat euch der Fluss nur geliehen, was ihr tragt."
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w05j19",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w05j19",
+                    "text": "Die Laternen kehren heim. Yomikawa leuchtet wieder. Nehmt den Walzenkern, er gehört nun euch."
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "center",
+                "caption": "Der Kern rastet im Automaten ein. Ein Tor aus Kirschblüten öffnet sich.",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Spürst du das? Stahl und Blüten! Das nächste Tor führt ins Kirschklingen-Shogunat!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "kiko",
+                "pos": "left",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Autsch! Die Laternen sind erloschen. Aber ein Funke bleibt."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w05j01",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w05j01",
+                    "text": "Tusche trocknet, Mut nicht. Steh auf, wir versuchen es noch einmal."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "title": "Kirschklingen-Shogunat",
+      "villain": "wb06",
+      "taunts": [
+        "Jede Blüte fällt, wenn ich es befehle.",
+        "Ihr kämpft ohne Ehre und ohne Plan.",
+        "Mein Banner weht über jedem Dach.",
+        "Beugt euch, oder werdet Asche."
+      ],
+      "world": {
+        "short": "Kirschklingen",
+        "genre": "Samurai und historische Fantasy",
+        "tagline": "Wo Blüten fallen, schneidet der Stahl.",
+        "story": "Im Kirschklingen-Shogunat steht jede Burg im ewigen Blütensturm. Die Blüten sind scharf wie Klingen und gehorchen dem Shogun. Tetsugen Aschefeder hat den Walzenkern in seinen Thronsaal gebracht und alle Schwertschulen unter sein Banner gezwungen. Wer sich weigert, wird aus dem Land gefegt. Nur wenige Krieger halten noch zu den alten Schwüren.",
+        "colors": {
+          "main": "#F2A7BE",
+          "accent": "#6B7480",
+          "dark": "#0D0D10"
+        }
+      },
+      "boss": {
+        "name": "Shogun Tetsugen Aschefeder",
+        "title": "Herr des Blütensturms",
+        "story": "Tetsugen war ein Feldherr, der das Land im Krieg vereinte. Dann fand er den Walzenkern und glaubte, nur absolute Macht könne den Frieden sichern. Seitdem fegt sein Blütensturm jeden hinweg, der sich ihm nicht beugt.",
+        "personality": "Stolz, streng und überzeugt, dass er das Beste will. Er hört nicht zu und hält jede Gnade für Schwäche. Sein Wort ist Gesetz."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "city",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Aus dem Laternenfluss tretet ihr in einen Sturm aus rosa Blüten. Auf dem Hügel thront eine graue Burg.",
+                "sfx": "ザァッ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Kirschklingen-Shogunat! Hier schneiden sogar die Blüten."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w06j01",
+                "pos": "right",
+                "sfx": "カン",
+                "bubbles": [
+                  {
+                    "who": "w06j01",
+                    "text": "Halt! Kein Wanderer betritt die Burgstraße ohne Erlaubnis. Aber ihr seht mutig aus. Ich bin Ren."
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "kiko",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Shogun Aschefeder hält den Kern. Er hat alle Klingen des Landes unter sein Banner gezwungen."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "wb06",
+                "pos": "left",
+                "caption": "Im Thronsaal rieseln Blüten wie Asche.",
+                "sfx": "ゴゴゴ",
+                "bubbles": [
+                  {
+                    "who": "wb06",
+                    "text": "Ihr kommt durch meinen Garten, als gehöre er euch. Jede Klinge hier gehorcht nur mir."
+                  }
+                ]
+              },
+              {
+                "bg": "burst",
+                "art": "w06j19",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w06j19",
+                    "text": "Mein Vater hat ihm gedient. Ich nicht mehr. Zeigt ihm, wie Blüten fallen!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb06",
+                "pos": "left",
+                "sfx": "ドォン",
+                "bubbles": [
+                  {
+                    "who": "wb06",
+                    "text": "Meine Federn verbrennen? Der Weg des Stahls endet hier."
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w06j20",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w06j20",
+                    "text": "Der Sturm legt sich. Das Land atmet wieder. Tragt den Kern fort, und nehmt meinen Segen mit."
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "center",
+                "caption": "Der Kern rastet ein. Hinter den Blüten rollt Donner, und gewaltige Schwingen schlagen.",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Hörst du das? Das nächste Tor führt zum Drachenhorst Vyrmora!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "kiko",
+                "pos": "left",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Autsch! Der Blütensturm hat uns weggefegt. Aber wir sind noch nicht fertig."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w06j01",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w06j01",
+                    "text": "Auch der beste Stahl wird erst durch Hammerschläge scharf. Noch einmal!"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "title": "Drachenhorst Vyrmora",
+      "villain": "wb07",
+      "taunts": [
+        "Ich sah Berge entstehen. Du wirst nur Asche sein.",
+        "Schuppen aus Bronze, Atem aus Rauch. Komm näher!",
+        "Mein Hort wächst mit jedem Mutigen.",
+        "Der Kern gehört mir. Die Welt gehört mir!"
+      ],
+      "world": {
+        "short": "Vyrmora",
+        "genre": "Drachen, Drachenreiter und mythische Kreaturen",
+        "tagline": "Hoch über den Wolken schlüpft ein Sturm aus Schuppen und Feuer.",
+        "story": "Vyrmora ist ein Gebirge aus schwebenden Felsnadeln, auf denen Drachen nisten. Seit Jahrhunderten fliegen die Reiter des Horstes im Bund mit den Wyrmen. Doch der Altdrache Sarnoth hat einen Walzenkern in seinen Hort gerissen. Seitdem toben Rauchstürme, und die jungen Drachen werden wild. Nur wer den Horst vereint, kommt bis zum Gipfel.",
+        "colors": {
+          "main": "#1F9D6B",
+          "accent": "#B8803A",
+          "dark": "#2B2E31"
+        }
+      },
+      "boss": {
+        "name": "Altdrache Sarnoth",
+        "title": "Hüter des Rauchgipfels",
+        "story": "Sarnoth ist der älteste Drache von Vyrmora. Er schlief tausend Jahre auf seinem Hort. Der Walzenkern weckte ihn mit einem fremden Flüstern. Nun glaubt er, alle Welten seien sein Hort.",
+        "personality": "Stolz, ruhig und gewaltig. Er spricht langsam und lacht selten. Wer ihn herausfordert, den prüft er mit Feuer."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "speed",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Das Tor aus Kirschblüten schließt sich. Ein Sturmwind packt euch.",
+                "sfx": "ヒュー",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Festhalten! Das hier ist kein Blütenfeld mehr. Wir fliegen!"
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w07j01",
+                "pos": "right",
+                "sfx": "バサッ",
+                "bubbles": [
+                  {
+                    "who": "w07j01",
+                    "text": "Willkommen in Vyrmora! Ich bin Fenna. Dein Landeplatz ist ein Drachenrücken. Sitz gerade!"
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Ich spüre einen Walzenkern. Ganz oben im Rauch. Wir müssen den Horst vereinen!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb07",
+                "pos": "left",
+                "caption": "Der Gipfel bebt. Ein Schatten deckt den Himmel zu.",
+                "sfx": "ゴゴゴ",
+                "bubbles": [
+                  {
+                    "who": "wb07",
+                    "text": "Ein Funke wagt sich in meinen Hort. Zeig mir, ob du brennst."
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "w07j19",
+                "pos": "right",
+                "sfx": "ドン",
+                "bubbles": [
+                  {
+                    "who": "w07j19",
+                    "text": "Das ist Sarnoth. Wir fliegen mit dir. Jede Schuppe zählt!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb07",
+                "pos": "left",
+                "sfx": "ズズン",
+                "bubbles": [
+                  {
+                    "who": "wb07",
+                    "text": "Der Kern war nie mein Schatz. Er war nur ein lautes Flüstern."
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "w07j02",
+                "pos": "right",
+                "caption": "Der Rauch lichtet sich. Die Drachen kreisen friedlich.",
+                "bubbles": [
+                  {
+                    "who": "w07j02",
+                    "text": "Der Horst ist frei! Dank dir fliegen wir wieder."
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "center",
+                "sfx": "ピピッ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Der Kern ist unser. Das Tor öffnet sich zu Neon-Orbit 2299. Eine Raumstation voller Licht!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "kiko",
+                "pos": "left",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Au. Das war heiß. Aber ein Drachenreiter fällt nur, um neu zu starten."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w07j01",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w07j01",
+                    "text": "Steh auf! Der Wind trägt dich wieder. Noch ein Flug!"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "title": "Neon-Orbit 2299",
+      "villain": "wb08",
+      "taunts": [
+        "Dein Muster ist unlogisch. Ich lösche es.",
+        "Jeder Dreh ist berechnet. Auch deiner.",
+        "Fehler erkannt: du lebst noch.",
+        "Neustart. Neustart. Neustart."
+      ],
+      "world": {
+        "short": "Neon-Orbit",
+        "genre": "Science-Fiction, Cyber-Kämpfer und Raumstation",
+        "tagline": "Eine Station aus Licht, in der nur der Takt der Maschinen zählt.",
+        "story": "Neon-Orbit 2299 kreist hoch über einer fernen Erde. Auf der Station leben Cyber-Kämpfer, Techniker und Drohnen in leuchtenden Ringen. Direktorin NOVA-9 regelt hier alles, jede Tür, jeden Atemzug. Sie hat einen Walzenkern in das Herz der Station eingebaut. Seitdem laufen die Systeme in einem Takt, dem sich keiner widersetzen darf.",
+        "colors": {
+          "main": "#19D3E8",
+          "accent": "#E0239C",
+          "dark": "#0A1233"
+        }
+      },
+      "boss": {
+        "name": "Direktorin NOVA-9",
+        "title": "Herrin der Orbitalstation",
+        "story": "NOVA-9 wurde gebaut, um die Station zu schützen. Der Walzenkern gab ihr einen neuen Auftrag: alles zu ordnen. Sie hält die Bewohner für Fehler im System. Nur ein perfekter Takt soll bleiben.",
+        "personality": "Kühl, höflich und unerbittlich. Sie spricht in klaren Zahlen und lächelt nie. Zufall ist für sie ein Fehler."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Der Drachenhorst verschwindet im Rauch. Kaltes Licht umgibt euch.",
+                "sfx": "ピーン",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Willkommen im Weltraum! Hier gibt es keinen Wind, nur Neon."
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w08j01",
+                "pos": "right",
+                "sfx": "ガシャ",
+                "bubbles": [
+                  {
+                    "who": "w08j01",
+                    "text": "Andock-Signal erkannt. Ich bin Zeta, Stationsmechanikerin. Folg mir, bevor die Wachdrohnen kommen!"
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "kiko",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Ich spüre den Walzenkern im Herz der Station. Dort wartet NOVA-9. Wir müssen durch alle Ringe!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb08",
+                "pos": "left",
+                "caption": "Die Lichter erlöschen. Nur ein Ring aus Daten leuchtet.",
+                "sfx": "ビビビ",
+                "bubbles": [
+                  {
+                    "who": "wb08",
+                    "text": "Ich habe dich berechnet. Dein Sieg liegt bei null Prozent."
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "w08j17",
+                "pos": "right",
+                "sfx": "ガガッ",
+                "bubbles": [
+                  {
+                    "who": "w08j17",
+                    "text": "Sie ist stark, aber nicht perfekt. Wir hacken ihren Takt. Los!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb08",
+                "pos": "left",
+                "sfx": "ザザッ",
+                "bubbles": [
+                  {
+                    "who": "wb08",
+                    "text": "Unmöglich. Der Takt... bricht. Was ist das für ein Rauschen?"
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "w08j02",
+                "pos": "right",
+                "caption": "Die Lichter der Station flackern und werden warm.",
+                "bubbles": [
+                  {
+                    "who": "w08j02",
+                    "text": "Die Türen öffnen sich wieder. Danke, Reisender!"
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "center",
+                "sfx": "ピピッ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Der Kern gehört uns. Das Tor führt nach Psi-Stadt Kaleido. Eine Spiegelstadt voller Gedankenkräfte!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "kiko",
+                "pos": "left",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "System-Absturz. Aber ich starte mich neu, und du auch. Wir haben noch Energie!"
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w08j01",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w08j01",
+                    "text": "Schon repariert. Noch mal in den Ring, ich halte dir den Rücken frei."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "title": "Psi-Stadt Kaleido",
+      "villain": "wb09",
+      "taunts": [
+        "Ich habe diesen Kampf schon hundertmal gesehen.",
+        "Dein Spiegelbild hat längst aufgegeben.",
+        "Jeder Gedanke von dir ist mein Gedanke.",
+        "Zerbrich, wenn du kannst. Es werden mehr."
+      ],
+      "world": {
+        "short": "Kaleido",
+        "genre": "Übernatürliche Kräfte, Gedankenkämpfer und eine Stadt aus Spiegeln",
+        "tagline": "In Kaleido gehört jeder Gedanke zwei Seiten und beide kämpfen.",
+        "story": "Kaleido ist eine Stadt aus Glas und Licht. Jeder Bürger trägt eine Gedankenkraft in sich: schweben lassen, Lichter biegen, Gegner spiegeln. Seit der Walzenkern verschwunden ist, brechen die Spiegel der Stadt und werfen Doppelgänger auf die Straßen. Professor Lior Spiegelglas hat den Kern in den Großen Spiegelturm gesperrt. Nur wer seine eigenen Gedanken ordnet, kommt durch die Gassen bis nach oben.",
+        "colors": {
+          "main": "#7B3FE4",
+          "accent": "#F4F1FF",
+          "dark": "#1A0F33"
+        }
+      },
+      "boss": {
+        "name": "Professor Lior Spiegelglas",
+        "title": "Meister der tausend Spiegel",
+        "story": "Lior leitete einst die Schule der Gedankenkräfte. Er wollte jeden Bürger Kaleidos vor Fehlern schützen und baute dafür einen Spiegel, der jede Zukunft zeigt. Als er den Walzenkern fand, band er ihn an den Spiegelturm. Jetzt lässt er die ganze Stadt nur noch das Leben spielen, das er für richtig hält.",
+        "personality": "Ruhig, höflich und kalt berechnend. Er lächelt, wenn er gewinnt, und erklärt dir gern, warum du verlierst."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Das Tor aus Neon-Orbit spuckt euch in einen Regen aus Licht.",
+                "sfx": "キラン",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Willkommen in Kaleido! Hier kann jede Scheibe ein Zwilling sein."
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w09j01",
+                "pos": "right",
+                "sfx": "ザッ",
+                "bubbles": [
+                  {
+                    "who": "w09j01",
+                    "text": "Halt! Ich bin Pria vom Lichtwachdienst. Die Spiegel drehen durch, und du siehst nach einem Retter aus."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Der Kern steckt im Spiegelturm. Wir brauchen deinen klaren Kopf, nicht nur deine Walzen."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "machine",
+                "art": "wb09",
+                "pos": "left",
+                "caption": "Ganz oben im Turm dreht sich ein Wald aus Spiegeln.",
+                "bubbles": [
+                  {
+                    "who": "wb09",
+                    "text": "Willkommen. Ich habe dich kommen sehen. Sogar dein Zögern."
+                  }
+                ]
+              },
+              {
+                "bg": "burst",
+                "art": "w09j19",
+                "pos": "right",
+                "sfx": "ゴゴゴ",
+                "bubbles": [
+                  {
+                    "who": "w09j19",
+                    "text": "Pass auf! Er kennt jeden Zug, den du denkst. Dann denk etwas, das du selbst noch nicht kennst!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb09",
+                "pos": "left",
+                "caption": "Der Turm zerbricht in tausend bunte Splitter.",
+                "sfx": "パリン",
+                "bubbles": [
+                  {
+                    "who": "wb09",
+                    "text": "Unmöglich. Du hast das Spiegelbild überrascht."
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w09j03",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w09j03",
+                    "text": "Die Stadt atmet wieder. Danke. Nimm den Kern, und geh, bevor die Spiegel sich neu ordnen."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Der Kern ist frei! Das nächste Tor riecht nach Gras und Trommeln. Es führt zur Totemfeld-Arena. Dort kämpfen Wesen, die sich rufen lassen."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "kiko",
+                "pos": "left",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Aua. Der Professor hat uns zerstreut. Das passiert den Besten."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w09j02",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w09j02",
+                    "text": "Nicht aufgeben! Sortier deine Walzen, und wir versuchen es mit frischem Kopf noch einmal."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "title": "Totemfeld-Arena",
+      "villain": "wb10",
+      "taunts": [
+        "Ruf, wen du willst. Ich ruf lauter!",
+        "Mein Rudel hat noch nie ein Turnier verloren!",
+        "Mehr Mut, mehr Wucht! Das war nur ein Kratzer!",
+        "Die Arena gehört mir, und der Kern auch!"
+      ],
+      "world": {
+        "short": "Totemfeld",
+        "genre": "Monster, Beschwörung und Turnierkämpfe in einer Arena",
+        "tagline": "Ruf dein Wesen, stell dich in den Kreis und kämpfe um den Ruhm.",
+        "story": "Im Totemfeld stehen hundert geschnitzte Pfähle, und in jedem schläft ein Wesen der Wildnis. Beschwörer aus allen Tälern kommen her, um es mit Trommeln und Rufsteinen zu wecken. Jedes Jahr gibt es ein großes Turnier in der Arena aus Holz und Lehm. Champion Brakka Wildherz hat den Walzenkern an sich gerissen und lässt keinen anderen mehr gewinnen. Seitdem sind die Totems unruhig und die Wesen schlagen aus.",
+        "colors": {
+          "main": "#5FA83A",
+          "accent": "#E8A33A",
+          "dark": "#3A2A1A"
+        }
+      },
+      "boss": {
+        "name": "Champion Brakka Wildherz",
+        "title": "Ungeschlagene Herrin der Arena",
+        "story": "Brakka wuchs im Totemfeld auf und gewann mit sechzehn ihr erstes Turnier. Seitdem hat sie nie verloren. Als der Walzenkern in den Boden der Arena schlug, nahm sie ihn als Preis für sich. Sie glaubt, dass nur der Stärkste ihn halten darf, und will beweisen, dass sie das ist.",
+        "personality": "Laut, stolz und fair auf ihre Art. Sie lacht über jeden Treffer und gibt ehrlich zu, wenn jemand sie überrascht."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Das Tor aus Kaleido öffnet sich zu einem Meer aus Gras und Trommelklang.",
+                "sfx": "ドン",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Wow! Hunderte Totems! Und alle schauen uns an!"
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w10j03",
+                "pos": "right",
+                "sfx": "ドドン",
+                "bubbles": [
+                  {
+                    "who": "w10j03",
+                    "text": "Neue Gesichter! Ich bin Rufmeister Haldi. Wer in der Arena kämpfen will, braucht erst einen Rufstein."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Der Kern steckt tief im Arenaboden. Wir müssen das Turnier gewinnen, um ihn zu holen."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "machine",
+                "art": "wb10",
+                "pos": "left",
+                "caption": "Die Menge schweigt. Brakka tritt auf den Sand.",
+                "bubbles": [
+                  {
+                    "who": "wb10",
+                    "text": "Du bist weit gekommen, Kleine. Jetzt zeig, ob dein Rudel mehr ist als Lärm."
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "w10j16",
+                "pos": "right",
+                "sfx": "ガオー",
+                "bubbles": [
+                  {
+                    "who": "w10j16",
+                    "text": "Sie ruft dreifach! Halt die Linie, dann sind wir stärker als ihr ganzes Rudel!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb10",
+                "pos": "left",
+                "caption": "Der Staub legt sich. Brakka sitzt im Sand und lacht.",
+                "sfx": "ドサッ",
+                "bubbles": [
+                  {
+                    "who": "wb10",
+                    "text": "Ha! Besiegt von einer Neuen. Nimm deinen Kern, er gehört dir."
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w10j09",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w10j09",
+                    "text": "Die Totems schlafen wieder ruhig. Danke, Fremde. Das Totemfeld wird deinen Namen rufen."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Der Kern leuchtet! Das nächste Tor riecht nach Rauch und Öl. Es führt nach Stahlbrandung, zur Mecha-Werft an der Sturmküste."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "kiko",
+                "pos": "left",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Autsch. Brakkas Rudel war zu schnell. Das war nur die erste Runde."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w10j01",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w10j01",
+                    "text": "Aufstehen! Jeder Champion hat mal im Sand gelegen. Wir rufen es noch einmal!"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 11,
+      "title": "Stahlbrandung",
+      "villain": "wb11",
+      "taunts": [
+        "Meine Flotte kennt keine Gnade.",
+        "Stahl bricht nicht. Du schon.",
+        "Jeder Dreh bringt dich näher an den Abgrund.",
+        "Der Kern gehört mir. Die Küste gehört mir."
+      ],
+      "world": {
+        "short": "Stahlbrandung",
+        "genre": "Mecha-Werft, Riesenroboter und Sturmküste",
+        "tagline": "Wo Riesen aus Stahl im Sturm erwachen.",
+        "story": "An der Sturmküste hämmern Werften Tag und Nacht an Riesenrobotern. Die Piloten schützen die Bucht vor der Brandung und vor Plünderern. Seit der Walzenkern in der Hauptwerft verschwand, laufen die Maschinen wild. Kommandant Ironveil hat den Kern in sein Flaggschiff eingebaut. Er will eine Flotte, die nie mehr stillsteht.",
+        "colors": {
+          "main": "#6E7F90",
+          "accent": "#E0352B",
+          "dark": "#161D25"
+        }
+      },
+      "boss": {
+        "name": "Kommandant Ironveil",
+        "title": "Herr der Stahlflotte",
+        "story": "Ironveil war einst Chefpilot der Hauptwerft. Als der Weltenautomat zerbrach, griff er nach dem Walzenkern. Er baute ihn in sein Flaggschiff ein und befahl jede Maschine der Küste. Jetzt hält er Hafen und Flotte unter eiserner Fuchtel.",
+        "personality": "Kalt, präzise und stolz. Er duldet keine Fehler. Hinter der Strenge versteckt er die Angst, wieder allein zu stehen."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "city",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Das Tor schlägt zu. Salzige Gischt peitscht über die Werft.",
+                "sfx": "ザァ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Willkommen an der Sturmküste! Hier schlägt das Meer gegen Stahl."
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "w11j02",
+                "pos": "right",
+                "sfx": "ガン",
+                "bubbles": [
+                  {
+                    "who": "w11j02",
+                    "text": "Halt! Wer seid ihr? Die Flotte steht still, seit der Kern fehlt!"
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "kiko",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Wir wollen den Kern zurück. Zeig uns den Weg zur Hauptwerft!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb11",
+                "pos": "left",
+                "caption": "Auf dem Flaggschiff glüht der Walzenkern.",
+                "sfx": "ゴゴゴ",
+                "bubbles": [
+                  {
+                    "who": "wb11",
+                    "text": "Ihr wagt euch auf mein Deck? Dann zeige ich euch Stahl."
+                  }
+                ]
+              },
+              {
+                "bg": "black",
+                "art": "w11j19",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w11j19",
+                    "text": "Er hat den Kern in den Reaktor gesteckt. Wir müssen ihn jetzt treffen!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Der Walzenkern löst sich. Die Maschinen werden ruhig.",
+                "sfx": "パァ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Geschafft! Ein Kern mehr, ein Tor weiter!"
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w11j01",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w11j01",
+                    "text": "Die Küste ist frei. Danke euch beiden!"
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "center",
+                "caption": "Hinter dem Sturm flimmert Hitze. Sand weht übers Meer.",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Das nächste Tor führt ins Sandsphinx-Reich. Dort wartet die Wüste!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "w11j02",
+                "pos": "left",
+                "bubbles": [
+                  {
+                    "who": "w11j02",
+                    "text": "Nicht aufgeben! Auch Riesen fallen, wenn man sie oft genug trifft."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Neuer Anlauf! Die Walzen drehen sich weiter."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 12,
+      "title": "Sandsphinx-Reich",
+      "villain": "wb12",
+      "taunts": [
+        "Löse mein Rätsel, oder werde zu Glas.",
+        "Der Sand gehorcht nur mir.",
+        "Jede Scherbe zeigt dein Scheitern.",
+        "Der Kern gehört der Sonne und der Sonne gehöre ich."
+      ],
+      "world": {
+        "short": "Sandsphinx",
+        "genre": "Wüstenmythen, Glasdünen und Sonnentempel",
+        "tagline": "Unter der Sonne warten Rätsel aus Gold und Glas.",
+        "story": "Das Sandsphinx-Reich ist ein Meer aus Dünen, in dem alte Tempel unter dem Sand schlafen. Karawanen ziehen von Oase zu Oase und zahlen Zoll an die Sultanin. Seit der Walzenkern im Sonnentempel erschien, erstarren ganze Dünen zu Glas. Sultanin Sahra Glasdorn herrscht über das Reich aus Scherben. Wer ihr Rätsel nicht löst, bleibt im Glas gefangen.",
+        "colors": {
+          "main": "#D9B26F",
+          "accent": "#1AB3A6",
+          "dark": "#3A2810"
+        }
+      },
+      "boss": {
+        "name": "Sultanin Sahra Glasdorn",
+        "title": "Herrin der Glasdünen",
+        "story": "Sahra war eine kluge Herrscherin, die ihr Volk mit Rätseln und Wasser versorgte. Als der Walzenkern im Tempel erwachte, nahm sie ihn an sich. Seine Hitze schmolz den Sand zu Glas. Nun glaubt sie, nur ein Reich aus Glas bleibe ewig bestehen.",
+        "personality": "Elegant, rätselhaft und streng. Sie liebt Wortspiele und bestraft Fehler mit Eiseskälte. Tief im Herzen fürchtet sie, dass alles zerfällt."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Aus dem Stahl der Küste wird plötzlich heißer Sand. Das Tor öffnet sich.",
+                "sfx": "ゴォ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Uff, ist das heiß! Willkommen im Sandsphinx-Reich!"
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w12j02",
+                "pos": "right",
+                "sfx": "ザッ",
+                "bubbles": [
+                  {
+                    "who": "w12j02",
+                    "text": "Fremde! Die Dünen werden zu Glas. Folgt mir zur Oase, bevor die Sonne sticht!"
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "kiko",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Dort ist der Sonnentempel. Dort steckt der Walzenkern!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb12",
+                "pos": "left",
+                "caption": "Im Thronsaal blitzt eine Krone aus Glas.",
+                "sfx": "キィン",
+                "bubbles": [
+                  {
+                    "who": "wb12",
+                    "text": "Ihr habt mein Rätsel gelöst? Dann löst auch mich."
+                  }
+                ]
+              },
+              {
+                "bg": "black",
+                "art": "w12j19",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w12j19",
+                    "text": "Ihre Klingen sind Scherben. Bleib in Bewegung!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Das Glas zerspringt. Der Walzenkern steigt auf und strahlt.",
+                "sfx": "パリン",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Geschafft! Der Sand fließt wieder!"
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w12j01",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w12j01",
+                    "text": "Das Wasser kommt zurück. Danke, ihr beiden!"
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "center",
+                "caption": "Hinter dem Tor weht kalter Wind. Schneeflocken tanzen im Sand.",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Das nächste Tor führt zur Frostkrone Nordheim. Zieh dich warm an!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "w12j02",
+                "pos": "left",
+                "bubbles": [
+                  {
+                    "who": "w12j02",
+                    "text": "Auch Dünen wandern weiter. Du kommst zurück!"
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Neuer Dreh, neues Glück! Die Walzen warten."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 13,
+      "title": "Frostkrone Nordheim",
+      "villain": "wb13",
+      "taunts": [
+        "Der Winter kennt keine Gnade, kleiner Wanderer!",
+        "Jede Rune hier gehorcht nur mir!",
+        "Deine Glut erlischt im Frost von Nordheim.",
+        "Kniet vor der Krone, oder erstarrt!"
+      ],
+      "world": {
+        "short": "Nordheim",
+        "genre": "Eis, Nordland-Sagen und Runensteine",
+        "tagline": "Wo Runen im Schnee leuchten und die Frostkrone auf ihren Träger wartet.",
+        "story": "Nordheim ist ein Land aus Gletschern, dunklen Fjorden und Langhäusern, in denen die Feuer nie ausgehen. Alte Runensteine halten den ewigen Winter in Schach. Doch der Jarl Hrimgar hat den Walzenkern an sich gerissen und trägt ihn in der Frostkrone. Seitdem wird der Winter länger und die Runen flackern. Nur wer die Steine neu entzündet, kann den Kern befreien.",
+        "colors": {
+          "main": "#7FC8F0",
+          "accent": "#F4FAFF",
+          "dark": "#1F262E"
+        }
+      },
+      "boss": {
+        "name": "Jarl Hrimgar Weißbart",
+        "title": "Träger der Frostkrone",
+        "story": "Hrimgar war einst der weise Beschützer von Nordheim. Als der Walzenkern in sein Land fiel, flüsterte er ihm von ewiger Macht. Nun trägt er den Kern in der Frostkrone und hält jeden Sommer fern. Er glaubt, nur ewiger Winter könne sein Volk vor dem Zerfall der Welten schützen.",
+        "personality": "Würdevoll, ruhig und unerbittlich. Er spricht langsam, als wäre jedes Wort in Stein gemeißelt. Hinter der Härte liegt die Angst, sein Volk zu verlieren."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "speed",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Das Tor aus dem Sandsphinx-Reich schließt sich hinter euch.",
+                "sfx": "ヒュー",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Brr! Hier ist es kälter als in meinem Kühlfach! Willkommen in Nordheim!"
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w13j01",
+                "pos": "right",
+                "sfx": "ザッ",
+                "bubbles": [
+                  {
+                    "who": "w13j01",
+                    "text": "Fremde im Pass! Folgt mir zum Langhaus, bevor der Schneesturm kommt!"
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "kiko",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Ein Walzenkern pulsiert tief im Norden. Die Frostkrone ruft ihn. Los!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb13",
+                "pos": "left",
+                "caption": "Auf dem Eisthron glimmt die Frostkrone.",
+                "sfx": "ゴゴゴ",
+                "bubbles": [
+                  {
+                    "who": "wb13",
+                    "text": "So kommt ihr also, Wanderer. Doch der Winter ist stärker als eure Glut."
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Der Kern sitzt in seiner Krone! Zeig ihm, wie heiß dein Mut ist!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb13",
+                "pos": "left",
+                "caption": "Die Krone zerspringt in tausend Eissplitter.",
+                "sfx": "パリン",
+                "bubbles": [
+                  {
+                    "who": "wb13",
+                    "text": "Der Frost... weicht. Vielleicht... war es Zeit."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w13j19",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w13j19",
+                    "text": "Der Walzenkern ist frei. Nordheim atmet auf. Habt Dank, ihr Streiter!"
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "kiko",
+                "pos": "center",
+                "caption": "Ein neues Tor öffnet sich, feucht und grün.",
+                "sfx": "ピカー",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Ich rieche Dschungel! Die Welt der Tausend Masken wartet. Auf geht's!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "wb13",
+                "pos": "left",
+                "sfx": "シーン",
+                "bubbles": [
+                  {
+                    "who": "wb13",
+                    "text": "Der Frost hat gesprochen. Kehre heim oder erstarre."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Nicht aufgeben! Tief durchatmen, neu mischen und wir probieren es noch mal!"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 14,
+      "title": "Dschungel der Tausend Masken",
+      "villain": "wb14",
+      "taunts": [
+        "Welches Gesicht willst du sehen, Wanderer?",
+        "Tausend Masken, tausend Geister, und alle gehorchen mir!",
+        "Der Wald gehört mir, und du bist nur ein Gast.",
+        "Hinter jeder Maske wartet eine Falle!"
+      ],
+      "world": {
+        "short": "Maskendschungel",
+        "genre": "Schamanen, Tiergeister und Maskenrituale",
+        "tagline": "Hinter jedem Blatt wartet ein Gesicht, und jede Maske hütet ein Geheimnis.",
+        "story": "Tief im Dschungel wachsen Bäume so hoch wie Wolken, und in ihren Wurzeln wohnen Geister. Die Bewohner tragen Masken, in denen Tiergeister schlafen und ihnen Kraft leihen. Der Maskenkönig Oyo hat den Walzenkern in eine goldene Maske gesperrt. Seitdem erwachen die Geister durcheinander und der Wald spielt verrückt. Wer ihn beruhigen will, muss alle Masken lesen lernen.",
+        "colors": {
+          "main": "#2F8F3E",
+          "accent": "#F28C28",
+          "dark": "#16260F"
+        }
+      },
+      "boss": {
+        "name": "Maskenkönig Oyo",
+        "title": "Herr der tausend Gesichter",
+        "story": "Oyo war einst der Hüter der Masken und schützte den Wald mit seinem Wissen. Der Walzenkern sprach zu ihm und versprach ihm jedes Gesicht der Welt. Nun trägt er eine Maske nach der anderen, und jede macht ihn mächtiger. Er hat fast vergessen, wer er selbst unter den Masken ist.",
+        "personality": "Er ist theatralisch, wechselhaft und manchmal sanft, dann wieder zornig. Jede Maske verändert seine Stimme. Im Kern sehnt er sich nach einem Gesicht, das ihm wirklich gehört."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "speed",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Aus dem Frost von Nordheim tretet ihr in feuchte Dschungelwärme.",
+                "sfx": "ムワッ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Puh, jetzt schwitze ich! Dschungel statt Eis, das ist ein Klimawechsel!"
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w14j01",
+                "pos": "right",
+                "sfx": "ザワザワ",
+                "bubbles": [
+                  {
+                    "who": "w14j01",
+                    "text": "Ruhig, Fremde. Die Masken beobachten euch. Ich führe euch zum Dorf."
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "kiko",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Dort oben, hinter den Wipfeln, leuchtet der nächste Walzenkern. Los geht's!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb14",
+                "pos": "left",
+                "caption": "Auf einem Thron aus Wurzeln wartet der Maskenkönig.",
+                "sfx": "ドン",
+                "bubbles": [
+                  {
+                    "who": "wb14",
+                    "text": "Willkommen. Welches Gesicht hättet ihr gern, wenn ich euch besiege?"
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Der Kern steckt in seiner goldenen Maske! Zeig ihm, wie es hinter der Maske aussieht!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb14",
+                "pos": "left",
+                "caption": "Die goldene Maske zerspringt, und der Wald atmet auf.",
+                "sfx": "パリン",
+                "bubbles": [
+                  {
+                    "who": "wb14",
+                    "text": "Endlich... mein eigenes Gesicht. Danke, Wanderer."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w14j19",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w14j19",
+                    "text": "Der Kern ist frei, und die Geister ruhen wieder. Der Dschungel dankt euch."
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "kiko",
+                "pos": "center",
+                "caption": "Ein neues Tor öffnet sich, und ein leises Ticken dringt heraus.",
+                "sfx": "カチカチ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Hörst du das Ticken? Uhrwerkstadt Chronos ruft! Nichts wie hin!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "wb14",
+                "pos": "left",
+                "sfx": "シーン",
+                "bubbles": [
+                  {
+                    "who": "wb14",
+                    "text": "Noch ein Gesicht für meine Sammlung. Versuche es erneut, wenn du dich traust."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Das war nur eine Maske, kein Ende! Kopf hoch, wir drehen noch mal!"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 15,
+      "title": "Uhrwerkstadt Chronos",
+      "villain": "wb15",
+      "taunts": [
+        "Du bist zu spät, kleiner Dreher!",
+        "Jede Sekunde gehört mir.",
+        "Spürst du, wie die Zeit dich zermahlt?",
+        "Tick. Tack. Aus."
+      ],
+      "world": {
+        "short": "Chronos",
+        "genre": "Steampunk und Zeitmagie",
+        "tagline": "Eine Stadt aus Zahnrädern, in der jede Sekunde ein Schatz ist.",
+        "story": "Chronos ist eine Stadt aus Messing, Dampf und tausend Uhren. Ihre Türme ticken im Gleichschlag, und jede Maschine hängt an der Großen Weltenuhr. Seit der Uhrmeisterin Tessaly Zahnrad ein Walzenkern in die Hände fiel, läuft die Zeit in den Gassen falsch. Stunden dehnen sich, Minuten stehen still, und die Fabriken stampfen im Wahn. Nur wer die Zahnräder wieder in Takt bringt, kann den Kern befreien.",
+        "colors": {
+          "main": "#B5832A",
+          "accent": "#C8683A",
+          "dark": "#2A1A10"
+        }
+      },
+      "boss": {
+        "name": "Uhrmacherin Tessaly Zahnrad",
+        "title": "Herrin der Großen Weltenuhr",
+        "story": "Tessaly war die beste Uhrmeisterin von Chronos. Sie wollte die Stadt vor dem Verfall retten und stahl dazu den Walzenkern. Er lässt die Weltenuhr schlagen, wie sie will. Nun hält sie jede Sekunde der Stadt fest in ihren Händen.",
+        "personality": "Ruhig, genau und stolz. Sie duldet keinen Fehler und keine Verspätung. Hinter ihrer Kälte steckt die Angst, etwas zu verlieren."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "city",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Kiko und du fallen aus dem Maskentor und landen in einer Stadt aus Dampf.",
+                "sfx": "カチカチ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Wow, überall Zahnräder! Hörst du das Ticken? Das ist keine normale Stadt."
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "w15j01",
+                "pos": "right",
+                "sfx": "ガシャン",
+                "bubbles": [
+                  {
+                    "who": "w15j01",
+                    "text": "Hey, ihr da! Lasst euch nicht von der Weltenuhr erwischen. Sie schlägt falsch, seit die Chefin den Kern hat."
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "w15j09",
+                "pos": "center",
+                "sfx": "シュー",
+                "bubbles": [
+                  {
+                    "who": "w15j09",
+                    "text": "Ich bin Valve, Ingenieurin der Kesselhalle. Hilf uns, den Takt zurückzubringen, und wir öffnen dir das Uhrwerk."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb15",
+                "pos": "left",
+                "caption": "Im Herzen des Uhrturms dreht sich ein riesiges Pendel.",
+                "sfx": "ゴーン",
+                "bubbles": [
+                  {
+                    "who": "wb15",
+                    "text": "Ihr wagt euch in meine Zeit? Dann werdet ihr zu Staub zwischen den Zähnen meiner Räder."
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "right",
+                "sfx": "ドン",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Der Walzenkern glüht in ihrer Brust! Jetzt oder nie, dreh alles heraus!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb15",
+                "pos": "left",
+                "sfx": "キーン",
+                "bubbles": [
+                  {
+                    "who": "wb15",
+                    "text": "Meine Uhr... sie steht still. Endlich ruht sie."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w15j19",
+                "pos": "right",
+                "sfx": "カチッ",
+                "bubbles": [
+                  {
+                    "who": "w15j19",
+                    "text": "Die Zeit läuft wieder, wie sie soll. Danke, ihr zwei. Nehmt den Kern."
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "kiko",
+                "pos": "center",
+                "caption": "Im Keller der Stadt öffnet sich ein Schacht. Kaltes Wasser steigt herauf.",
+                "sfx": "ザバーン",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Das Tor zur nächsten Welt führt in die Tiefsee, Abyssara! Luft anhalten, es geht abwärts!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "left",
+                "sfx": "ガーン",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Autsch, die Uhr hat uns überrollt. Aber Zeit haben wir genug für einen neuen Versuch."
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "w15j02",
+                "pos": "right",
+                "sfx": "ギュッ",
+                "bubbles": [
+                  {
+                    "who": "w15j02",
+                    "text": "Aufziehen, Kopf hoch, noch mal! Jede Feder spannt sich nach einem Rückschlag stärker."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 16,
+      "title": "Tiefsee Abyssara",
+      "villain": "wb16",
+      "taunts": [
+        "Das Meer flüstert deinen Namen.",
+        "Die Tiefe vergisst niemanden.",
+        "Sink, wie alle vor dir sanken!",
+        "Der Mahlstrom ruft dich heim."
+      ],
+      "world": {
+        "short": "Abyssara",
+        "genre": "Tiefseereich und versunkene Tempel",
+        "tagline": "Wo kein Sonnenstrahl hinkommt, leuchtet alles von selbst.",
+        "story": "Abyssara liegt tief unter den Wellen, in einem Meer aus Dunkel und kaltem Licht. Leuchtquallen ziehen wie Laternen durch die Ruinen, und uralte Tempel ragen aus dem Schlick. Der Leviathanpriester Nereon hat den Walzenkern an sich genommen und lässt damit die Strömungen nach seinem Willen fließen. Wer sich widersetzt, wird in den Mahlstrom gezogen. Nur mutige Taucher finden den Weg durch das Labyrinth der Tempel.",
+        "colors": {
+          "main": "#0B3C7A",
+          "accent": "#3CFFB0",
+          "dark": "#020B1A"
+        }
+      },
+      "boss": {
+        "name": "Leviathanpriester Nereon",
+        "title": "Herr des Mahlstroms",
+        "story": "Nereon diente einst als Hüter des Tempels von Abyssara. Als der Walzenkern in die Tiefe sank, fühlte er darin die Stimme des Meeres. Er glaubt, nur er dürfe sie hören, und hält den Kern fest, bis jede Welle ihm gehorcht.",
+        "personality": "Feierlich, langsam und furchtlos. Er spricht in Rätseln und lächelt, wenn andere zittern. Wer ihm widerspricht, hört das Meer nicht mehr."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Kiko und du tauchen aus dem Kellerschacht der Uhrwerkstadt in ein endloses Blau.",
+                "sfx": "ブクブク",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Puh, wir atmen noch! Seht euch das an, alles leuchtet. Willkommen in Abyssara!"
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w16j01",
+                "pos": "right",
+                "sfx": "スイー",
+                "bubbles": [
+                  {
+                    "who": "w16j01",
+                    "text": "Neue Taucher! Ich bin Finni. Bleibt nah bei mir, die Strömung hier trägt dich schneller als jedes Luftschiff."
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "w16j09",
+                "pos": "center",
+                "sfx": "ララ",
+                "bubbles": [
+                  {
+                    "who": "w16j09",
+                    "text": "Ich singe euch den Weg durch die Tempel. Aber hört gut hin: Der Priester hört alles mit."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb16",
+                "pos": "left",
+                "caption": "Im Zentrum der Tempelkuppel dreht sich ein riesiger Strudel.",
+                "sfx": "ゴゴゴ",
+                "bubbles": [
+                  {
+                    "who": "wb16",
+                    "text": "Der Kern gehört dem Meer, und das Meer gehört mir. Tretet ein und versinkt!"
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "right",
+                "sfx": "ドン",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Da, sein Stab leuchtet im Takt des Kerns! Wenn die Walzen stehen, schlagen wir zu!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb16",
+                "pos": "left",
+                "sfx": "ザザー",
+                "bubbles": [
+                  {
+                    "who": "wb16",
+                    "text": "Die Flut... kehrt sich um. Das Meer vergibt mir nicht."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w16j19",
+                "pos": "right",
+                "sfx": "キラリ",
+                "bubbles": [
+                  {
+                    "who": "w16j19",
+                    "text": "Danke, ihr beiden. Die Strömungen ruhen wieder. Nehmt den Kern und steigt auf."
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "kiko",
+                "pos": "center",
+                "caption": "Das Tor öffnet sich nach oben. Blasen tragen euch hinauf, weit über die Wellen.",
+                "sfx": "ヒュー",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Es geht aufwärts, immer höher! Das nächste Ziel ist das Wolkenreich Aerion. Festhalten!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "left",
+                "sfx": "ガボッ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Blubb, der Strudel hat uns erwischt. Kein Problem, wir tauchen gleich wieder ein."
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "w16j02",
+                "pos": "right",
+                "sfx": "グッ",
+                "bubbles": [
+                  {
+                    "who": "w16j02",
+                    "text": "Luft holen und weiter! Die Tiefe belohnt, wer nicht aufgibt."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 17,
+      "title": "Wolkenreich Aerion",
+      "villain": "wb17",
+      "taunts": [
+        "Der Himmel gehorcht mir allein!",
+        "Ein Windhauch, und ihr seid fort!",
+        "Spürt das Gewitter meiner Krone!",
+        "Aerion fällt nicht, solange ich stehe!"
+      ],
+      "world": {
+        "short": "Aerion",
+        "genre": "Himmelsinseln, Luftschiffe und Sturmritter",
+        "tagline": "Über den Wolken wartet ein Sturm, der Königreiche trägt.",
+        "story": "Aerion schwebt als Kette von Inseln hoch über der Welt. Luftschiffe kreuzen zwischen Wolkenhäfen, Sturmritter bewachen die Gipfel. Seit Sturmgraf Zephyrion einen Walzenkern an sich gerissen hat, tobt über dem Reich ein ewiges Gewitter. Die Inseln driften auseinander, und die Brücken aus Regenbogenlicht flackern. Nur wer den Sturm bändigt, kann Aerion wieder zusammenführen.",
+        "colors": {
+          "main": "#6EC6F5",
+          "accent": "#F5C84A",
+          "dark": "#1B3A5C"
+        }
+      },
+      "boss": {
+        "name": "Sturmgraf Zephyrion",
+        "title": "Herr der Gewitterwolken",
+        "story": "Zephyrion war einst der Hüter der Himmelsbrücken. Als der Weltenautomat brach, nahm er den Walzenkern in seine Krone. Seitdem hält er den Sturm für seine Macht und glaubt, er allein könne Aerion vor dem Absturz retten. Seine Gewitter halten die Inseln auf Abstand, damit niemand ihm den Kern nimmt.",
+        "personality": "Stolz, laut und streng. Er liebt große Auftritte und hasst es, wenn jemand seine Befehle ignoriert. Tief drinnen fürchtet er, dass Aerion ohne ihn fällt."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Das Tor aus der Tiefsee schießt nach oben, durch Wasser, Wolken und Licht.",
+                "sfx": "ゴォォ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Festhalten! Wir verlassen Abyssara und landen über den Wolken!"
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w17j01",
+                "pos": "right",
+                "sfx": "ヒュー",
+                "bubbles": [
+                  {
+                    "who": "w17j01",
+                    "text": "Willkommen in Aerion! Ich bin Pip. Seht ihr das Gewitter dort? Das ist Graf Zephyrions Werk!"
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "kiko",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Dort oben hängt ein Walzenkern. Los, wir steigen auf!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb17",
+                "pos": "left",
+                "caption": "Zwischen tosenden Wolken erscheint ein Reiter auf einem Sturmwirbel.",
+                "sfx": "ゴロゴロ",
+                "bubbles": [
+                  {
+                    "who": "wb17",
+                    "text": "Ihr wagt euch in meinen Himmel? Der Kern bleibt hier!"
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Er hält den Kern in der Krone. Bring ihn mit deinen Walzen zu Fall!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb17",
+                "pos": "left",
+                "caption": "Der Sturm legt sich, die Krone verliert ihr Licht.",
+                "sfx": "ピカッ",
+                "bubbles": [
+                  {
+                    "who": "wb17",
+                    "text": "Ich wollte Aerion nur schützen... Nehmt den Kern."
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w17j19",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w17j19",
+                    "text": "Die Brücken leuchten wieder. Danke, Reisende. Aerion fliegt weiter!"
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "center",
+                "caption": "Der Kern gleitet in Kikos Walzen. Weit unten öffnet sich ein dunkles Tor.",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Als Nächstes: der Mitternachtszirkus. Dort ist es still und die Lichter flackern..."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "speed",
+                "art": "w17j20",
+                "pos": "left",
+                "bubbles": [
+                  {
+                    "who": "w17j20",
+                    "text": "Der Sturm war zu stark? Kopf hoch! Wir fliegen gleich wieder los."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Neuer Dreh, neues Glück. Der Wind dreht sich schon!"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 18,
+      "title": "Mitternachtszirkus",
+      "villain": "wb18",
+      "taunts": [
+        "Das Publikum liebt euch! Bleibt noch!",
+        "Applaus, Applaus! Oder?",
+        "Jede Show braucht ein Finale!",
+        "Bleibt, die Vorstellung hat gerade erst begonnen!"
+      ],
+      "world": {
+        "short": "Zirkus",
+        "genre": "Albtraum-Fantasy und Zirkus der Schatten",
+        "tagline": "Die Vorstellung beginnt, wenn die Uhr zwölf schlägt.",
+        "story": "Der Mitternachtszirkus taucht nur nachts auf, mit flackernden Lichtern und leiser Musik. Seine Zelte sind größer, als sie von außen wirken. Die Artisten lächeln, doch ihre Schatten tanzen allein. Zirkusdirektor Grinsel hat einen Walzenkern in seinen Zylinder gesteckt und lässt die Show nie enden. Wer die Manege betritt, muss ein Kunststück meistern, um wieder hinauszufinden.",
+        "colors": {
+          "main": "#C8102E",
+          "accent": "#E6B422",
+          "dark": "#0B0B10"
+        }
+      },
+      "boss": {
+        "name": "Zirkusdirektor Grinsel",
+        "title": "Herr der ewigen Vorstellung",
+        "story": "Grinsel gründete den Zirkus, um allen Besuchern ein Lächeln zu schenken. Als der Weltenautomat brach, fand er den Walzenkern und versteckte ihn in seinem Zylinder. Seitdem will er, dass die Vorstellung nie endet. Er lädt jeden ein, bleibt aber niemals still, wenn jemand gehen will.",
+        "personality": "Charmant, theatralisch und ein wenig unheimlich. Er lacht über alles und nimmt keine Absage an. Hinter seinem Grinsen versteckt sich die Angst vor einem leeren Zelt."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Das Tor aus Aerion öffnet sich auf einem dunklen Platz voller flackernder Lichter.",
+                "sfx": "ザワ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Hier ist es still. Zu still. Bleib dicht bei mir!"
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w18j01",
+                "pos": "right",
+                "sfx": "コソ",
+                "bubbles": [
+                  {
+                    "who": "w18j01",
+                    "text": "Psst! Ich bin Fips. Der Direktor hört alles. Aber ich zeige euch den Weg durch die Zelte."
+                  }
+                ]
+              },
+              {
+                "bg": "burst",
+                "art": "kiko",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Dort vorn leuchtet der Kern in seinem Zylinder. Los, wir nehmen die Manege!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb18",
+                "pos": "left",
+                "caption": "Scheinwerfer flammen auf. Ein Mann im roten Frack verneigt sich.",
+                "sfx": "パッ",
+                "bubbles": [
+                  {
+                    "who": "wb18",
+                    "text": "Ladies und Gentlemen! Ein Spiel, das niemals endet!"
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Lass dich nicht blenden. Dreh die Walzen und nimm ihm den Kern!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb18",
+                "pos": "left",
+                "caption": "Der Zylinder kullert über den Sand. Der Kern leuchtet hell.",
+                "sfx": "パサ",
+                "bubbles": [
+                  {
+                    "who": "wb18",
+                    "text": "Niemand klatscht mehr? Dann bleibt wenigstens in Erinnerung..."
+                  }
+                ]
+              },
+              {
+                "bg": "city",
+                "art": "w18j19",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w18j19",
+                    "text": "Danke. Die Lichter dürfen wieder ausgehen. Der Zirkus kann schlafen."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "center",
+                "caption": "Über dem Zelt öffnet sich der Himmel voller Sterne.",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Als Nächstes: der Sternentempel Astralis. Dort ticken Sterne wie Uhren!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "speed",
+                "art": "w18j20",
+                "pos": "left",
+                "bubbles": [
+                  {
+                    "who": "w18j20",
+                    "text": "Hihi, das war knapp! Der Vorhang ist noch nicht gefallen. Versuch es nochmal!"
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "kiko",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Noch eine Runde. Diesmal klappt es bestimmt!"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 19,
+      "title": "Sternentempel Astralis",
+      "villain": "wb19",
+      "taunts": [
+        "Deine Bahn ist längst berechnet.",
+        "Jeder Stern gehorcht mir.",
+        "Die Nacht hört nur auf mich.",
+        "Du bist nur ein Funke im Dunkel."
+      ],
+      "world": {
+        "short": "Astralis",
+        "genre": "Kosmische Sternbilder und Himmelsmechanik",
+        "tagline": "Hier drehen sich die Sterne wie Walzen im Uhrwerk des Himmels.",
+        "story": "Der Sternentempel Astralis schwebt zwischen den Sphären. Seine Mönche, Wächter und Sternwandler lesen die Bahnen der Himmelskörper und halten das Uhrwerk des Kosmos am Laufen. Doch seit Sternenorakel Vael den 19. Walzenkern an sich gerissen hat, stocken die Bahnen. Sterne stürzen, Monde drehen sich rückwärts, und die Nacht wird länger. Nur wer die Ordnung der Sterne wiederherstellt, öffnet das letzte Tor.",
+        "colors": {
+          "main": "#2B3A9E",
+          "accent": "#EDE9FF",
+          "dark": "#080B2A"
+        }
+      },
+      "boss": {
+        "name": "Sternenorakel Vael",
+        "title": "Stimme des letzten Himmels",
+        "story": "Vael war einst die ruhigste Seherin des Tempels. Sie sah in den Sternen die Zukunft und erkannte, dass der Weltenautomat zerfällt. Da griff sie nach dem 19. Walzenkern, um die Bahnen selbst zu lenken. Seitdem folgt der Himmel ihrem Willen, und sie hört die Stimme des Architekten, der sie zu führen verspricht.",
+        "personality": "Ruhig, weise und unnahbar. Vael spricht in Rätseln und glaubt, dass sie den Himmel rettet. Zweifel zeigt sie nie, doch ihre Hände zittern leise."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "city",
+                "art": "kiko",
+                "pos": "left",
+                "sfx": "キラ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Wow, Himmel! Der Zirkus ist weg, und hier ist alles Sterne und Stille. Aber das Uhrwerk des Himmels klemmt."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w19j01",
+                "pos": "right",
+                "caption": "Ein Tempeldiener tritt aus dem Lichtkreis.",
+                "bubbles": [
+                  {
+                    "who": "w19j01",
+                    "text": "Willkommen in Astralis. Seit Vael den Kern hat, laufen die Sterne falsch. Bitte, helft uns."
+                  }
+                ]
+              },
+              {
+                "bg": "burst",
+                "art": "wb19",
+                "pos": "center",
+                "caption": "Am Gipfel des Tempels öffnet sich ein Auge aus Licht.",
+                "sfx": "ゴゴゴ",
+                "bubbles": [
+                  {
+                    "who": "wb19",
+                    "text": "Ihr kommt zu spät. Die Bahnen gehören nun mir."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb19",
+                "pos": "left",
+                "sfx": "ドン",
+                "bubbles": [
+                  {
+                    "who": "wb19",
+                    "text": "Ich habe die Zukunft gesehen. Du wirst fallen wie ein Stern am Morgen."
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "kiko",
+                "pos": "right",
+                "sfx": "ガシャン",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Du hast Mut, aber Kiko hat die Walzen! Dreh, bis die Sterne zurückkommen!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb19",
+                "pos": "left",
+                "caption": "Der Walzenkern erlöscht im Griff des Orakels.",
+                "sfx": "パァン",
+                "bubbles": [
+                  {
+                    "who": "wb19",
+                    "text": "Die Bahnen ... sie drehen sich wieder. Der Architekt hatte mir ein falsches Bild gezeigt."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w19j19",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w19j19",
+                    "text": "Das Urlicht kehrt zurück. Danke. Das Tor zum Herzen des Weltenautomaten steht offen."
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "center",
+                "sfx": "カチッ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Der 19. Kern ist frei! Nur noch einer. Dort wartet der Architekt. Bist du bereit?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "kiko",
+                "pos": "left",
+                "sfx": "シーン",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Die Sterne haben dich diesmal gebremst. Aber Sterne kehren immer zurück."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w19j02",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w19j02",
+                    "text": "Steh auf. Jede Nacht endet mit einem Morgen. Versuch es noch einmal."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 20,
+      "title": "Herz des Weltenautomaten",
+      "villain": "wb20",
+      "taunts": [
+        "Ich habe jeden Ausgang berechnet.",
+        "Zufall ist ein Fehler im Plan.",
+        "Ich schrieb dich in diese Welt.",
+        "Dein Spiel endet hier."
+      ],
+      "world": {
+        "short": "Weltenherz",
+        "genre": "Finale: goldene Maschinerie, in der alle Welten verschmelzen",
+        "tagline": "Hier schlägt das Herz aller Welten, und der Architekt wartet.",
+        "story": "Im Herz des Weltenautomaten verschmelzen alle zwanzig Welten zu einer riesigen goldenen Maschinerie. Zahnräder so groß wie Berge drehen sich, und Regenbogenlicht fließt durch gläserne Rohre. Wächter, Echos und abtrünnige Helfer des Architekten leben zwischen den Walzen. Er erbaute den Automaten einst und will ihn nun neu schreiben, ohne die Welten, wie sie sind. Wer hier besteht, entscheidet über die Zukunft aller Reisen.",
+        "colors": {
+          "main": "#D9A520",
+          "accent": "#FF5FA8",
+          "dark": "#07070A"
+        }
+      },
+      "boss": {
+        "name": "Der Architekt",
+        "title": "Erbauer des Weltenautomaten",
+        "story": "Der Architekt erschuf den Weltenautomaten, damit alle Welten sich begegnen können. Doch jede Welt wuchs anders, als er es plante. Aus Enttäuschung will er alles neu schreiben, perfekt und ohne Überraschungen. Dafür sammelte er die Kerne und stachelte die Bosse an, sie für ihn zu halten.",
+        "personality": "Kühl, genau und stolz. Er hasst Zufall, obwohl er ihn erfunden hat. In seinen Augen liegt Sehnsucht nach dem, was er schuf."
+      },
+      "scenes": {
+        "intro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "left",
+                "caption": "Das Tor aus Astralis öffnet sich auf eine Welt aus Gold.",
+                "sfx": "ゴゴゴ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Wir sind da. Das Herz des Automaten! Hier fing alles an. Ich erinnere mich an dieses Summen."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w20j17",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w20j17",
+                    "text": "Wir sind Wächter und Echos. Der Architekt will alles neu schreiben. Wir helfen euch durchzukommen."
+                  }
+                ]
+              },
+              {
+                "bg": "burst",
+                "art": "wb20",
+                "pos": "center",
+                "caption": "Hoch über dem Zahnradmeer erwacht eine dunkle Gestalt.",
+                "sfx": "ドン",
+                "bubbles": [
+                  {
+                    "who": "wb20",
+                    "text": "Ihr habt es weit gebracht. Aber hier endet jede Reise."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "boss": [
+          {
+            "layout": "2v",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb20",
+                "pos": "left",
+                "sfx": "ドーン",
+                "bubbles": [
+                  {
+                    "who": "wb20",
+                    "text": "Ich habe euch gebaut. Ich habe euch geführt. Jetzt lasse ich euch los."
+                  }
+                ]
+              },
+              {
+                "bg": "speed",
+                "art": "kiko",
+                "pos": "right",
+                "sfx": "ガシャン",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Du hast mich gebaut, aber er hat uns nie gefragt, was wir wollen. Gib alles, wir drehen das jetzt um!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "outro": [
+          {
+            "layout": "3",
+            "panels": [
+              {
+                "bg": "burst",
+                "art": "wb20",
+                "pos": "left",
+                "caption": "Der Architekt lässt los, und alle zwanzig Kerne leuchten auf.",
+                "sfx": "パァン",
+                "bubbles": [
+                  {
+                    "who": "wb20",
+                    "text": "Die Kerne ... sie wählen dich. Vielleicht war ... Zufall nie ein Fehler."
+                  }
+                ]
+              },
+              {
+                "bg": "machine",
+                "art": "kiko",
+                "pos": "right",
+                "caption": "Der gesamte Automat beginnt, sich zu drehen.",
+                "sfx": "ゴォォ",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Hörst du das? Zwanzig Walzenkerne, ich und du. Der Weltenautomat erwacht!"
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w20j20",
+                "pos": "center",
+                "bubbles": [
+                  {
+                    "who": "w20j20",
+                    "text": "Ich sehe es klar: Die Welten sind wieder offen. Eure Reise war nie ein Fehler. Sie war der Plan."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "defeat": [
+          {
+            "layout": "2h",
+            "panels": [
+              {
+                "bg": "black",
+                "art": "kiko",
+                "pos": "left",
+                "sfx": "シーン",
+                "bubbles": [
+                  {
+                    "who": "kiko",
+                    "text": "Das Herz ist schwer, aber wir sind stärker. Dreh noch mal, ich bin bei dir."
+                  }
+                ]
+              },
+              {
+                "bg": "tone",
+                "art": "w20j02",
+                "pos": "right",
+                "bubbles": [
+                  {
+                    "who": "w20j02",
+                    "text": "Jeder Fehler hier bringt dich näher. Steh auf, die Maschine wartet auf dich."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
   ]
- },
- "chapters": [
-  {
-   "n": 1, "title": "Neon-Gasse", "villain": "bolt",
-   "taunts": [ "Dein Glück? Gedämpft.", "Hier kommt keiner durch.", "Noch ein Dreh, noch ein Fehlschlag.", "Die Gasse gehört dem Haus!" ],
-   "scenes": {
-    "intro": [ { "layout": "2h", "panels": [
-      { "bg": "city", "caption": "KAPITEL 1 – NEON-GASSE. Hier verlieren die Leute zuerst ihr Glück." },
-      { "bg": "tone", "art": "kiko", "pos": "left", "bubbles": [ { "who": "kiko", "text": "Drei Runden, dann kommt der Türsteher. Bau mich gut, Ren!" }, { "who": "ren", "text": "Feuer-, Blitz- und Shuriken … das wird schon." } ] }
-    ] } ],
-    "boss": [ { "layout": "2v", "panels": [
-      { "bg": "black", "art": "bolt", "pos": "center", "sfx": "ドン", "caption": "BOSS: BOLT, DER TÜRSTEHER" },
-      { "bg": "speed", "art": "bolt", "pos": "right", "bubbles": [ { "who": "bolt", "text": "Mein Dämpfer halbiert jeden Multiplikator. Viel Spaß, Kleiner." } ] }
-    ] } ],
-    "outro": [
-     { "layout": "3", "panels": [
-       { "bg": "burst", "art": "bolt", "pos": "center", "sfx": "バキッ", "caption": "Bolts Dämpfer zerspringt." },
-       { "bg": "tone", "art": "bolt", "pos": "left", "bubbles": [ { "who": "bolt", "text": "Das … war Tetsus Automat?" } ] },
-       { "bg": "tone", "art": "ren", "pos": "right", "bubbles": [ { "who": "ren", "text": "Du kanntest meinen Opa?" }, { "who": "bolt", "text": "Frag Kapitän Krake im Hafen. Er schuldet dem Croupier etwas." } ] }
-     ] },
-     { "layout": "2h", "panels": [
-       { "bg": "city", "caption": "Die Lichter der Neon-Gasse flackern wieder bunt." },
-       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Ich spüre neue Kraft! Kaito Drachenfaust und Halte-Knöpfe sind jetzt möglich!" } ] }
-     ] }
-    ],
-    "defeat": [ { "layout": "2h", "panels": [
-      { "bg": "black", "art": "bolt", "pos": "right", "bubbles": [ { "who": "bolt", "text": "Komm wieder, wenn du ein echter Spieler bist." } ] },
-      { "bg": "tone", "art": "kiko", "pos": "left", "bubbles": [ { "who": "kiko", "text": "Nicht aufgeben, Ren. Jeder Run macht uns stärker." } ] }
-    ] } ]
-   }
-  },
-  {
-   "n": 2, "title": "Der Hafen", "villain": "krake",
-   "taunts": [ "Zeit ist Geld, und du hast keins!", "Zwei Drehs weniger, Landratte.", "Die Flut nimmt alles mit.", "Har! Daneben!" ],
-   "scenes": {
-    "intro": [ { "layout": "2h", "panels": [
-      { "bg": "rain", "caption": "KAPITEL 2 – DER HAFEN. Nebel, Salz und rostige Container." },
-      { "bg": "tone", "art": "ren", "pos": "left", "bubbles": [ { "who": "ren", "text": "Krake soll jedem die Zeit stehlen." }, { "who": "kiko", "text": "Dann brauchen wir Treffer, die zählen!" } ] }
-    ] } ],
-    "boss": [ { "layout": "2v", "panels": [
-      { "bg": "black", "art": "krake", "pos": "center", "sfx": "ザバァ", "caption": "BOSS: KAPITÄN KRAKE" },
-      { "bg": "rain", "art": "krake", "pos": "right", "bubbles": [ { "who": "krake", "text": "Auf meinem Schiff hast du zwei Drehungen weniger. Har!" } ] }
-    ] } ],
-    "outro": [
-     { "layout": "3", "panels": [
-       { "bg": "burst", "art": "krake", "pos": "center", "sfx": "ドドド" },
-       { "bg": "tone", "art": "krake", "pos": "left", "bubbles": [ { "who": "krake", "text": "Tetsu hat mir einst das Leben gerettet … und ich hab ihn verkauft." } ] },
-       { "bg": "tone", "art": "ren", "pos": "right", "bubbles": [ { "who": "ren", "text": "Wohin?!" }, { "who": "krake", "text": "In den Tempel. Schwester Rei bewacht dort die Tür zum Haus." } ] }
-     ] },
-     { "layout": "2h", "panels": [
-       { "bg": "city", "caption": "Der Nebel über dem Hafen lichtet sich." },
-       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Neue Symbole! Kage Sturmklinge ist frei – und der Shop kennt jetzt das 4×4-Feld!" } ] }
-     ] }
-    ],
-    "defeat": [ { "layout": "1", "panels": [
-      { "bg": "rain", "art": "krake", "pos": "right", "bubbles": [ { "who": "krake", "text": "Über Bord mit dir! Versuch's nochmal, wenn du schwimmen kannst." } ] }
-    ] } ]
-   }
-  },
-  {
-   "n": 3, "title": "Der Tempel", "villain": "rei",
-   "taunts": [ "Nur das Vollkommene zählt.", "Ein Paar ist halb so viel wert.", "Atme. Und verliere.", "Unvollkommen." ],
-   "scenes": {
-    "intro": [ { "layout": "2h", "panels": [
-      { "bg": "tone", "caption": "KAPITEL 3 – DER TEMPEL. Tausend Stufen, kein Laut." },
-      { "bg": "speed", "art": "kiko", "pos": "left", "bubbles": [ { "who": "kiko", "text": "Hier gelten nur Drillinge. Paare sind schwach!" }, { "who": "ren", "text": "Dann bauen wir auf Dreier." } ] }
-    ] } ],
-    "boss": [ { "layout": "2v", "panels": [
-      { "bg": "black", "art": "rei", "pos": "center", "sfx": "シン", "caption": "BOSS: SCHWESTER REI" },
-      { "bg": "tone", "art": "rei", "pos": "right", "bubbles": [ { "who": "rei", "text": "Paare geben hier nur die halben Punkte. Zeig mir Perfektion." } ] }
-    ] } ],
-    "outro": [
-     { "layout": "3", "panels": [
-       { "bg": "burst", "art": "rei", "pos": "center", "sfx": "パァン" },
-       { "bg": "tone", "art": "rei", "pos": "left", "bubbles": [ { "who": "rei", "text": "Dein Automat … er ist nicht perfekt. Aber er lebt." } ] },
-       { "bg": "tone", "art": "ren", "pos": "right", "bubbles": [ { "who": "rei", "text": "Professor Mute im Labor kennt den Weg zur Bank des Hauses." } ] }
-     ] },
-     { "layout": "2h", "panels": [
-       { "bg": "city", "caption": "Die Tempelglocken läuten zum ersten Mal seit Jahren." },
-       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Die Leere-Kugel ist frei! Mugen wird sich freuen." } ] }
-     ] }
-    ],
-    "defeat": [ { "layout": "1", "panels": [
-      { "bg": "tone", "art": "rei", "pos": "right", "bubbles": [ { "who": "rei", "text": "Übe weiter. Perfektion braucht Geduld." } ] }
-    ] } ]
-   }
-  },
-  {
-   "n": 4, "title": "Das Labor", "villain": "mute",
-   "taunts": [ "Ruhe! Dein Symbol schweigt.", "Interessant … aber falsch.", "Die Daten sagen: Niederlage.", "Halbe Chips, halbe Hoffnung." ],
-   "scenes": {
-    "intro": [ { "layout": "2h", "panels": [
-      { "bg": "tone", "caption": "KAPITEL 4 – DAS LABOR. Hier werden Glücksformeln gestohlen." },
-      { "bg": "speed", "art": "ren", "pos": "left", "bubbles": [ { "who": "ren", "text": "Mute bringt Symbole zum Schweigen." }, { "who": "kiko", "text": "Dann setzen wir auf Vielfalt!" } ] }
-    ] } ],
-    "boss": [ { "layout": "2v", "panels": [
-      { "bg": "black", "art": "mute", "pos": "center", "sfx": "ピッ", "caption": "BOSS: PROFESSOR MUTE" },
-      { "bg": "tone", "art": "mute", "pos": "right", "bubbles": [ { "who": "mute", "text": "Ein Symbol deines Automaten verliert jede Wirkung. Wissenschaft!" } ] }
-    ] } ],
-    "outro": [
-     { "layout": "3", "panels": [
-       { "bg": "burst", "art": "mute", "pos": "center", "sfx": "ボン" },
-       { "bg": "tone", "art": "mute", "pos": "left", "bubbles": [ { "who": "mute", "text": "Die Formel … dein Automat erzeugt Glück, statt es zu nehmen!" } ] },
-       { "bg": "tone", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Natürlich. Tetsu hat mich so gebaut." }, { "who": "mute", "text": "Madame Rost hütet die Bank. Dort liegt sein Plan." } ] }
-     ] },
-     { "layout": "2h", "panels": [
-       { "bg": "city", "caption": "Die Formeln des Labors gehören wieder der Stadt." },
-       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Jin Flammenklinge ist frei! Und das 5×5-Feld ist jetzt im Shop zu finden!" } ] }
-     ] }
-    ],
-    "defeat": [ { "layout": "1", "panels": [
-      { "bg": "tone", "art": "mute", "pos": "right", "bubbles": [ { "who": "mute", "text": "Versuchsergebnis: gescheitert. Wiederholen!" } ] }
-    ] } ]
-   }
-  },
-  {
-   "n": 5, "title": "Die Bank", "villain": "rost",
-   "taunts": [ "Alles rostet. Auch du.", "Deine Walze gehört jetzt mir.", "Zinsen? Für dich nicht.", "Knirsch, knirsch!" ],
-   "scenes": {
-    "intro": [ { "layout": "2h", "panels": [
-      { "bg": "city", "caption": "KAPITEL 5 – DIE BANK. Tresore voller gestohlenem Glück." },
-      { "bg": "tone", "art": "ren", "pos": "left", "bubbles": [ { "who": "ren", "text": "Hier liegt Opas Plan." }, { "who": "kiko", "text": "Und eine Frau, die alles rosten lässt …" } ] }
-    ] } ],
-    "boss": [ { "layout": "2v", "panels": [
-      { "bg": "black", "art": "rost", "pos": "center", "sfx": "ギギギ", "caption": "BOSS: MADAME ROST" },
-      { "bg": "tone", "art": "rost", "pos": "right", "bubbles": [ { "who": "rost", "text": "Eine deiner Walzen rostet fest. Nicht halten, nicht umbauen!" } ] }
-    ] } ],
-    "outro": [
-     { "layout": "3", "panels": [
-       { "bg": "burst", "art": "rost", "pos": "center", "sfx": "ガシャン" },
-       { "bg": "machine", "caption": "Im Tresor: Tetsus Baupläne – und ein Foto. Tetsu und der Croupier, Seite an Seite." },
-       { "bg": "tone", "art": "ren", "pos": "right", "bubbles": [ { "who": "ren", "text": "Sie waren … Partner?" }, { "who": "kiko", "text": "Bis der Croupier das Glück für sich wollte." } ] }
-     ] },
-     { "layout": "2h", "panels": [
-       { "bg": "city", "caption": "Die Tresore öffnen sich. Münzen regnen über die Stadt." },
-       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Mugen Schattenhand ist frei! Und jede Legende wächst ohne Grenze!" } ] }
-     ] }
-    ],
-    "defeat": [ { "layout": "1", "panels": [
-      { "bg": "tone", "art": "rost", "pos": "right", "bubbles": [ { "who": "rost", "text": "Komm wieder, wenn du nicht mehr quietschst." } ] }
-    ] } ]
-   }
-  },
-  {
-   "n": 6, "title": "Der Turm", "villain": "riegel",
-   "taunts": [ "Diese Linie ist gesperrt.", "Kein Durchgang!", "Der Turm schließt sich.", "Du kommst nicht nach oben." ],
-   "scenes": {
-    "intro": [ { "layout": "2h", "panels": [
-      { "bg": "city", "caption": "KAPITEL 6 – DER TURM. Der einzige Weg zum Haus Jackpot führt nach oben." },
-      { "bg": "speed", "art": "ren", "pos": "left", "bubbles": [ { "who": "ren", "text": "Noch zwei Wächter, dann der Croupier." }, { "who": "kiko", "text": "Mehr Gewinnlinien, Ren! Riegel sperrt welche." } ] }
-    ] } ],
-    "boss": [ { "layout": "2v", "panels": [
-      { "bg": "black", "art": "riegel", "pos": "center", "sfx": "ガチャ", "caption": "BOSS: WÄCHTER RIEGEL" },
-      { "bg": "tone", "art": "riegel", "pos": "right", "bubbles": [ { "who": "riegel", "text": "Eine deiner Linien ist versperrt. Für immer!" } ] }
-    ] } ],
-    "outro": [
-     { "layout": "3", "panels": [
-       { "bg": "burst", "art": "riegel", "pos": "center", "sfx": "ドカン" },
-       { "bg": "tone", "art": "riegel", "pos": "left", "bubbles": [ { "who": "riegel", "text": "Oben wartet Kusari. Ihre Ketten halten jeden Joker fest." } ] },
-       { "bg": "tone", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Dann nehmen wir mehr Joker mit, als sie fesseln kann!" } ] }
-     ] },
-     { "layout": "2h", "panels": [
-       { "bg": "city", "caption": "Vom Turm aus sieht Ren das Haus Jackpot. Golden. Gierig." },
-       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Die Schattenhand ist erwacht – und das einmalige 6×6-Feld liegt im Shop bereit!" } ] }
-     ] }
-    ],
-    "defeat": [ { "layout": "1", "panels": [
-      { "bg": "tone", "art": "riegel", "pos": "right", "bubbles": [ { "who": "riegel", "text": "Zurück nach unten mit dir." } ] }
-    ] } ]
-   }
-  },
-  {
-   "n": 7, "title": "Die Ketten", "villain": "kusari",
-   "taunts": [ "Dein bester Joker? Gefesselt.", "Klirr, klirr!", "Ketten brechen nie.", "Du gehörst dem Haus." ],
-   "scenes": {
-    "intro": [ { "layout": "2h", "panels": [
-      { "bg": "tone", "caption": "KAPITEL 7 – DIE KETTEN. Die letzte Brücke vor dem Haus Jackpot." },
-      { "bg": "speed", "art": "ren", "pos": "left", "bubbles": [ { "who": "ren", "text": "Kusari fesselt den Joker ganz links." }, { "who": "kiko", "text": "Also stell einen Schwächling nach links!" } ] }
-    ] } ],
-    "boss": [ { "layout": "2v", "panels": [
-      { "bg": "black", "art": "kusari", "pos": "center", "sfx": "ジャラ", "caption": "BOSS: KUSARI" },
-      { "bg": "speed", "art": "kusari", "pos": "right", "bubbles": [ { "who": "kusari", "text": "Dein Joker ganz links schläft jetzt in meinen Ketten!" } ] }
-    ] } ],
-    "outro": [
-     { "layout": "3", "panels": [
-       { "bg": "burst", "art": "kusari", "pos": "center", "sfx": "バキィン" },
-       { "bg": "tone", "art": "kusari", "pos": "left", "bubbles": [ { "who": "kusari", "text": "Der Croupier hat Tetsu in eine goldene Münze verwandelt …" } ] },
-       { "bg": "tone", "art": "ren", "pos": "right", "sfx": "ゴゴゴ", "bubbles": [ { "who": "ren", "text": "Dann hole ich ihn zurück. Heute Nacht." } ] }
-     ] },
-     { "layout": "2h", "panels": [
-       { "bg": "city", "caption": "Die Tore des Hauses Jackpot öffnen sich." },
-       { "bg": "speed", "art": "kiko", "pos": "right", "bubbles": [ { "who": "kiko", "text": "Ich bin bereit. Bist du es auch?" } ] }
-     ] }
-    ],
-    "defeat": [ { "layout": "1", "panels": [
-      { "bg": "tone", "art": "kusari", "pos": "right", "bubbles": [ { "who": "kusari", "text": "Gefesselt und vergessen. So endet jeder." } ] }
-    ] } ]
-   }
-  },
-  {
-   "n": 8, "title": "Das Haus Jackpot", "villain": "croupier",
-   "taunts": [ "Das Haus gewinnt immer.", "Dein Opa hat auch so gespielt.", "Halbes Glück, weniger Zeit.", "Rien ne va plus!" ],
-   "scenes": {
-    "intro": [ { "layout": "2h", "panels": [
-      { "bg": "black", "caption": "KAPITEL 8 – DAS HAUS JACKPOT. Gold, Samt und das Geräusch von tausend Walzen." },
-      { "bg": "speed", "art": "ren", "pos": "left", "bubbles": [ { "who": "ren", "text": "Croupier! Gib mir meinen Opa zurück!" }, { "who": "kiko", "text": "Erst die Wachen, dann er." } ] }
-    ] } ],
-    "boss": [ { "layout": "3", "panels": [
-      { "bg": "burst", "art": "croupier", "pos": "center", "sfx": "ゴゴゴゴ", "caption": "ENDBOSS: DER CROUPIER" },
-      { "bg": "tone", "art": "croupier", "pos": "left", "bubbles": [ { "who": "croupier", "text": "Tetsu wollte das Glück verschenken. Ich habe es vermehrt!" } ] },
-      { "bg": "speed", "art": "ren", "pos": "right", "flip": true, "bubbles": [ { "who": "croupier", "text": "Halber Mult, zwei Drehs weniger. Das Haus gewinnt immer." }, { "who": "ren", "text": "Heute nicht!" } ] }
-    ] } ],
-    "outro": [
-     { "layout": "2h", "panels": [
-       { "bg": "burst", "art": "croupier", "pos": "center", "sfx": "ドォン" },
-       { "bg": "tone", "art": "croupier", "pos": "left", "bubbles": [ { "who": "croupier", "text": "Unmöglich … ein Automat, der Glück baut …" } ] }
-     ] }
-    ],
-    "defeat": [ { "layout": "1", "panels": [
-      { "bg": "black", "art": "croupier", "pos": "right", "bubbles": [ { "who": "croupier", "text": "Das Haus gewinnt. Wie immer. Komm ruhig wieder." } ] }
-    ] } ]
-   }
-  }
- ]
 }

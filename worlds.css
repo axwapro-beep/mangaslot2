@@ -1,0 +1,242 @@
+/* MangaSlot Web – 20 Welten (2026-12-03): Weltauswahl, Weltname im HUD, Kisten mit 3 Rängen, Sammlung mit Stufen, Welt-Burst.
+   Wird nach style.css und mobile.css geladen. Weltfarben kommen als --wm (Haupt), --wa (Akzent), --wd (dunkel). */
+
+/* ---------- Bilder-Ausweichdarstellung ---------- */
+img.ph { object-fit: contain; }
+
+/* ---------- HUD: Weltname dezent, ohne Kasten ---------- */
+.hud-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.wtag { font-family: Bangers; font-size: 15px; letter-spacing: .05em; color: var(--wd, #141414); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; padding-left: 12px; position: relative; line-height: 1.1; }
+.wtag::before { content: ''; position: absolute; left: 0; top: 2px; bottom: 2px; width: 6px; background: var(--wm, var(--red)); transform: skewX(-18deg); box-shadow: 2px 0 0 var(--wa, var(--yellow)); }
+#scr-game::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--wm, transparent) 0 70%, transparent); opacity: .85; pointer-events: none; }
+.taunt { margin-top: 8px; font-weight: 800; font-style: italic; font-size: 13px; color: var(--reddeep); position: relative; padding-left: 10px; border-left: 3px solid var(--red); }
+.boss-band .taunt { margin: 2px 0 2px; font-size: 13px; }
+
+/* ---------- Weltauswahl ---------- */
+.pk-worlds .wsum { display: flex; gap: 14px; align-items: center; font-weight: 800; font-size: 14px; margin: 0 0 10px; flex-wrap: wrap; }
+.pk-worlds .wsum b { font-family: Bangers; font-size: 22px; font-weight: 400; color: var(--red); }
+.wgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.wcard { position: relative; min-height: 148px; border: 3px solid var(--line); box-shadow: 4px 4px 0 var(--line); cursor: pointer; overflow: hidden; color: #fff; display: flex; gap: 0; transition: transform .08s, box-shadow .08s;
+  background: radial-gradient(rgba(0,0,0,.22) 1.2px, transparent 1.4px) 0 0 / 8px 8px, linear-gradient(128deg, var(--wm) 0 58%, var(--wd) 58.5%); }
+.wcard::after { content: ''; position: absolute; right: -30px; top: -30px; width: 120px; height: 120px; background: repeating-conic-gradient(var(--wa) 0 5deg, transparent 5deg 16deg); opacity: .28; border-radius: 50%; pointer-events: none; }
+.wcard:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--line); }
+.wcard.sel { outline: 4px solid var(--yellow); outline-offset: -1px; box-shadow: 6px 6px 0 var(--red); transform: translate(-2px, -2px) rotate(-.6deg); z-index: 1; }
+.wc-no { font-family: Bangers; font-size: 44px; line-height: .9; color: var(--wa); -webkit-text-stroke: 2px var(--line); paint-order: stroke fill; padding: 6px 0 0 8px; flex: 0 0 auto; text-shadow: 3px 3px 0 var(--line); }
+.wc-main { flex: 1; min-width: 0; padding: 8px 8px 8px 6px; display: flex; flex-direction: column; gap: 3px; position: relative; z-index: 1; }
+.wc-name { font-family: Bangers; font-size: 22px; line-height: 1; letter-spacing: .02em; -webkit-text-stroke: 1.5px var(--line); paint-order: stroke fill; text-shadow: 2px 2px 0 var(--line); }
+.wc-genre { font-size: 11px; font-weight: 800; line-height: 1.2; text-shadow: 1px 1px 0 rgba(0,0,0,.6); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.wc-boss { display: flex; align-items: center; gap: 6px; margin-top: auto; font-size: 11px; font-weight: 800; min-width: 0; }
+.wc-boss img { width: 30px; height: 30px; object-fit: cover; object-position: top; border: 2px solid var(--line); background: var(--wd); flex: 0 0 auto; }
+.wc-boss span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 1px 1px 0 var(--line); }
+.wc-prog { height: 7px; background: rgba(0,0,0,.45); border: 1.5px solid var(--line); } .wc-prog i { display: block; height: 100%; background: var(--wa); }
+.wc-lv { font-family: Bangers; font-size: 13px; letter-spacing: .06em; color: var(--wa); text-shadow: 1px 1px 0 var(--line); }
+.wc-stamp { position: absolute; right: 6px; bottom: 6px; z-index: 2; font-family: Bangers; font-size: 17px; letter-spacing: .06em; color: #fff; background: var(--mint); border: 2px solid var(--line); padding: 1px 8px; transform: rotate(8deg); box-shadow: 2px 2px 0 var(--line); }
+.wcard.lock { cursor: not-allowed; filter: grayscale(.85) brightness(.7); background: repeating-linear-gradient(-45deg, #2a2a2a 0 10px, #333 10px 20px); }
+.wcard.lock .wc-no { color: #777; } .wcard.lock::after { display: none; }
+.wc-lockic { font-size: 22px; margin-top: 2px; }
+.wc-hint { font-size: 11px; font-weight: 800; color: #eee; line-height: 1.25; margin-top: auto; }
+.pk-worlds .wcard { min-height: 124px; }
+.pk-worlds .wsel { position: sticky; bottom: -22px; z-index: 3; }
+.wsel { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; margin-top: 14px; border: 3px solid var(--line); box-shadow: 5px 5px 0 var(--line); padding: 10px 12px; background: linear-gradient(100deg, var(--wd) 0 46%, var(--wm) 46.5%); color: #fff; position: relative; overflow: hidden; }
+.ws-boss { width: 74px; height: 74px; object-fit: cover; object-position: top; border: 3px solid var(--wa); background: var(--wd); box-shadow: 3px 3px 0 var(--line); }
+.ws-k { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--wa); }
+.ws-n { font-family: Bangers; font-size: 32px; line-height: 1; -webkit-text-stroke: 1.5px var(--line); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--line); }
+.ws-t { font-size: 13px; font-weight: 700; margin: 2px 0; text-shadow: 1px 1px 0 rgba(0,0,0,.6); }
+.ws-b { font-size: 12px; font-weight: 800; text-shadow: 1px 1px 0 rgba(0,0,0,.6); } .ws-ok { color: var(--wa); }
+.ws-btns { margin: 0; } .ws-btns .btn { font-family: Bangers; font-weight: 400; font-size: 24px; letter-spacing: .04em; padding: 6px 22px; background: var(--wa); color: var(--ink); }
+
+/* ---------- Kisten ---------- */
+.cr-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 12px; }
+.cr-head .shards { margin: 0 6px 0 0; }
+.cr-rule { font-size: 12px; font-weight: 800; background: #fff; border: 2px solid var(--line); padding: 2px 8px; transform: skewX(-8deg); }
+.crate-grid.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.crate-grid.c3 { margin-bottom: 4px; } .crate-grid.c3 .crate-card { padding: 8px 12px 10px; gap: 2px; } .crate-grid.c3 .crate { margin: 0 auto 2px; } .crate-grid.c3 .rowbtns { margin-top: 6px; }
+.crate-grid.c3 .crate-card .ct { font-size: 24px; }
+.pk-crates .title-band { margin-bottom: 10px; }
+.crate-grid.c3 .rowbtns { flex-wrap: nowrap; } .crate-grid.c3 .rowbtns .btn { white-space: nowrap; flex: 1 1 auto; padding-left: 10px; padding-right: 10px; }
+.crate-card.r0 { background: linear-gradient(#fff, #fff4e6); } .crate-card.r1 { background: linear-gradient(#fff, #f5e8ff); } .crate-card.r2 { background: linear-gradient(#fff, #fff1c2); }
+.crate-card .ct { color: var(--ink); }
+.crate-card.r1 .ct { color: #8E2EBF; } .crate-card.r2 .ct { color: #B06F00; }
+.crate.r0 { --cc: #b8732e; --cl: #e0a552; }
+.crate.r1 { --cc: #7b2aa6; --cl: #b45be0; }
+.crate.r2 { --cc: #c98a00; --cl: #ffc21a; }
+.crate.r2 .body { box-shadow: 4px 4px 0 var(--line), 0 0 18px rgba(255,194,26,.9); }
+.crate .body span { font-size: 22px; letter-spacing: -.05em; }
+.crate-stage.r1 .burst { background: repeating-conic-gradient(rgba(142,46,191,.22) 0 3deg, transparent 3deg 12deg); }
+.crate-stage.r2 .burst { background: repeating-conic-gradient(rgba(217,138,0,.3) 0 3deg, transparent 3deg 12deg); }
+.odds-wrap { overflow-x: auto; }
+table.odds { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; border: 2.5px solid var(--line); box-shadow: 3px 3px 0 var(--line); }
+table.odds th { font-family: Bangers; font-weight: 400; font-size: 16px; letter-spacing: .03em; background: var(--line); padding: 4px 6px; text-align: center; }
+table.odds th:first-child, table.odds th:nth-child(2) { color: #fff; }
+table.odds td { padding: 2px 6px; text-align: center; font-weight: 800; border-top: 1px dashed #ccc; }
+table.odds tr.first td { border-top: 2px solid var(--line); }
+table.odds td.zero { color: var(--faint); font-weight: 500; }
+table.odds td.orank { font-family: Bangers; font-size: 17px; letter-spacing: .03em; text-align: left; color: var(--rc, var(--ink)); border-right: 2px solid var(--line); }
+table.odds td.otype { text-align: left; color: var(--mute); }
+table.odds tr.frag td { font-size: 11px; background: #f3f8ff; } table.odds tr.frag td.orank { font-family: Rounded; font-weight: 800; font-size: 12px; color: var(--cyan); }
+.oshort { display: none; }
+.cr-oddsh { margin: 8px 0 4px; display: flex; align-items: center; gap: 6px; }
+.crate-tipline { margin-top: 6px; font-size: 12px; }
+.ocards { display: grid; grid-template-columns: repeat(4, minmax(0, 170px)); gap: 14px; justify-content: center; perspective: 900px; position: relative; z-index: 1; }
+.ocard { position: relative; background: #fff; border: 4px solid var(--rc); outline: 2.5px solid var(--line); box-shadow: 6px 6px 0 var(--line); padding: 22px 8px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; animation: ocflip .5s cubic-bezier(.2,1.5,.4,1) both; }
+.ocard .oc-type { position: absolute; top: -2px; left: -2px; right: -2px; background: var(--rc); color: #fff; font-weight: 800; font-size: 11px; letter-spacing: .2em; padding: 2px 0; border-bottom: 2px solid var(--line); }
+.ocard .oc-art { width: 100%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, #fff 30%, #f1ece0 70%); border: 2px solid var(--line); }
+.ocard .oc-art img { width: 86%; height: 86%; object-fit: contain; }
+.ocard .oc-name { font-family: Bangers; font-size: 19px; line-height: 1.05; letter-spacing: .02em; min-height: 2.1em; display: flex; align-items: center; }
+.ocard .oc-rar { font-size: 11px; font-weight: 800; color: var(--rc); }
+.ocard .oc-badge { position: absolute; right: -14px; top: 26px; font-family: Bangers; letter-spacing: .04em; border: 2.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); transform: rotate(12deg); white-space: nowrap; }
+.ocard .oc-badge.new { background: var(--yellow); color: var(--red); font-size: 22px; padding: 0 10px; animation: ocnew .9s ease-in-out infinite alternate; }
+.ocard .oc-badge.frag { background: var(--cyan); color: #fff; font-size: 14px; padding: 1px 7px; }
+.ocard.legend { animation: ocflip .5s cubic-bezier(.2,1.5,.4,1) both, oclegend 1.6s ease-in-out infinite; }
+@keyframes ocflip { from { transform: rotateY(95deg) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ocnew { to { transform: rotate(6deg) scale(1.12); } }
+@keyframes oclegend { 0%, 100% { box-shadow: 6px 6px 0 var(--line), 0 0 0 rgba(255,194,26,0); } 50% { box-shadow: 6px 6px 0 var(--line), 0 0 26px rgba(255,194,26,1); } }
+.osum { margin-top: 14px; font-weight: 800; font-size: 15px; background: #fff; border: 2.5px solid var(--line); padding: 4px 14px; transform: skewX(-8deg); position: relative; z-index: 1; } .osum b { font-family: Bangers; font-weight: 400; font-size: 20px; color: var(--red); }
+.crate-stage .reveal { width: 100%; }
+.oc-btns { justify-content: center; }
+
+/* ---------- Sammlung: Welt-Filter und Joker/Symbole mit Stufen ---------- */
+.wfilter { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 6px; }
+.wchip { font-family: Bangers; font-size: 16px; min-width: 36px; height: 32px; padding: 0 6px; border: 2.5px solid var(--line); background: var(--wm); color: #fff; -webkit-text-stroke: .8px var(--line); box-shadow: 2px 2px 0 var(--line); cursor: pointer; transform: skewX(-6deg); flex: 0 0 auto; }
+.wchip.on { background: var(--wa); color: var(--ink); -webkit-text-stroke: 0; outline: 3px solid var(--red); outline-offset: 1px; transform: skewX(-6deg) translateY(-2px); }
+.wchip.lock { background: #ccc; color: #666; -webkit-text-stroke: 0; font-size: 12px; cursor: not-allowed; box-shadow: none; }
+.wfilter-name { font-family: Bangers; font-size: 20px; letter-spacing: .03em; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.wfilter-name i { width: 14px; height: 14px; border: 2px solid var(--line); transform: skewX(-12deg); }
+.col-sum { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.cgrid2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+.citem { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: start; background: #fff; border: 2.5px solid var(--line); border-left: 8px solid var(--rc); box-shadow: 3px 3px 0 var(--line); padding: 8px; }
+.citem.max { background: linear-gradient(#fff, #fff6d6); }
+.ci-art { position: relative; width: 64px; height: 64px; border: 2px solid var(--line); background: #f6f1e5; display: flex; align-items: center; justify-content: center; }
+.ci-art img { width: 92%; height: 92%; object-fit: contain; }
+.citem.not .ci-art img { filter: grayscale(1) brightness(.55); opacity: .45; }
+.ci-lock { position: absolute; right: -6px; bottom: -6px; font-size: 14px; background: #fff; border: 2px solid var(--line); border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; }
+.ci-main { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ci-n { font-family: Bangers; font-size: 19px; line-height: 1.05; letter-spacing: .02em; }
+.citem.not .ci-n { color: var(--mute); }
+.ci-r { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; flex-wrap: wrap; } .ci-no { color: var(--faint); }
+.ci-fx { font-size: 12px; color: var(--mute); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ci-frag { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; } .ci-frag .bar { flex: 1; margin: 0; height: 7px; } .ci-frag .bar i { background: var(--cyan); } .citem.max .ci-frag .bar i { background: var(--r3); }
+.btn.up { min-height: 32px; padding: 3px 10px; font-size: 12px; margin-top: 3px; align-self: flex-start; box-shadow: 2px 2px 0 var(--line); }
+.pips { display: inline-flex; gap: 2px; } .pips i { width: 9px; height: 9px; border: 1.5px solid var(--line); background: #fff; transform: rotate(45deg); } .pips i.on { background: var(--yellow); }
+
+/* ---------- Fortschritt: Welten-Liste ---------- */
+.pworlds .entry.pw img { object-fit: cover; object-position: top; border: 2px solid var(--wm, var(--line)); background: #222; }
+.pworlds .entry .rowbtns { margin-top: 4px; gap: 4px; } .pworlds .entry .rowbtns .btn { min-height: 30px; padding: 2px 8px; font-size: 11px; }
+.pworlds .entry.pw { border-left: 6px solid var(--wm, var(--line)); }
+
+/* ---------- Menü: Fortschrittsbalken in der Weltfarbe ---------- */
+.mprog .mp-wbar > i { background: var(--wm, var(--mint)); }
+
+/* ---------- Manga-Seiten: Weltfarbe als Akzent ---------- */
+#scr-story[style*="--wm"] .mpanel .cap { background: var(--wa); }
+#scr-story[style*="--wm"] .mpanel .bub b { background: var(--wm); }
+
+/* ---------- Banner: neue Welt (Manga-Burst) und Gratis-Kiste ---------- */
+.pbanner.world { top: 50%; transform: translate(-50%, -50%); animation: wbin .55s cubic-bezier(.2,1.6,.4,1); }
+.pbanner.world.out { animation: wbout .3s ease-in forwards; }
+.pbanner.world .pb-in { background: var(--wd); border-color: var(--wa); box-shadow: 12px 12px 0 var(--wm); min-width: min(440px, 86vw); padding: 18px 30px 16px; overflow: hidden; }
+.pbanner.world .pb-k { color: var(--wa); font-size: 13px; }
+.pbanner.world .pb-t { font-size: 54px; color: #fff; -webkit-text-stroke: 2px #141414; paint-order: stroke fill; text-shadow: 4px 4px 0 var(--wm); position: relative; }
+.pbanner.world .pb-s { position: relative; font-size: 14px; font-weight: 700; }
+.wb-no { position: absolute; right: -6px; top: -22px; font-family: Bangers; font-size: 130px; color: var(--wm); opacity: .55; line-height: 1; }
+.wb-boss { position: relative; margin-top: 6px; font-size: 12px; font-weight: 800; color: var(--wa); letter-spacing: .06em; }
+.pbanner.world .pb-burst { width: 900px; height: 900px; background: repeating-conic-gradient(var(--wa) 0 3deg, transparent 3deg 10deg); opacity: .55; }
+.wb-lines { position: absolute; left: 50%; top: 50%; width: 140vw; height: 140vh; transform: translate(-50%, -50%); background: repeating-conic-gradient(rgba(20,20,20,.85) 0 .6deg, transparent .6deg 5deg); -webkit-mask: radial-gradient(circle, transparent 28%, #000 60%); mask: radial-gradient(circle, transparent 28%, #000 60%); pointer-events: none; z-index: -2; animation: wblines .35s steps(2) infinite; }
+.wb-sfx { position: absolute; right: -40px; bottom: -36px; font-family: Rounded; font-weight: 800; font-size: 48px; color: var(--wa); -webkit-text-stroke: 3px #141414; paint-order: stroke fill; transform: rotate(-10deg); text-shadow: 4px 4px 0 #141414; }
+@keyframes wbin { from { transform: translate(-50%, -50%) scale(.2) rotate(-12deg); opacity: 0; } }
+@keyframes wbout { to { transform: translate(-50%, -50%) scale(1.3); opacity: 0; } }
+@keyframes wblines { 50% { transform: translate(-50%, -50%) rotate(2deg); } }
+.pbanner.gcrate .pb-in { box-shadow: 10px 10px 0 var(--yellow); padding-top: 4px; }
+.pbanner.gcrate .crate { transform: scale(.8); margin: 0 auto -4px; }
+.pbanner.gcrate .pb-t { color: var(--yellow); }
+
+/* =========================================================
+   HANDY (hochkant oder wenig Höhe)
+   ========================================================= */
+@media (orientation: portrait) and (max-width: 900px), (max-height: 500px) {
+  .wtag { font-size: 12px; padding-left: 10px; } .wtag::before { width: 4px; }
+  .hud-top { flex-direction: column; align-items: flex-start; gap: 1px; }
+  .taunt { font-size: 11px; margin-top: 4px; }
+  .boss-band .taunt { font-size: 11px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .pk-worlds .wsum { font-size: 12px; margin: 0; gap: 10px; } .pk-worlds .wsum b { font-size: 18px; }
+  .wgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 7px; grid-auto-rows: minmax(104px, auto); }
+  .wcard { min-height: 104px; box-shadow: 3px 3px 0 var(--line); }
+  .wcard.sel { box-shadow: 4px 4px 0 var(--red); transform: none; }
+  .wc-no { font-size: 28px; padding: 5px 0 0 5px; -webkit-text-stroke-width: 1.5px; text-shadow: 2px 2px 0 var(--line); }
+  .wc-main { padding: 5px 5px 5px 4px; gap: 2px; }
+  .wc-name { font-size: 16px; -webkit-text-stroke-width: 1px; }
+  .wc-genre { font-size: 9.5px; -webkit-line-clamp: 2; }
+  .wc-boss { font-size: 9.5px; gap: 4px; } .wc-boss img { width: 22px; height: 22px; }
+  .wc-prog { height: 5px; } .wc-lv { font-size: 11px; }
+  .wc-stamp { font-size: 12px; padding: 0 5px; bottom: 3px; right: 3px; }
+  .wc-hint { font-size: 9.5px; } .wc-lockic { font-size: 16px; }
+  .wsel { grid-template-columns: 52px minmax(0, 1fr); gap: 4px 10px; margin-top: 6px; padding: 7px 8px; box-shadow: 3px 3px 0 var(--line); }
+  .ws-boss { width: 52px; height: 52px; border-width: 2px; }
+  .ws-k { font-size: 9px; letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ws-n { font-size: 21px; }
+  .ws-t { font-size: 11px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ws-b { font-size: 10px; }
+  .ws-btns { grid-column: 1 / -1; } .ws-btns .btn { font-size: 20px; min-height: 42px; width: 100%; }
+
+  .cr-head { gap: 4px; margin-bottom: 4px; } .cr-rule { font-size: 10px; padding: 1px 6px; }
+  .crate-grid.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px; }
+  .crate-grid.c3 .crate-card { padding: 6px 4px; }
+  .crate-grid.c3 .crate { transform: scale(.62); margin: -12px auto -10px; }
+  .crate-grid.c3 .crate-card .ct { font-size: 15px !important; justify-content: center; }
+  .crate-grid.c3 .crate-card .cn { font-size: 11px; }
+  .crate-grid.c3 .crate-card .rowbtns { flex-direction: column; gap: 4px; margin-top: 4px; } .crate-grid.c3 .crate-card .rowbtns .btn { min-height: 34px; font-size: 11px; padding: 3px 4px; }
+  .cr-oddsh { margin: 6px 0 3px; }
+  table.odds { font-size: 11px; } table.odds th { font-size: 13px; padding: 3px 2px; } table.odds td { padding: 2px 3px; } table.odds td.orank { font-size: 14px; }
+  table.odds tr.frag td { font-size: 9px; }
+  .ofull { display: none; } .oshort { display: inline; }
+  .crate-tipline { display: block !important; font-size: 10px; margin-top: 4px; }
+  .ocards { grid-template-columns: repeat(2, minmax(0, 150px)); gap: 10px 14px; }
+  .ocard { padding: 18px 6px 6px; box-shadow: 4px 4px 0 var(--line); border-width: 3px; }
+  .ocard .oc-art { width: 72%; } .ocard .oc-name { font-size: 15px; min-height: 2.1em; } .ocard .oc-rar { font-size: 10px; }
+  .ocard .oc-badge { right: -10px; top: 20px; } .ocard .oc-badge.new { font-size: 17px; padding: 0 7px; } .ocard .oc-badge.frag { font-size: 11px; padding: 0 5px; }
+  .osum { margin-top: 8px; font-size: 13px; }
+  .crate-stage .crate.big { transform: scale(1.4); }
+  .oc-btns .btn { flex: 1 1 auto; }
+
+  .wfilter { flex-wrap: nowrap; overflow-x: auto; padding: 3px 2px 5px; margin: 0; scrollbar-width: none; }
+  .wfilter::-webkit-scrollbar { display: none; }
+  .wchip { min-width: 34px; height: 30px; font-size: 15px; }
+  .wfilter-name { font-size: 15px; margin: 0 0 2px; }
+  .col-sum { margin-bottom: 2px; }
+  .cgrid2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5px; }
+  .citem { grid-template-columns: 38px minmax(0, 1fr); gap: 6px; padding: 5px; border-left-width: 5px; box-shadow: 2px 2px 0 var(--line); }
+  .ci-art { width: 38px; height: 38px; } .ci-lock { width: 18px; height: 18px; font-size: 10px; right: -5px; bottom: -5px; }
+  .ci-n { font-size: 14px; } .ci-r { font-size: 9.5px; gap: 4px; } .pips i { width: 7px; height: 7px; }
+  .ci-fx { display: none; }
+  .ci-frag { font-size: 9.5px; gap: 4px; } .ci-frag .bar { height: 5px; }
+  .btn.up { grid-column: 1 / -1; min-height: 28px; font-size: 10.5px; padding: 2px 6px; width: 100%; }
+  .citem .ci-main .btn.up { margin-left: -44px; width: calc(100% + 44px); }
+
+  .pworlds .entry .rowbtns .btn { min-height: 26px; padding: 1px 2px; font-size: 9.5px; }
+
+  .pbanner.world .pb-t { font-size: 36px; } .wb-no { font-size: 96px; } .wb-sfx { font-size: 32px; right: -14px; bottom: -26px; }
+  .pbanner.world .pb-in { padding: 14px 18px 12px; }
+}
+/* Handy quer: mehr Spalten */
+@media (max-height: 500px) and (orientation: landscape) {
+  .wgrid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; grid-auto-rows: minmax(92px, auto); }
+  .wcard { min-height: 92px; }
+  .wsel { grid-template-columns: 44px minmax(0, 1fr) auto; } .ws-btns { grid-column: auto; } .ws-btns .btn { width: auto; }
+  .ws-boss { width: 44px; height: 44px; } .ws-t { -webkit-line-clamp: 1; }
+  .ocards { grid-template-columns: repeat(4, minmax(0, 130px)); } .ocard .oc-name { font-size: 13px; }
+  .cgrid2 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  /* Kisten quer: Kisten links, Wahrscheinlichkeiten rechts */
+  .pk-crates:not(:has(.crate-stage)) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; row-gap: 4px; align-content: start; }
+  .pk-crates > .title-band, .pk-crates > .cr-head, .pk-crates > .crate-tipline { grid-column: 1 / -1; }
+  .pk-crates > .crate-grid { grid-column: 1; grid-row: 3 / span 2; align-self: start; }
+  .pk-crates > .cr-oddsh { grid-column: 2; grid-row: 3; margin: 0; } .pk-crates > .odds-wrap { grid-column: 2; grid-row: 4; }
+  .pk-crates .cr-head .shards { padding: 1px 8px; } .pk-crates .cr-head .shards b { font-size: 17px; }
+  .crate-grid.c3 .crate { transform: scale(.5); margin: -20px auto -18px; }
+  .crate-grid.c3 .crate-card .rowbtns .btn { min-height: 30px; }
+  table.odds th { font-size: 12px; padding: 2px; } table.odds td { padding: 1px 3px; font-size: 10px; } table.odds td.orank { font-size: 13px; }
+  .crate-tipline { display: none !important; }
+  .ocards { gap: 8px; } .ocard { padding-top: 16px; } .ocard .oc-art { width: 58%; } .osum { margin-top: 4px; }
+}
+/* PC mit wenig Breite */
+@media (max-width: 1100px) and (min-height: 501px) and (orientation: landscape) { .wgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
